@@ -78,7 +78,10 @@ target/
 !/xfjy-admin/eslint.config.mjs
 !/xfjy-admin/stylelint.config.mjs
 !/xfjy-admin/stylelint-baseline.json
+!/xfjy-admin/stylelint.ui-guard.mjs
+!/xfjy-admin/ui-style-baseline.json
 !/xfjy-admin/scripts/stylelint-gate.mjs
+!/xfjy-admin/scripts/ui-style.mjs
 !/xfjy-admin/tests/visual/**
 !/xfjy-admin/playwright.config.ts
 !/xfjy-admin/.env.e2e.example
@@ -99,11 +102,14 @@ target/
 !/xfjy-app/uno.config.ts
 !/xfjy-app/eslint.config.mjs
 !/xfjy-app/stylelint.config.cjs
+!/xfjy-app/stylelint.ui-guard.mjs
+!/xfjy-app/ui-style-baseline.json
 !/xfjy-app/.gitignore
 !/xfjy-app/.env.production
 !/xfjy-app/scripts/gen-icons.mjs
 !/xfjy-app/scripts/check-tabbar.mjs
 !/xfjy-app/scripts/_record-demo-gif.mjs
+!/xfjy-app/scripts/ui-style.mjs
 
 # 10) xfjy-recsys（训练代码入库；output/ 模型产物不入库）
 !/xfjy-recsys/README.md
