@@ -63,6 +63,12 @@ public class PayApiImpl implements PayApi {
     }
 
     @Override
+    @GetMapping("/qr-code")
+    public String queryPayQrCode(@RequestParam("orderNo") String orderNo) {
+        return this.payService.queryQrCode(orderNo);
+    }
+
+    @Override
     @PostMapping("/confirmPay")
     public Boolean confirmPay(@RequestParam("orderNo") String orderNo,
                               @RequestParam("userId") Long userId) {

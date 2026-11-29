@@ -45,6 +45,14 @@ public interface PayApi {
                          @RequestParam("packageId") Long packageId);
 
     /**
+     * 查询订单的支付二维码（base64 PNG，data:image/png;base64 前缀已含）。
+     * 由支付中心下单生成并缓存，订单过期或未成功下单返回 null。
+     */
+    @GetExchange("/qr-code")
+    @GetMapping("/qr-code")
+    String queryPayQrCode(@RequestParam("orderNo") String orderNo);
+
+    /**
      * 模拟支付确认（沙箱回调：订单 PENDING → PAID → 开通 VIP）
      * 生产环境由真实支付网关异步回调触发，替换本方法实现即可。
      *

@@ -2,6 +2,9 @@ package com.xfjy.pay.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.xfjy.pay.client.TradeCenterClient;
+import com.xfjy.pay.config.TradeCenterProperties;
 import com.xfjy.pay.mapper.PayOrderMapper;
 import com.xfjy.pay.mapper.UserVipMapper;
 import com.xfjy.pay.mapper.ValueAddedServiceMapper;
@@ -15,12 +18,15 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -28,6 +34,7 @@ import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 /**
  * 支付业务：套餐查询、下单、模拟支付沙箱、VIP 开通。
@@ -57,6 +64,26 @@ public class PayService {
 
     @Autowired
     private StringRedisTemplate redisTemplate;
+
+    @Autowired
+    private TradeCenterClient tradeCenterClient;
+
+    @Autowired
+    private TradeCenterProperties tradeCenterProperties;
+
+    /**
+     * 自注入代理：定时任务里调用 confirmPay 必须走代理，
+     * 否则同类内部调用绕过 Spring 事务代理，@Transactional 不生效。
+     */
+    @Autowired
+    @Lazy
+    private PayService self;
+
+    /** 支付二维码缓存 key 前缀：XFJY_PAY_QR_{orderNo} */
+    private static final String QR_KEY_PREFIX = "XFJY_PAY_QR_";
+
+    /** 支付中心交易单号缓存前缀：XFJY_PAY_TRADING_{orderNo}，轮询查单需要它（不是本地订单 id） */
+    private static final String TRADING_KEY_PREFIX = "XFJY_PAY_TRADING_";
 
     /** 权益每日已用次数 Redis key 前缀：XFJY_BENEFIT_USED_{userId}_{code}_{yyyyMMdd} */
     private static final String BENEFIT_USED_PREFIX = "XFJY_BENEFIT_USED_";
@@ -119,7 +146,107 @@ public class PayService {
             LOGGER.error("订单写入失败, userId = {}, packageId = {}", userId, packageId);
             return null;
         }
+        // 落库拿到 id 后再向支付中心下单；下单失败不阻断本地订单，仍可用沙箱确认兜底
+        this.placeTradeOrder(order);
         return order;
+    }
+
+    /**
+     * 向支付中心下单（扫码），把二维码缓存到 Redis 供前端拉取。
+     * <p>
+     * 支付中心用本地订单 id 作为 productOrderNo（要求纯数字），
+     * 回查时同一 id 即可定位交易单号，无需为此加表字段。
+     */
+    private void placeTradeOrder(PayOrder order) {
+        try {
+            BigDecimal amountYuan = BigDecimal.valueOf(order.getAmount())
+                    .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
+            JsonNode result = this.tradeCenterClient.createNative(
+                    order.getId(), amountYuan, "VIP会员:" + order.getPackageName());
+            String qrCode = result.path("qrCode").asText("");
+            if (!qrCode.isEmpty()) {
+                this.redisTemplate.opsForValue().set(QR_KEY_PREFIX + order.getOrderNo(), qrCode,
+                        ORDER_EXPIRE_MINUTES, TimeUnit.MINUTES);
+            }
+            String tradingOrderNo = result.path("tradingOrderNo").asText("");
+            if (!tradingOrderNo.isEmpty()) {
+                // 查单接口按交易单号查，本地订单 id 只是 productOrderNo，两者不能混用
+                this.redisTemplate.opsForValue().set(TRADING_KEY_PREFIX + order.getOrderNo(), tradingOrderNo,
+                        ORDER_EXPIRE_MINUTES * 2L, TimeUnit.MINUTES);
+            }
+            // 落库渠道标记，后台支付方式分布统计才会计入真实渠道
+            String payType = this.resolvePayType();
+            PayOrder channelUpdate = new PayOrder();
+            channelUpdate.setId(order.getId());
+            channelUpdate.setPayType(payType);
+            this.payOrderMapper.updateById(channelUpdate);
+            order.setPayType(payType);
+            LOGGER.info("支付中心下单成功, orderNo = {}, tradingOrderNo = {}",
+                    order.getOrderNo(), result.path("tradingOrderNo").asText(""));
+        } catch (Exception e) {
+            LOGGER.error("支付中心下单失败，订单保持待支付并回落到沙箱确认, orderNo = {}",
+                    order.getOrderNo(), e);
+        }
+    }
+
+    /**
+     * 渠道 → 订单 pay_type（后台统计口径：ALIPAY / WECHAT / 其他）
+     */
+    private String resolvePayType() {
+        String channel = this.tradeCenterProperties.getChannel();
+        if ("ALI_PAY".equals(channel)) {
+            return "ALIPAY";
+        }
+        if ("WECHAT_PAY".equals(channel)) {
+            return "WECHAT";
+        }
+        return channel;
+    }
+
+    /**
+     * 查询订单的支付二维码（base64 PNG），过期或未下单返回 null。
+     */
+    public String queryQrCode(String orderNo) {
+        if (StringUtils.isBlank(orderNo)) {
+            return null;
+        }
+        return this.redisTemplate.opsForValue().get(QR_KEY_PREFIX + orderNo);
+    }
+
+    /**
+     * 每 30 秒同步待支付订单：支付中心 tradingState=4（已付款）即本地确认并开通 VIP。
+     * <p>
+     * 用轮询替代回调：xfjy 未接 MQ，轮询不依赖公网回调地址，本地与生产同一套逻辑。
+     */
+    @Scheduled(fixedDelay = 30_000, initialDelay = 10_000)
+    public void syncTradeState() {
+        LambdaQueryWrapper<PayOrder> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(PayOrder::getStatus, "PENDING")
+                .in(PayOrder::getPayType, "ALIPAY", "WECHAT", "MOCK")
+                .gt(PayOrder::getExpireTime, new Date())
+                .orderByAsc(PayOrder::getId)
+                .last("LIMIT 50");
+        List<PayOrder> pendings = this.payOrderMapper.selectList(wrapper);
+        if (pendings == null || pendings.isEmpty()) {
+            return;
+        }
+        LOGGER.debug("扫描待支付订单 {} 条", pendings.size());
+        for (PayOrder order : pendings) {
+            try {
+                String tradingOrderNo = this.redisTemplate.opsForValue()
+                        .get(TRADING_KEY_PREFIX + order.getOrderNo());
+                if (StringUtils.isBlank(tradingOrderNo)) {
+                    continue;
+                }
+                int state = this.tradeCenterClient.queryTradingState(Long.valueOf(tradingOrderNo.trim()));
+                if (state == 4) {
+                    boolean paid = this.self.confirmPay(order.getOrderNo(), order.getUserId());
+                    LOGGER.info("支付中心同步到已付款, orderNo = {}, 开通结果 = {}", order.getOrderNo(), paid);
+                }
+            } catch (Exception e) {
+                LOGGER.warn("同步支付状态失败, orderNo = {}", order.getOrderNo(), e);
+            }
+        }
     }
 
     /**
