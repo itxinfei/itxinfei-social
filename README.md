@@ -6,9 +6,9 @@
 
 陌生人社交平台，自托管部署。匹配、圈子、短视频、IM、会员、内容审核都在里面，IM 和音视频用的开源方案，不按连接数付授权费。
 
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.1-brightgreen?logo=springboot&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.3-brightgreen?logo=springboot&logoColor=white)
 ![JDK](https://img.shields.io/badge/JDK-25%20LTS-orange?logo=openjdk&logoColor=white)
-![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-2025.1.3-green?logo=spring&logoColor=white)
+![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-2025.1.4-green?logo=spring&logoColor=white)
 ![Nacos](https://img.shields.io/badge/Nacos-3.x-2C84EA?logo=alibabacloud&logoColor=white)
 ![Sa-Token](https://img.shields.io/badge/Sa--Token-1.46.0-red)
 ![MyBatis Plus](https://img.shields.io/badge/MyBatis%20Plus-3.5.17-blue)
@@ -173,7 +173,7 @@
 
 | 领域 | 选型 | 说明 |
 |------|------|------|
-| 后端框架 | Spring Boot 4.1.1 + JDK 25 + Spring Cloud 2025.1 | 跟当前主线版本，`jakarta.*` 命名空间，没留 javax 兼容层 |
+| 后端框架 | Spring Boot 4.1.3 + JDK 25 + Spring Cloud 2025.1 | 跟当前主线版本，`jakarta.*` 命名空间，没留 javax 兼容层 |
 | 微服务生态 | Spring Cloud Alibaba 2025.1，Nacos 3.0.0 只做服务发现 | 配置没进 Nacos，各模块自己的 `application.yml`。改配置要重启，换来排查简单 |
 | 服务网关 | Spring Cloud Gateway（WebFlux，`spring-cloud-starter-gateway-server-webflux`） | 对外只开 8090，路由、限流、跨域、InternalToken 都收在这一层 |
 | 认证鉴权 | Sa-Token 1.46.0（spring-boot4-starter，Redis 会话只在 sso 引入） | Sa-Token 管登录态签发和校验；业务鉴权走自研拦截器链（`TokenInterceptor`、`AdminTokenInterceptor`、`XInternalTokenInterceptor`） |
@@ -534,5 +534,5 @@ curl http://127.0.0.1:18081/actuator/health
 ---
 
 <div align="center">
-<sub>© 2026 itxinfei · Spring Boot 4.1.1 + JDK 25 + Vue 3.5</sub>
+<sub>© 2026 itxinfei · Spring Boot 4.1.3 + JDK 25 + Vue 3.5</sub>
 </div>
