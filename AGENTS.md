@@ -19,8 +19,8 @@ Copilot / Serena / Trae）开工前必须读完本文件。
 | JDK | 25（`<java.version>25</java.version>`；CI 镜像 `eclipse-temurin:25-jdk-jammy`、运行 `25-jre-jammy`，本地 JDK 25） | 降级到 17/21 |
 | Node | **22.23.4 LTS**。唯一真源仅两处：`deploy/gitea/Dockerfile.ci` 的 ARG `NODE_VERSION` 与根 `.nvmrc`（值必须一致）；本地用 nvm/fnm 按 `.nvmrc` 切换；前端 `engines.node>=22.12.0` 仅表能力下限 | 升到 23/24 及以上或降级到 22.12 以下；在 workflow/job 内用 `n` 临时切版本（版本必须烤进 CI 镜像）；改版本不同步这两处 |
 | Maven | **3.9.16**（`deploy/gitea/Dockerfile.ci` ARG `MAVEN_VERSION`；本地 3.9.x） | 另引 mvnw 或其它版本造成分叉 |
-| Spring Boot | 4.1.1（父 POM 统一管理） | 3.x；引入 `spring-boot-starter-security` |
-| Spring Cloud / Alibaba | 2025.1.3 / 2025.1.0.0 | 混用其他 BOM |
+| Spring Boot | 4.0.10（父 POM 统一管理） | 3.x；引入 `spring-boot-starter-security` |
+| Spring Cloud / Alibaba | 2025.1.1 / 2025.1.0.0 | 混用其他 BOM |
 | 持久层 | MyBatis-Plus 3.5.17（`mybatis-plus-spring-boot4-starter` + `jsqlparser`） | JPA/Hibernate |
 | 鉴权 | Sa-Token 1.46.0（仅 `xfjy-server`、`xfjy-sso` 使用） | JWT、Spring Security |
 | 消息 | RocketMQ 2.3.6：topic `xfjy-quanzi`（circle 生产）/ `xfjy-video`（video 生产），均由 recommend 消费 | 新增 Kafka/RabbitMQ |
