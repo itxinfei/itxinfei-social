@@ -180,7 +180,7 @@
 | 持久层 | MyBatis-Plus 3.5.17（spring-boot4-starter）+ MySQL 8.0 | 单表 CRUD 交给 MP，复杂查询写 XML。服务间调用用 `@LoadBalanced`，地址不写死 |
 | 文档数据库 | MongoDB 7（compose `mongo:7`）+ spring-data-mongodb | 动态、评论、消息、行为日志这类 Schema 会变的数据放这里；MySQL 只留强约束的关系表 |
 | 搜索引擎 | Elasticsearch 9.4.5 + spring-data-elasticsearch | 「附近的人」走 geo 查询，没套 MySQL geo 函数。实测召回 <50ms |
-| 缓存 | Redis 7（`redis:7-alpine`）+ Spring Cache + Lettuce | 会话、热点缓存、网关限流计数、用户风控计数，共用一套 Redis |
+| 缓存 | Redis 8.10.3（`redis:8.10.3-alpine`）+ Spring Cache + Lettuce | 会话、热点缓存、网关限流计数、用户风控计数，共用一套 Redis |
 | 消息队列 | RocketMQ 5.3.1（starter 2.3.6） | 发动态、发小视频不阻塞主链路，行为评分异步丢给 `xfjy-recommend` 消费 |
 | 对象存储 | MinIO（S3 兼容） | 图片视频存 MinIO，本地和云上同一套 S3 接口，不绑厂商 |
 | 即时通讯 | WuKongIM（Apache-2.0，自托管 WS 长连接）+ LiveKit SFU（WebRTC） | 换掉了商业 IM 和音视频 SDK，连接数取决于自己的机器 |
