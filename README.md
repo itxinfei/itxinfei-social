@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/logo/logo-horizontal-transparent.png" width="360" alt="心飞交友">
+<img src="docs/brand/banner.png" width="100%" alt="心飞交友 · XINFEI DATING">
 
 <h1>心飞交友（xfjy）</h1>
 
