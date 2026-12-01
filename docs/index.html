@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>心飞交友 · XINFEI DATING — 陌生人社交自托管方案</title>
+<meta name="description" content="心飞交友（xfjy）：陌生人社交平台，匹配、圈子、短视频、IM、会员、内容审核都在一套自托管部署里。WuKongIM 长连接 + LiveKit 音视频，连接数取决于自己的机器。Apache-2.0。">
+<style>
+:root{
+  --brand:#FF5A5F;
+  --brand-deep:#E04147;
+  --accent:#6C5CE7;
+  --bg:#FFF8F8;
+  --surface:#FFFFFF;
+  --ink:#2B1F24;
+  --muted:#6E5A62;
+  --line:#F6E1E2;
+  --line-soft:#FBECEE;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --font:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:ui-monospace,"JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-left:var(--s5);padding-right:var(--s5)}
+.mono{font-family:var(--mono)}
+
+/* 顶栏 */
+.nav{background:var(--surface);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:var(--s5);min-height:64px;flex-wrap:wrap;padding-top:var(--s3);padding-bottom:var(--s3)}
+.brand{display:flex;align-items:baseline;gap:var(--s2);color:var(--ink);font-weight:700;font-size:18px}
+.brand:hover{text-decoration:none;color:var(--ink)}
+.brand .tag{font-family:var(--mono);font-size:12px;font-weight:500;color:#fff;background:var(--brand);border-radius:10px;padding:2px 8px}
+.nav-links{display:flex;gap:var(--s5);margin-left:auto;font-size:14px}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:var(--s2);font-size:14px;line-height:1;padding:var(--s3) var(--s4);border-radius:20px;border:1px solid transparent;cursor:pointer;font-family:var(--font)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-deep);color:#fff;text-decoration:none}
+.btn-ghost{border-color:var(--brand);color:var(--brand-deep);background:transparent}
+.btn-ghost:hover{background:var(--brand);color:#fff;text-decoration:none}
+.btn-sm{padding:var(--s2) var(--s3);font-size:13px;border-radius:14px}
+
+/* Hero */
+.hero{padding-top:var(--s9);padding-bottom:var(--s8);background:var(--surface);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:var(--s8);align-items:center}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+h1{font-size:44px;line-height:1.2;margin:var(--s3) 0 var(--s4);letter-spacing:-.01em}
+.lead{font-size:18px;color:var(--muted);margin:0 0 var(--s5);max-width:56ch}
+.stats{display:flex;flex-wrap:wrap;gap:var(--s6);margin:0 0 var(--s6);padding:0;list-style:none}
+.stats li{display:flex;flex-direction:column;gap:var(--s1);border-left:2px solid var(--brand);padding-left:var(--s4)}
+.stats .num{font-family:var(--mono);font-size:30px;line-height:1.15;color:var(--brand-deep)}
+.stats .lab{font-size:13px;color:var(--muted)}
+.cta-row{display:flex;flex-wrap:wrap;gap:var(--s3);margin-bottom:var(--s5)}
+.url-row{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:var(--s4)}
+.url-row a{color:var(--ink);font-weight:600;font-family:var(--mono);font-size:12px}
+
+/* 匹配卡 */
+.match-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:var(--s6);box-shadow:0 0 0 1px var(--line-soft);min-width:0}
+.match-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:var(--s5)}
+.avatars{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s5)}
+.avatar{width:88px;height:88px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;background:var(--line-soft);flex:none}
+.avatar.b{border-color:var(--accent);background:#F0EDFD}
+.link-line{flex:1 1 auto;height:2px;border-top:2px dashed var(--brand);position:relative;min-width:40px}
+.link-line svg{position:absolute;left:50%;top:-13px;transform:translateX(-50%);background:var(--surface);padding:0 2px}
+.match-banner{display:flex;align-items:center;gap:var(--s3);background:#FFF1F1;border:1px solid var(--line);border-radius:16px;padding:var(--s4);margin-bottom:var(--s4)}
+.match-banner b{color:var(--brand-deep);font-size:15px}
+.match-banner span{font-size:12px;color:var(--muted);display:block}
+.match-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);font-size:12px;color:var(--muted)}
+.match-meta div{border-top:1px solid var(--line-soft);padding-top:var(--s2)}
+.match-meta b{display:block;font-family:var(--mono);font-size:14px;color:var(--ink)}
+.match-note{font-size:12px;color:var(--muted);margin-top:var(--s3)}
+
+/* 区块 */
+.section{padding-top:var(--s8);padding-bottom:var(--s8);border-bottom:1px solid var(--line)}
+.section-head{max-width:740px;margin-bottom:var(--s6)}
+h2{font-size:30px;line-height:1.3;margin:var(--s2) 0 var(--s3)}
+.section-head p{color:var(--muted);margin:0}
+
+/* 能力卡 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s4)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:var(--s5);min-width:0}
+.card h3{display:flex;align-items:center;gap:var(--s2);font-size:17px;margin:0 0 var(--s2)}
+.card h3 svg{flex:none}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .kv{margin-top:var(--s3);padding-top:var(--s3);border-top:1px dashed var(--line);font-size:12px;color:var(--accent);font-family:var(--mono);line-height:1.8}
+
+/* 链路 */
+.flow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.flow-item{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:var(--s5);min-width:0;position:relative}
+.flow-item .idx{position:absolute;top:var(--s4);right:var(--s4);font-family:var(--mono);font-size:12px;color:#fff;background:var(--accent);border-radius:10px;padding:2px 8px}
+.flow-item h3{font-size:16px;margin:0 0 var(--s2);padding-right:32px}
+.flow-item p{margin:0;font-size:13px;color:var(--muted)}
+.chain-note{margin-top:var(--s5);font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:var(--s4)}
+
+/* 技术栈 */
+.badges{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.badge{font-family:var(--mono);font-size:13px;padding:var(--s2) var(--s3);border:1px solid var(--line);background:var(--surface);color:var(--ink);white-space:nowrap;border-radius:12px}
+.badge.dim{color:var(--muted)}
+.badge.accent{border-color:var(--accent);color:var(--accent)}
+
+/* 快速开始 */
+.start{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:var(--s5)}
+.start ol{margin:0 0 var(--s4);padding-left:var(--s5);color:var(--muted);font-size:14px}
+.start ol li{margin-bottom:var(--s2)}
+.code{position:relative;background:#2A1B22;padding:var(--s5);overflow:auto;border-radius:16px}
+.code pre{margin:0;color:#FBE9EC;font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre}
+.copy-btn{position:absolute;top:var(--s3);right:var(--s3);font-family:var(--mono);font-size:12px;color:#FBE9EC;background:transparent;border:1px solid #6B4A55;border-radius:12px;padding:var(--s1) var(--s3);cursor:pointer}
+.copy-btn:hover{border-color:var(--brand);color:#fff}
+
+/* 页脚 */
+.footer{padding-top:var(--s7);padding-bottom:var(--s7);background:var(--surface);border-top:1px solid var(--line)}
+.footer-grid{display:flex;flex-wrap:wrap;gap:var(--s5);justify-content:space-between;align-items:flex-start}
+.footer h4{font-size:13px;margin:0 0 var(--s3);color:var(--muted);font-weight:600}
+.footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s2);font-size:14px}
+.footer .license{font-size:13px;color:var(--muted);max-width:46ch}
+.footer .license b{color:var(--ink)}
+
+@media (max-width:1280px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:var(--s6)}
+  .flow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:768px){
+  .wrap{padding-left:var(--s4);padding-right:var(--s4)}
+  h1{font-size:32px}
+  .lead{font-size:16px}
+  .hero{padding-top:var(--s7);padding-bottom:var(--s6)}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
+  .section{padding-top:var(--s6);padding-bottom:var(--s6)}
+  h2{font-size:24px}
+  .nav-links{display:none}
+  .stats{gap:var(--s5)}
+  .stats .num{font-size:26px}
+  .flow-grid{grid-template-columns:minmax(0,1fr)}
+  .avatar{width:72px;height:72px}
+  .match-meta{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">心飞交友<span class="tag">xfjy</span></a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#cap">核心能力</a>
+      <a href="#flow">业务链路</a>
+      <a href="#tech">技术栈</a>
+      <a href="#start">快速开始</a>
+    </nav>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/itxinfei/xfjy" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">XINFEI DATING · 自托管</span>
+      <h1>匹配、圈子、短视频、IM，<br>一套代码自己托管</h1>
+      <p class="lead">陌生人社交平台。IM 用自托管的 WuKongIM 长连接，音视频用 LiveKit SFU，连接数取决于自己的机器，不按人数付授权费。匹配、圈子、短视频、会员、内容审核都在同一套部署里。</p>
+      <ul class="stats">
+        <li><span class="num">12</span><span class="lab">个微服务模块</span></li>
+        <li><span class="num">13</span><span class="lab">端统一输出</span></li>
+        <li><span class="num">6</span><span class="lab">个核心域服务</span></li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://xfjy.pages.dev/" target="_blank" rel="noopener">打开 Cloudflare Pages 演示站</a>
+        <a class="btn btn-ghost" href="https://github.com/itxinfei/xfjy" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+      <div class="url-row">
+        <span>GitHub Pages：<a href="https://itxinfei.github.io/xfjy/" target="_blank" rel="noopener">https://itxinfei.github.io/xfjy/</a></span>
+        <span>Cloudflare Pages：<a href="https://xfjy.pages.dev/" target="_blank" rel="noopener">https://xfjy.pages.dev/</a></span>
+      </div>
+    </div>
+
+    <div>
+      <div class="match-card" role="img" aria-label="头像轮廓与匹配连线示意图">
+        <div class="match-top"><span>匹配上下文</span><span>双向喜欢才连线</span></div>
+        <div class="avatars">
+          <span class="avatar" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#C79AA0" stroke-width="2"><circle cx="20" cy="15" r="6"/><path d="M8 34c2.4-6 6.8-9 12-9s9.6 3 12 9"/></svg>
+          </span>
+          <span class="link-line" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="#FF5A5F"><path d="M11 20s-8-5.2-8-10.4C3 6.5 5.2 4.5 7.7 4.5c1.6 0 2.8.8 3.3 1.9.5-1.1 1.7-1.9 3.3-1.9 2.5 0 4.7 2 4.7 5.1C19 14.8 11 20 11 20z"/></svg>
+          </span>
+          <span class="avatar b" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6C5CE7" stroke-width="2"><circle cx="20" cy="15" r="6"/><path d="M8 34c2.4-6 6.8-9 12-9s9.6 3 12 9"/></svg>
+          </span>
+        </div>
+        <div class="match-banner">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#FF5A5F" aria-hidden="true"><path d="M12 21s-9-5.9-9-11.9C3 5.6 5.5 3 8.5 3c1.8 0 3.2.9 3.5 2.1C12.3 3.9 13.7 3 15.5 3 18.5 3 21 5.6 21 9.1 21 15.1 12 21 12 21z"/></svg>
+          <div>
+            <b>It's a Match!</b>
+            <span>互喜时弹层，同时建好友关系并推一条 IM 匹配消息</span>
+          </div>
+        </div>
+        <div class="match-meta">
+          <div><b>左滑跳过</b>手势与主流社交一致</div>
+          <div><b>右滑喜欢</b>可叠加超级喜欢</div>
+          <div><b>5 层召回</b>双塔向量加二度好友</div>
+        </div>
+      </div>
+      <p class="match-note">界面示意，头像是占位图。配对成功的庆祝层不是纯动画，它同时触发建关系、推通知和 IM 透消息。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cap">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">CAPABILITIES</span>
+      <h2>核心能力</h2>
+      <p>P1 核心社交闭环已完成：匹配、圈子动态、短视频、即时通讯、VIP 权益、内容审核。P2 推荐增强进行中。</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#FF5A5F" stroke-width="1.5" aria-hidden="true"><path d="M9 16s-6.5-4.4-6.5-8.6A3.4 3.4 0 0 1 9 5.2a3.4 3.4 0 0 1 6.5 2.2C15.5 11.6 9 16 9 16z"/></svg>探花匹配</h3>
+        <p>左滑跳过、右滑喜欢、超级喜欢；互相喜欢弹配对成功，同时建好友关系并推一条匹配消息。</p>
+        <div class="kv">xfjy-match-service · 18082</div>
+      </article>
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#FF5A5F" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5A1.5 1.5 0 0 1 3.5 2h11A1.5 1.5 0 0 1 16 3.5v8A1.5 1.5 0 0 1 14.5 13H7l-4 3v-3H3.5A1.5 1.5 0 0 1 2 11.5z"/></svg>IM 与音视频</h3>
+        <p>WuKongIM 自托管 WS 长连接，离线消息、历史、漫游由 SDK 承担；LiveKit SFU 已就位。</p>
+        <div class="kv">¥0 授权费 · 1v1 通话接口待接（P3）</div>
+      </article>
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#FF5A5F" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="7"/><circle cx="9" cy="9" r="3.5"/><circle cx="9" cy="9" r=".8" fill="#FF5A5F"/></svg>推荐引擎</h3>
+        <p>5 层召回漏斗出候选，PyTorch 双塔出 64 维 embedding 存 Qdrant，再叠一层 Neo4j 二度好友。</p>
+        <div class="kv">开关可控，不可用时降级回原召回链路</div>
+      </article>
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#FF5A5F" stroke-width="1.5" aria-hidden="true"><path d="M9 1.8l5.8 2.4v4.3c0 3.6-2.4 6.4-5.8 7.7-3.4-1.3-5.8-4.1-5.8-7.7V4.2z"/><path d="M6.3 9.2l2 2 3.4-3.6"/></svg>内容安全</h3>
+        <p>文本走 DFA 敏感词三级定级，图片视频先发后审，结果落 tb_review，人工在后台工作台接力处理。</p>
+        <div class="kv">词库热刷新 · 不用重启服务</div>
+      </article>
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#FF5A5F" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2.5" width="14" height="13" rx="2"/><path d="M2 6.5h14M6 6.5v9"/></svg>一套代码 13 端</h3>
+        <p>uni-app 出 H5、App、微信／支付宝／抖音等各家小程序、鸿蒙与快应用；后台是 Vue3 + Element Plus。</p>
+        <div class="kv">xfjy-app · xfjy-admin</div>
+      </article>
+      <article class="card">
+        <h3><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#FF5A5F" stroke-width="1.5" aria-hidden="true"><ellipse cx="9" cy="4.5" rx="6.5" ry="2.5"/><path d="M2.5 4.5v9c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-9M2.5 9c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5"/></svg>自托管部署</h3>
+        <p>12 个中间件容器加 11 个后端容器，docker-compose 编排，Gitea Actions 打 tag 出精确版本镜像。</p>
+        <div class="kv">MySQL · MongoDB · ES · Redis · RocketMQ · MinIO</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="flow">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">FLOW</span>
+      <h2>业务链路</h2>
+      <p>从注册到内容分发的实际顺序，异步环节都走 RocketMQ。</p>
+    </div>
+    <div class="flow-grid">
+      <div class="flow-item"><span class="idx">01</span><h3>注册登录</h3><p>手机号加验证码，密码 BCrypt 强度 10 存储；设备指纹防恶意注册。</p></div>
+      <div class="flow-item"><span class="idx">02</span><h3>探花匹配</h3><p>评分服务出候选，左滑右滑写行为日志，供推荐链路消费。</p></div>
+      <div class="flow-item"><span class="idx">03</span><h3>互喜建关系</h3><p>弹配对层的同时建好友关系、推通知、通过 IM 透一条匹配消息。</p></div>
+      <div class="flow-item"><span class="idx">04</span><h3>发内容</h3><p>圈子动态与小视频先入库，RocketMQ 异步触发后续处理，不阻塞主链路。</p></div>
+      <div class="flow-item"><span class="idx">05</span><h3>内容审核</h3><p>文本 DFA、图视先发后审，命中即下架并落 tb_review 等人工复核。</p></div>
+      <div class="flow-item"><span class="idx">06</span><h3>会员与风控</h3><p>VIP 套餐与支付订单一条链路；网关按 IP、服务内按 userId 双层限流。</p></div>
+    </div>
+    <p class="chain-note">对外只开 8090：TLS 停在 Nginx，域服务之间用 X-Internal-Token 互相校验，不映射端口到宿主机。当前 deploy/docker-compose.app.yml 是内网开发／测试编排，生产要收敛。</p>
+  </div>
+</section>
+
+<section class="section" id="tech">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">STACK</span>
+      <h2>技术栈</h2>
+      <p>版本取自仓库 README 与构建文件。</p>
+    </div>
+    <div class="badges">
+      <span class="badge">JDK 25</span>
+      <span class="badge">Spring Boot 4.0.10</span>
+      <span class="badge">Spring Cloud 2025.1.1</span>
+      <span class="badge">Nacos 3.0.0</span>
+      <span class="badge">Sa-Token 1.46.0</span>
+      <span class="badge">MyBatis-Plus 3.5.17</span>
+      <span class="badge">MySQL 8.0</span>
+      <span class="badge">MongoDB 7</span>
+      <span class="badge">Elasticsearch 9.4.5</span>
+      <span class="badge">Redis 8.10.3</span>
+      <span class="badge">RocketMQ 5.3.1</span>
+      <span class="badge">MinIO</span>
+      <span class="badge">WuKongIM</span>
+      <span class="badge">LiveKit</span>
+      <span class="badge">Qdrant</span>
+      <span class="badge">Neo4j 5.x</span>
+      <span class="badge accent">Vue 3.5 + uni-app（13 端）</span>
+      <span class="badge accent">Element Plus 2.14 + ECharts 6</span>
+      <span class="badge dim">PyTorch 双塔 · 64 维 embedding</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">GET STARTED</span>
+      <h2>快速开始</h2>
+      <p>MySQL 初始化脚本在 <span class="mono">deploy/mysql/init/</span>，容器首次启动自动执行；手动导入按文件名顺序。</p>
+    </div>
+    <div class="start">
+      <ol>
+        <li>克隆仓库并建库</li>
+        <li>起中间件与后端（一键脚本自动解析 git tag）</li>
+        <li>起前端：管理后台与 C 端 H5</li>
+      </ol>
+      <div class="code">
+        <button class="copy-btn" type="button" data-copy="xfjy-code">复制</button>
+<pre id="xfjy-code"># 1. 克隆
+git clone https://gitee.com/itxinfei/xfjy.git &amp;&amp; cd xfjy
+
+# 2. MySQL 初始化（容器首次启动也会自动跑）
+mysql -u root -p --default-character-set=utf8mb4 -e "CREATE DATABASE IF NOT EXISTS xfjy DEFAULT CHARSET utf8mb4;"
+for f in deploy/mysql/init/*.sql; do mysql -u root -p --default-character-set=utf8mb4 xfjy &lt; "$f"; done
+
+# 3. 后端一键部署（自动解析 git tag）
+bash deploy/manage.sh deploy all
+
+# 4. 前端
+cd xfjy-admin &amp;&amp; npm run dev     # 管理后台 http://localhost:5174
+cd xfjy-app &amp;&amp; npm run dev:h5   # C 端 H5 http://localhost:5173</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h4>入口</h4>
+      <ul>
+        <li><a href="https://gitee.com/itxinfei/xfjy" target="_blank" rel="noopener">Gitee 仓库</a></li>
+        <li><a href="https://github.com/itxinfei/xfjy" target="_blank" rel="noopener">GitHub 仓库</a></li>
+        <li><a href="https://itxinfei.github.io/xfjy/" target="_blank" rel="noopener">GitHub Pages 本站</a></li>
+        <li><a href="https://xfjy.pages.dev/" target="_blank" rel="noopener">Cloudflare Pages 另一站</a></li>
+      </ul>
+    </div>
+    <div class="license">
+      <h4>许可证</h4>
+      <p><b>Apache-2.0</b>。代码可自由商用，不卖授权卖落地：部署协助、二次开发与私有化交付走 Issue 或邮件。</p>
+    </div>
+    <div class="license">
+      <h4>已知约束</h4>
+      <p>Gitea Runner 的 <span class="mono">container.sweep</span> 必须保持 false，否则部署收尾会把常驻微服务容器一起删掉。Qdrant 与 Neo4j 默认关闭，需显式打开。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var el=document.getElementById(btn.getAttribute('data-copy'));
+      var text=el?el.innerText:'';
+      function done(){btn.textContent='已复制';setTimeout(function(){btn.textContent='复制';},1600);}
+      function fallback(){
+        var r=document.createRange();r.selectNodeContents(el);
+        var s=window.getSelection();s.removeAllRanges();s.addRange(r);done();
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done,fallback);
+      }else{fallback();}
+    });
+  });
+})();
+</script>
+</body>
+</html>
