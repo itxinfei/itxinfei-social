@@ -40,6 +40,14 @@
 
 </div>
 
+<p align="center">
+  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfjy/"><b>🌐 官网</b></a>
+</p>
+
+<p align="center">
+  <b>Cloudflare</b> <a href="https://itxinfei-xfjy.pages.dev/xfjy/"><b>🌐 官网</b></a>
+</p>
+
 ---
 
 ## 目录
