@@ -1,0 +1,284 @@
+{
+  "at": "2026-11-04T16:34:59.998Z",
+  "pass": 45,
+  "fail": 3,
+  "total": 48,
+  "pageErrors": [],
+  "api5xx": [
+    "500 http://192.168.20.133:8090/users/vip/benefit/check?serviceCode=unlimited_swipe",
+    "503 http://192.168.20.133:8090/messages/loves?page=1&pagesize=1",
+    "503 http://192.168.20.133:8090/messages/likes?page=1&pagesize=1",
+    "503 http://192.168.20.133:8090/messages/comments?page=1&pagesize=1",
+    "500 http://192.168.20.133:8090/small-videos/6ae7e5dfc57cf2e3e4c08ecd/comments?page=1&pagesize=10",
+    "500 http://192.168.20.133:8090/users/vip/packages",
+    "500 http://192.168.20.133:8090/users/vip/benefits",
+    "500 http://192.168.20.133:8090/users/vip/status",
+    "500 http://192.168.20.133:8090/messages/im/credential",
+    "500 http://192.168.20.133:8090/xfjy/search?gender=&distance=50000",
+    "503 http://192.168.20.133:8090/messages/likes?page=1&pagesize=20"
+  ],
+  "networkErrors": [
+    "RESOURCE: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "RESOURCE: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  ],
+  "checks": [
+    {
+      "name": "A1 登录按钮在表单填写后可点击（协议未勾不再静默禁用）",
+      "ok": true,
+      "detail": "{\"cls\":\"a11y-btn a11y-btn--primary a11y-btn--block\",\"disabled\":null,\"txt\":\"登录 / 注册\"}"
+    },
+    {
+      "name": "A2 未勾协议点登录有明确提示 (L1)",
+      "ok": true,
+      "detail": "心飞交友 心飞为你飞，遇见对的人 手机号 验证码 获取验证码 我已阅读并同意 《用户协议》 和 《隐私政策》 登录 / 注册  请先阅读并同意《用户协议》和《隐私政策》"
+    },
+    {
+      "name": "B1 卡片信息行含决策信息（城市/学历/照片数，M1 改为轻点进详情）",
+      "ok": true,
+      "detail": "detail-entry 按钮已移除，轻点卡片进详情由 B5 验证"
+    },
+    {
+      "name": "B2 卡片出现「曝光」文字标签 (M3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B3 顶部定位按钮有「定位」文字 (M4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B4 卡片显示决策信息（城市/学历/行业）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B5 轻点卡片可进入资料详情页 (M1)",
+      "ok": true,
+      "detail": "http://localhost:5173/#/pages/match/detail?id=2"
+    },
+    {
+      "name": "B6 「不喜欢」按钮能滑走卡片",
+      "ok": true,
+      "detail": "clicked=true 李娜 -> 赵敏"
+    },
+    {
+      "name": "C1 动态显示互动计数或抢首赞/抢首评引导 (C1)",
+      "ok": true,
+      "detail": "ready=true counts=抢首赞,抢首评"
+    },
+    {
+      "name": "C4 圈子信息流无完全重复帖子 (C2)",
+      "ok": true,
+      "detail": "{\"total\":1,\"unique\":1}"
+    },
+    {
+      "name": "C2 圈子「推荐」Tab 可切换",
+      "ok": true,
+      "detail": "tab clicked"
+    },
+    {
+      "name": "C3 圈子「消息」分区可切换",
+      "ok": true,
+      "detail": "segment clicked"
+    },
+    {
+      "name": "D1 发布页有居中标题「发布动态」 (P2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D2 发布禁用时显示原因提示 (P1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D3 显示字数上限与图片上限 (P3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D4 显示「更多设置」分组标题 (P2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D5 输入正文后禁用原因提示消失 (P1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "D6 输入后字数计数更新",
+      "ok": true,
+      "detail": "12 / 500 字"
+    },
+    {
+      "name": "E0 视频首屏有可见加载反馈或缓存命中直出内容，不再纯黑 (新增)",
+      "ok": true,
+      "detail": "{\"visible\":true,\"txt\":\"正在为你挑选精彩视频 马上就好，先逛逛其他页面也不会打断加载\",\"spinner\":true,\"cacheHit\":false}"
+    },
+    {
+      "name": "E1 视频频道精简为 4 个 (V3)",
+      "ok": true,
+      "detail": "[\"热点\",\"关注\",\"附近\",\"推荐\"]"
+    },
+    {
+      "name": "E2 视频显示作者昵称",
+      "ok": true,
+      "detail": "@赵敏"
+    },
+    {
+      "name": "E8 首屏前 6 条视频作者不少于 3 个不同昵称（\"全是张伟\"核心 bug 回归）",
+      "ok": true,
+      "detail": "[\"@赵敏\",\"@张伟\",\"@李娜\",\"@王磊\",\"@孙浩\",\"@周芳\"]"
+    },
+    {
+      "name": "E3 侧栏计数不再是裸 0（抢首赞/抢首评）(V2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "E4 上滑切换后视频作者昵称发生变化",
+      "ok": true,
+      "detail": "@赵敏 -> @张伟"
+    },
+    {
+      "name": "E5 「附近」频道可切换且显示作者",
+      "ok": true,
+      "detail": "@赵敏"
+    },
+    {
+      "name": "E9 切回「推荐」频道即时出画面，不再黑屏 (新增)",
+      "ok": true,
+      "detail": "{\"items\":30,\"loading\":false,\"author\":\"@赵敏\"}"
+    },
+    {
+      "name": "E6 评论抽屉可打开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "E7 分享面板可打开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F1 个人中心不再宣传「位置穿越」(MN2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F2 资料缺失时显示完善引导 (MN1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "G1 VIP 页显示等级映射说明 (V4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "G2 VIP 页显示购买须知 (V4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "G3 支付栏显示「已选」套餐 (V4)",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "G4 切换套餐后「已选」状态更新 (V4)",
+      "ok": false,
+      "detail": " -> "
+    },
+    {
+      "name": "H1 「退出登录」滚动到底后完整可见且不被 TabBar 遮挡 (S1)",
+      "ok": true,
+      "detail": "{\"top\":633.40625,\"bottom\":654.40625,\"vh\":844,\"tabTop\":794}"
+    },
+    {
+      "name": "I1 好友页空态 CTA「去认识更多人」可点 (F1/F2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "I2 好友页不再出现内部化用语「探花频道」(F2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "I3 点击空态 CTA 能跳转",
+      "ok": true,
+      "detail": "http://localhost:5173/#/"
+    },
+    {
+      "name": "J1 客服页有「在线咨询」入口 (K1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "J2 客服页有「意见反馈」入口 (K1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "J3 在线咨询可进入聊天页 (K1)",
+      "ok": true,
+      "detail": "true http://localhost:5173/#/pages/kefu/chat"
+    },
+    {
+      "name": "K1 附近页显示「不限距离」而非重复的\"全部\" (N2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "K2 附近页显示「不限性别」 (N2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "K3 性别筛选可切换",
+      "ok": true,
+      "detail": "clicked"
+    },
+    {
+      "name": "K4 附近页服务失败时显示可重试错误态，不误报「附近暂无用户」 (新增)",
+      "ok": true,
+      "detail": "{\"errorState\":true,\"retry\":true,\"misleadingEmpty\":false,\"users\":0}"
+    },
+    {
+      "name": "L1 底部中央发布键显示「发布」文字 (N1)",
+      "ok": true,
+      "detail": "发布"
+    },
+    {
+      "name": "Z1 全流程无未捕获 JS 运行时异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Z2 全流程无业务接口 5xx（后端运行时，源码修复待部署）",
+      "ok": false,
+      "detail": "500 http://192.168.20.133:8090/users/vip/benefit/check?serviceCode=unlimited_swipe | 503 http://192.168.20.133:8090/messages/loves?page=1&pagesize=1 | 503 http://192.168.20.133:8090/messages/likes?page=1&pagesize=1 | 503 http://192.168.20.133:8090/messages/comments?page=1&pagesize=1"
+    }
+  ]
+}
