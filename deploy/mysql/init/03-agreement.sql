@@ -3,7 +3,7 @@ USE xfjy;
 SET NAMES utf8mb4;
 
 -- 协议管理表（心飞交友）
--- 对应实体 com.xfjy.server.pojo.Agreement
+-- 对应实体 com.itxinfei.xfjy.server.pojo.Agreement
 CREATE TABLE IF NOT EXISTS tb_agreement (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   type VARCHAR(20) NOT NULL COMMENT 'USER-用户协议 PRIVACY-隐私政策',

@@ -30,4 +30,4 @@ internal:
 
 logging:
   level:
-    com.xfjy.es: debug
+    com.itxinfei.xfjy.es: debug
