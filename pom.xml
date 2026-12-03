@@ -3,18 +3,19 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>cn.xfjy</groupId>
-    <artifactId>xfjy</artifactId>
-    <version>1.0-SNAPSHOT</version>
-    <packaging>pom</packaging>
-    <description>心飞交友</description>
 
     <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.10</version>
+        <groupId>com.itxinfei</groupId>
+        <artifactId>xinfei-parent</artifactId>
+        <version>1.0.0</version>
         <relativePath/>
     </parent>
+
+    <groupId>com.itxinfei</groupId>
+    <artifactId>xfjy</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <description>心飞交友</description>
 
     <modules>
         <module>xfjy-gateway</module>
@@ -131,7 +132,7 @@
             </dependency>
             <!-- 内部模块 -->
             <dependency>
-                <groupId>cn.xfjy</groupId>
+                <groupId>com.itxinfei</groupId>
                 <artifactId>xfjy-api</artifactId>
                 <version>${project.version}</version>
             </dependency>

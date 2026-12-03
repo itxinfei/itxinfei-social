@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
         <artifactId>xfjy</artifactId>
-        <groupId>cn.xfjy</groupId>
-        <version>1.0-SNAPSHOT</version>
+        <groupId>com.itxinfei</groupId>
+        <version>1.0.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -55,7 +55,7 @@
 
         <!-- 共享 API（含内部 token 拦截器自动装配，使 sso 端点受 X-Internal-Token 保护） -->
         <dependency>
-            <groupId>cn.xfjy</groupId>
+            <groupId>com.itxinfei</groupId>
             <artifactId>xfjy-api</artifactId>
             <version>${project.version}</version>
         </dependency>

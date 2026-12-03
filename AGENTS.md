@@ -75,7 +75,7 @@ Copilot / Serena / Trae）开工前必须读完本文件。
 ## 5. 接口契约
 - 响应形态（2026-11-03 裁决，与现状一致）：Controller 返回 `ResponseEntity<VO>`（既有形态，
   存量 55 处，见 §11）；错误/异常响应由 `GlobalExceptionHandler` 统一写
-  `com.xfjy.server.response.Result<T>{code,message,data}`；下载/SSE/Actuator 除外。
+  `com.itxinfei.xfjy.server.response.Result<T>{code,message,data}`；下载/SSE/Actuator 除外。
   禁止裸返回实体；**禁止新增** `ResponseEntity<Map>` / `ResponseEntity<List>`（存量 43 处，见 §11）。
   前端 `utils/request.ts` 对两种形态均兼容（`body.code !== undefined` 宽松判断），新增接口不得依赖该兼容层做双形态。
 - 错误码：成功 `200`；业务错误段 `1000 用户 / 2000 内容 / 3000 支付 / 4000 后台`。
@@ -89,7 +89,7 @@ Copilot / Serena / Trae）开工前必须读完本文件。
   禁止 Controller 内 `catch(Exception)` 后手写状态码。
 - 分页入参 `page` / `pageSize`（默认 1 / 10，上限 100）；禁止 `pagesize` / `page_size` / `size`
   （存量 `pagesize` 33 处见 §11，随重构迁移）。
-- 分页出参 `com.xfjy.service.vo.PageInfo{total,pageNum,pageSize,records}`。
+- 分页出参 `com.itxinfei.xfjy.service.vo.PageInfo{total,pageNum,pageSize,records}`。
 - 时间 `yyyy-MM-dd HH:mm:ss`（`Asia/Shanghai`）；例外：列表出参中需前端二次格式化的时间字段
   允许毫秒时间戳 `Long`，字段名以 `Time` 结尾并在 VO 注释中说明（如 `visitTime`）。
   金额用 `BigDecimal`，禁止 `double`。
