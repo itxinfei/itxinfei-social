@@ -41,11 +41,15 @@
 </div>
 
 <p align="center">
-  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfjy/"><b>🌐 官网</b></a>
+  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfjy/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/xfjy/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/xfjy/demo/app/"><b>📱 用户端</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b> <a href="https://itxinfei-xfjy.pages.dev/xfjy/"><b>🌐 官网</b></a>
+  <b>Cloudflare</b> <a href="https://itxinfei-xfjy.pages.dev/xfjy/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-xfjy.pages.dev/xfjy/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-xfjy.pages.dev/xfjy/demo/app/"><b>📱 用户端</b></a>
 </p>
 
 ---
