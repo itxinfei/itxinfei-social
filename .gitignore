@@ -35,7 +35,6 @@ target/
 !/README.md
 !/CHANGELOG.md
 !/AGENTS.md
-!/CLAUDE.md
 !/pom.xml
 !/CONTRIBUTING.md
 !/SECURITY.md
