@@ -239,6 +239,13 @@ jobs:
           # Node 由 CI 镜像内置（deploy/gitea/Dockerfile.ci ARG NODE_VERSION=24.16.0），
           # 满足 rolldown/sass-embedded 原生二进制包 engines >=22.12，无需 job 内 n 升级。
           echo "[前端] Node 版本: $(node --version)"
+          # 守卫：镜像内 Node 必须等于 .nvmrc。镜像未按 24.16.0 重建前只告警，
+          # 重建并验成 v24.16.0 后改为 exit 1 阻断。
+          NODE_EXPECTED=$(cat .nvmrc | tr -d '[:space:]')
+          NODE_ACTUAL=$(node -v | sed 's/^v//')
+          if [ "$NODE_ACTUAL" != "$NODE_EXPECTED" ]; then
+            echo "[前端][警告] Node 版本漂移：镜像内 $NODE_ACTUAL，.nvmrc 为 $NODE_EXPECTED，需重建 xfjy/ci:latest"
+          fi
           echo "[前端] 构建 xfjy-admin + xfjy-app(H5)（始终全量构建，Docker 镜像需要完整产物）"
           PIDS=""
           # admin / h5 互不依赖，并行构建
