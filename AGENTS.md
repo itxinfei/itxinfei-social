@@ -17,11 +17,11 @@ Copilot / Serena / Trae）开工前必须读完本文件。
 | 项 | 版本/选型 | 禁止 |
 |---|---|---|
 | JDK | 25（`<java.version>25</java.version>`；CI 镜像 `eclipse-temurin:25-jdk-jammy`、运行 `25-jre-jammy`，本地 JDK 25） | 降级到 17/21 |
-| Node | **22.23.4 LTS**。唯一真源仅两处：`deploy/gitea/Dockerfile.ci` 的 ARG `NODE_VERSION` 与根 `.nvmrc`（值必须一致）；本地用 nvm/fnm 按 `.nvmrc` 切换；前端 `engines.node>=22.12.0` 仅表能力下限 | 升到 23/24 及以上或降级到 22.12 以下；在 workflow/job 内用 `n` 临时切版本（版本必须烤进 CI 镜像）；改版本不同步这两处 |
+| Node | **24.16.0 LTS**。唯一真源仅两处：`deploy/gitea/Dockerfile.ci` 的 ARG `NODE_VERSION` 与根 `.nvmrc`（值必须一致）；本地用 nvm/fnm 按 `.nvmrc` 切换；前端 `engines.node>=24.16.0` 仅表能力下限 | 自行升降版（版本以部署手册 §2.1 与根 `.nvmrc` 为准）；在 workflow/job 内用 `n` 临时切版本（版本必须烤进 CI 镜像）；改版本不同步这两处 |
 | Maven | **3.9.16**（`deploy/gitea/Dockerfile.ci` ARG `MAVEN_VERSION`；本地 3.9.x） | 另引 mvnw 或其它版本造成分叉 |
 | Spring Boot | 4.0.10（父 POM 统一管理） | 3.x；引入 `spring-boot-starter-security` |
-| Spring Cloud / Alibaba | 2025.1.1 / 2025.1.0.0 | 混用其他 BOM |
-| 持久层 | MyBatis-Plus 3.5.17（`mybatis-plus-spring-boot4-starter` + `jsqlparser`） | JPA/Hibernate |
+| Spring Cloud / Alibaba | 2025.1.5 / 2025.1.0.0 | 混用其他 BOM |
+| 持久层 | MyBatis-Plus 3.5.18.1（`mybatis-plus-spring-boot4-starter` + `jsqlparser`） | JPA/Hibernate |
 | 鉴权 | Sa-Token 1.46.0（仅 `xfjy-server`、`xfjy-sso` 使用） | JWT、Spring Security |
 | 消息 | RocketMQ 2.3.6：topic `xfjy-quanzi`（circle 生产）/ `xfjy-video`（video 生产），均由 recommend 消费 | 新增 Kafka/RabbitMQ |
 | 主题命名 | 只用 `xfjy-quanzi` / `xfjy-video`；禁止新建未登记 topic | 改 topic 名（需双端同改 + 上线顺序） |
@@ -35,7 +35,7 @@ Copilot / Serena / Trae）开工前必须读完本文件。
 
 校验：`rg -n "sentinel|dubbo|feign|knife4j|spring-boot-starter-security" --glob "pom.xml"` → 0
 校验：`rg -n "N_NODE_MIRROR|n 2[0-9]+\.|N_PREFIX" .gitea/workflows` → 0（workflow 内禁止临时切 Node）；
-`rg -n "NODE_VERSION=" deploy/gitea/Dockerfile.ci` 的值必须等于 `cat .nvmrc`（22.23.4）
+`rg -n "NODE_VERSION=" deploy/gitea/Dockerfile.ci` 的值必须等于 `cat .nvmrc`（24.16.0）
 
 ## 2. 模块、端口与分层
 - Maven 聚合 12 个模块（根 `pom.xml`）：`xfjy-gateway`、`xfjy-sso`、`xfjy-user-service`、

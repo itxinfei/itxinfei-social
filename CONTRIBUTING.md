@@ -7,7 +7,7 @@
 | 项 | 版本 |
 |---|---|
 | JDK | 25 |
-| Node | 22.23.4 LTS（根目录 `.nvmrc`） |
+| Node | 24.16.0 LTS（根目录 `.nvmrc`） |
 | Maven | 3.9.x（CI 镜像固定 3.9.16） |
 | 包管理器 | npm（仅使用 `package-lock.json`） |
 

@@ -11,7 +11,7 @@
 ![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-2025.1.4-green?logo=spring&logoColor=white)
 ![Nacos](https://img.shields.io/badge/Nacos-3.x-2C84EA?logo=alibabacloud&logoColor=white)
 ![Sa-Token](https://img.shields.io/badge/Sa--Token-1.46.0-red)
-![MyBatis Plus](https://img.shields.io/badge/MyBatis%20Plus-3.5.17-blue)
+![MyBatis Plus](https://img.shields.io/badge/MyBatis%20Plus-3.5.18.1-blue)
 ![WuKongIM](https://img.shields.io/badge/WuKongIM-长连接-ff6b35?logo=wechat&logoColor=white)
 ![LiveKit](https://img.shields.io/badge/LiveKit-SFU%20音视频-563dff?logo=livekit&logoColor=white)
 ![Vue.js](https://img.shields.io/badge/Vue-3.5-42b883?logo=vue.js&logoColor=white)
@@ -185,11 +185,11 @@
 
 | 领域 | 选型 | 说明 |
 |------|------|------|
-| 后端框架 | Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.1 | 跟当前主线版本，`jakarta.*` 命名空间，没留 javax 兼容层 |
+| 后端框架 | Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.5 | 跟当前主线版本，`jakarta.*` 命名空间，没留 javax 兼容层 |
 | 微服务生态 | Spring Cloud Alibaba 2025.1，Nacos 3.0.0 只做服务发现 | 配置没进 Nacos，各模块自己的 `application.yml`。改配置要重启，换来排查简单 |
 | 服务网关 | Spring Cloud Gateway（WebFlux，`spring-cloud-starter-gateway-server-webflux`） | 对外只开 8090，路由、限流、跨域、InternalToken 都收在这一层 |
 | 认证鉴权 | Sa-Token 1.46.0（spring-boot4-starter，Redis 会话只在 sso 引入） | Sa-Token 管登录态签发和校验；业务鉴权走自研拦截器链（`TokenInterceptor`、`AdminTokenInterceptor`、`XInternalTokenInterceptor`） |
-| 持久层 | MyBatis-Plus 3.5.17（spring-boot4-starter）+ MySQL 8.0 | 单表 CRUD 交给 MP，复杂查询写 XML。服务间调用用 `@LoadBalanced`，地址不写死 |
+| 持久层 | MyBatis-Plus 3.5.18.1（spring-boot4-starter）+ MySQL 8.0 | 单表 CRUD 交给 MP，复杂查询写 XML。服务间调用用 `@LoadBalanced`，地址不写死 |
 | 文档数据库 | MongoDB 7（compose `mongo:7`）+ spring-data-mongodb | 动态、评论、消息、行为日志这类 Schema 会变的数据放这里；MySQL 只留强约束的关系表 |
 | 搜索引擎 | Elasticsearch 9.4.5 + spring-data-elasticsearch | 「附近的人」走 geo 查询，没套 MySQL geo 函数。实测召回 <50ms |
 | 缓存 | Redis 8.10.3（`redis:8.10.3-alpine`）+ Spring Cache + Lettuce | 会话、热点缓存、网关限流计数、用户风控计数，共用一套 Redis |
