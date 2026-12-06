@@ -548,3 +548,12 @@ curl http://127.0.0.1:18081/actuator/health
 <div align="center">
 <sub>© 2026 itxinfei · Spring Boot 4.0.10 + JDK 25 + Vue 3.5</sub>
 </div>
+
+## 联系
+
+技术问题、bug 反馈、合作与闭源商用授权，都可以直接找我：
+
+- 邮箱：[747011882@qq.com](mailto:747011882@qq.com)
+- QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
+- 微信公众号：心飞为你飞
+- Gitee：[gitee.com/itxinfei](https://gitee.com/itxinfei) · GitHub：[github.com/itxinfei](https://github.com/itxinfei)
