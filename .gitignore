@@ -33,6 +33,7 @@ target/
 !/.nvmrc
 !/LICENSE
 !/README.md
+!/README.en.md
 !/CHANGELOG.md
 !/AGENTS.md
 !/pom.xml
