@@ -34,6 +34,7 @@ target/
 !/LICENSE
 !/README.md
 !/README.en.md
+!/DESIGN.md
 !/CHANGELOG.md
 !/AGENTS.md
 !/pom.xml
