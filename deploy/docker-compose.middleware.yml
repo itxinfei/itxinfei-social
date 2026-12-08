@@ -33,7 +33,7 @@ volumes:
 services:
 
   mysql:
-    image: docker.m.daocloud.io/library/mysql:8.4.13
+    image: library/mysql:8.4.13
     container_name: xfjy-mysql
     restart: unless-stopped
     mem_limit: 768m
@@ -58,7 +58,7 @@ services:
       - xfjy-net
 
   redis:
-    image: docker.m.daocloud.io/library/redis:8.10.3-alpine
+    image: library/redis:8.10.3-alpine
     container_name: xfjy-redis
     restart: unless-stopped
     mem_limit: 384m
@@ -76,7 +76,7 @@ services:
       - xfjy-net
 
   mongo:
-    image: docker.m.daocloud.io/library/mongo:8.2.12
+    image: library/mongo:8.2.12
     container_name: xfjy-mongo
     restart: unless-stopped
     mem_limit: 512m
@@ -97,7 +97,7 @@ services:
       - xfjy-net
 
   elasticsearch:
-    image: docker.m.daocloud.io/docker.elastic.co/elasticsearch/elasticsearch:9.5.7
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.7
     container_name: xfjy-es
     restart: unless-stopped
     mem_limit: 768m
@@ -121,7 +121,7 @@ services:
       - xfjy-net
 
   nacos:
-    image: docker.m.daocloud.io/nacos/nacos-server:v3.3.1
+    image: nacos/nacos-server:v3.3.1
     container_name: xfjy-nacos
     restart: unless-stopped
     mem_limit: 512m
@@ -153,7 +153,7 @@ services:
       - xfjy-net
 
   rocketmq-namesrv:
-    image: docker.m.daocloud.io/apache/rocketmq:5.5.0
+    image: apache/rocketmq:5.5.0
     container_name: xfjy-rocketmq-namesrv
     restart: unless-stopped
     mem_limit: 384m
@@ -168,7 +168,7 @@ services:
       - xfjy-net
 
   rocketmq-broker:
-    image: docker.m.daocloud.io/apache/rocketmq:5.5.0
+    image: apache/rocketmq:5.5.0
     container_name: xfjy-rocketmq-broker
     restart: unless-stopped
     mem_limit: 768m
@@ -188,7 +188,7 @@ services:
       - xfjy-net
 
   qdrant:
-    image: docker.m.daocloud.io/qdrant/qdrant:v1.20.0
+    image: qdrant/qdrant:v1.20.0
     container_name: xfjy-qdrant
     restart: unless-stopped
     mem_limit: 384m
@@ -200,7 +200,7 @@ services:
       - xfjy-net
 
   neo4j:
-    image: docker.m.daocloud.io/library/neo4j:2026.10.2
+    image: library/neo4j:2026.10.2
     container_name: xfjy-neo4j
     restart: unless-stopped
     mem_limit: 768m
@@ -226,7 +226,7 @@ services:
 
   minio:
     # 对象存储（替代阿里云 OSS）：S3 API 9000，管理控制台 9001
-    image: docker.m.daocloud.io/minio/minio:${MINIO_VERSION:-RELEASE.2026-06-06T02-44-06Z}
+    image: minio/minio:${MINIO_VERSION:-RELEASE.2026-06-06T02-44-06Z}
     container_name: xfjy-minio
     restart: unless-stopped
     mem_limit: 384m
@@ -251,7 +251,7 @@ services:
 
   minio-init:
     # 一次性任务：创建业务桶 test-media 并设为公开下载（匿名可读），与 server minio.bucketName 对齐
-    image: docker.m.daocloud.io/minio/mc:${MINIO_VERSION:-RELEASE.2026-06-06T02-44-06Z}
+    image: minio/mc:${MINIO_VERSION:-RELEASE.2026-06-06T02-44-06Z}
     container_name: xfjy-minio-init
     depends_on:
       minio:
@@ -276,7 +276,7 @@ services:
 
   wukongim:
     # 即时消息/信令通道（替代环信）：HTTP API 5001、TCP 5100、WebSocket 5200、管理台 5300
-    image: docker.m.daocloud.io/wukongim/wukongim:v1.2.0   # 已核实存在；本段 env/数据目录/healthcheck 均按 1.2.x 写，跨到 3.0.0 必须先重核 WK_* 与数据目录，别只改 tag
+    image: wukongim/wukongim:v1.2.0   # 已核实存在；本段 env/数据目录/healthcheck 均按 1.2.x 写，跨到 3.0.0 必须先重核 WK_* 与数据目录，别只改 tag
     container_name: xfjy-wukongim
     restart: unless-stopped
     mem_limit: 384m
@@ -306,7 +306,7 @@ services:
     # 开发单机环境：1000 端口支持 500 并发通话
     # 注意：--network host 模式下不映射端口，省掉 dockerd iptables 表（万级端口会让 dockerd 卡死）
     # 生产部署改为 bridge + 端口映射，按需调大到 5000-10000
-    image: docker.m.daocloud.io/livekit/livekit-server:v1.13.11   # 已核实 Hub 最高稳定 tag；前端 SDK 不匹配时退回 v1.9.12
+    image: livekit/livekit-server:v1.13.11   # 已核实 Hub 最高稳定 tag；前端 SDK 不匹配时退回 v1.9.12
     container_name: xfjy-livekit
     restart: unless-stopped
     mem_limit: 384m
