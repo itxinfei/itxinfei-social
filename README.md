@@ -535,7 +535,7 @@ curl http://127.0.0.1:18081/actuator/health
 | 二次开发 | 匹配评分、召回链路、审核规则和词库、VIP 权益和支付流程，按模块谈 |
 | 私有化交付 | 内网或离线环境部署，中间件国产化替代评估，个人信息保护和内容审核的合规改造建议 |
 
-邮件：747011882@qq.com，Issue 请打 `support` 标签。
+邮件：itxinfei@gmail.com，Issue 请打 `support` 标签。
 
 ---
 
@@ -553,7 +553,7 @@ curl http://127.0.0.1:18081/actuator/health
 
 技术问题、bug 反馈、合作与闭源商用授权，都可以直接找我：
 
-- 邮箱：[747011882@qq.com](mailto:747011882@qq.com)
+- 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
 - QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
 - 微信公众号：心飞为你飞 · 扫码关注
   <img src="docs/brand/wechat-qr.jpg" alt="心飞为你飞 公众号二维码" width="160">
