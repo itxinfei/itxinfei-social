@@ -14,7 +14,7 @@
     "500 http://192.168.20.133:8090/users/vip/benefits",
     "500 http://192.168.20.133:8090/users/vip/status",
     "500 http://192.168.20.133:8090/messages/im/credential",
-    "500 http://192.168.20.133:8090/xfjy/search?gender=&distance=50000",
+    "500 http://192.168.20.133:8090/itxinfei-dating/search?gender=&distance=50000",
     "503 http://192.168.20.133:8090/messages/likes?page=1&pagesize=20"
   ],
   "networkErrors": [
