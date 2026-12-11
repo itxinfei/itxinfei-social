@@ -1,5 +1,11 @@
 
 # 仓库改名后的新前缀（GitHub Pages 原生路径），CF 侧重写到根
+/itxinfei-social/       /            200
+
+/itxinfei-social        /itxinfei-social/      301
+/itxinfei-social/*      /:splat       200
+
+# 仓库改名后的新前缀（GitHub Pages 原生路径），CF 侧重写到根
 /itxinfei-dating/       /            200
 
 /itxinfei-dating        /itxinfei-dating/      301
