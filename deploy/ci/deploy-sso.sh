@@ -373,8 +373,8 @@ check_deployed() {
 
 # ---------- 清理命令（DB 不可用 / 需人工兜底时打印） ----------
 print_cleanup_commands() {
-  local code_key="XFJY_SSO_CODE_${TEST_PHONE}"
-  local fail_key="XFJY_SSO_CODE_FAIL_${TEST_PHONE}"
+  local code_key="ITXINFEI_SOCIAL_SSO_CODE_${TEST_PHONE}"
+  local fail_key="ITXINFEI_SOCIAL_SSO_CODE_FAIL_${TEST_PHONE}"
   local id="${CREATED_USER_ID:-<user.id>}"
   local t
   warn "手工清理命令（在目标机可直接执行；密码用你自己的，勿写入仓库）："
@@ -408,8 +408,8 @@ verify_concurrency() {
   # 供清理阶段判断：只有确认「测试前不存在」才允许自动删除
   BEFORE_COUNT="${before_count}"
 
-  local code_key="XFJY_SSO_CODE_${TEST_PHONE}"
-  local fail_key="XFJY_SSO_CODE_FAIL_${TEST_PHONE}"
+  local code_key="ITXINFEI_SOCIAL_SSO_CODE_${TEST_PHONE}"
+  local fail_key="ITXINFEI_SOCIAL_SSO_CODE_FAIL_${TEST_PHONE}"
   redis_c SET "${code_key}" "${TEST_CODE}" EX 300 >/dev/null
   ok "已写入验证码键 ${code_key}（测试专用，验证码一次性语义在并发场景下靠本循环持续续期）"
 
@@ -499,8 +499,8 @@ verify_concurrency() {
 # ---------- 清理 ----------
 cleanup_test_data() {
   step "清理测试数据"
-  local code_key="XFJY_SSO_CODE_${TEST_PHONE}"
-  local fail_key="XFJY_SSO_CODE_FAIL_${TEST_PHONE}"
+  local code_key="ITXINFEI_SOCIAL_SSO_CODE_${TEST_PHONE}"
+  local fail_key="ITXINFEI_SOCIAL_SSO_CODE_FAIL_${TEST_PHONE}"
 
   local k
   for k in "${code_key}" "${fail_key}"; do

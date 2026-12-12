@@ -22,16 +22,16 @@ public class TokenInterceptor implements HandlerInterceptor {
     private static final Logger LOGGER = LoggerFactory.getLogger(TokenInterceptor.class);
 
     /** 设备指纹 Redis key 前缀，value 为该用户使用过的 deviceId 集合 */
-    private static final String DEVICE_KEY_PREFIX = "XFJY_USER_DEVICE_";
+    private static final String DEVICE_KEY_PREFIX = "ITXINFEI_SOCIAL_USER_DEVICE_";
 
     /** 在线用户 Redis ZSET key，score=最后活跃时间戳(ms)，member=userId */
-    private static final String ONLINE_KEY = "XFJY_ONLINE_USERS";
+    private static final String ONLINE_KEY = "ITXINFEI_SOCIAL_ONLINE_USERS";
 
     /** 在线用户心跳有效期：5 分钟无请求视为离线 */
     private static final long ONLINE_TTL_MS = 5 * 60 * 1000L;
 
-    /** 日活用户 Redis SET key 前缀（XFJY_ACTIVE_yyyyMMdd），member=userId，看板 DAU/留存唯一数据源 */
-    private static final String ACTIVE_KEY_PREFIX = "XFJY_ACTIVE_";
+    /** 日活用户 Redis SET key 前缀（ITXINFEI_SOCIAL_ACTIVE_yyyyMMdd），member=userId，看板 DAU/留存唯一数据源 */
+    private static final String ACTIVE_KEY_PREFIX = "ITXINFEI_SOCIAL_ACTIVE_";
 
     /** 日活 SET 保留 35 天：覆盖 30 日留存计算窗口 */
     private static final java.time.Duration ACTIVE_TTL = java.time.Duration.ofDays(35);

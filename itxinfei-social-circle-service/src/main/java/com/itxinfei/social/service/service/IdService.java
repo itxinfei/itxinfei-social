@@ -43,8 +43,8 @@ public class IdService {
      */
     public Long createId(String type, String objectId) {
         type = StringUtils.upperCase(type);
-        String hashKey = "XFJY_HASH_ID_" + type;
-        String idKey = "XFJY_ID_" + type;
+        String hashKey = "ITXINFEI_SOCIAL_HASH_ID_" + type;
+        String idKey = "ITXINFEI_SOCIAL_ID_" + type;
         List<String> keys = List.of(hashKey, idKey);
         Long result = this.redisTemplate.execute(CREATE_ID_SCRIPT, keys, objectId);
         return result != null ? result : 0L;

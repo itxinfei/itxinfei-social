@@ -32,8 +32,8 @@ public class UserService {
     @Autowired
     private StringRedisTemplate redisTemplate;
 
-    private static final String CODE_KEY_PREFIX = "XFJY_SSO_CODE_";
-    private static final String CODE_FAIL_KEY_PREFIX = "XFJY_SSO_CODE_FAIL_";
+    private static final String CODE_KEY_PREFIX = "ITXINFEI_SOCIAL_SSO_CODE_";
+    private static final String CODE_FAIL_KEY_PREFIX = "ITXINFEI_SOCIAL_SSO_CODE_FAIL_";
     private static final Duration CODE_EXPIRE = Duration.ofMinutes(5);
     /** 验证码连续错误次数上限，达到即作废该码（NFR-SEC-10） */
     private static final int CODE_FAIL_LIMIT = 5;

@@ -56,7 +56,7 @@ public class AdminDashboardService {
     private RedisTemplate<String, String> redisTemplate;
 
     /** 在线用户 ZSET key，与 TokenInterceptor 保持一致 */
-    private static final String ONLINE_KEY = "XFJY_ONLINE_USERS";
+    private static final String ONLINE_KEY = "ITXINFEI_SOCIAL_ONLINE_USERS";
 
     /** 在线用户心跳有效期：5 分钟无请求视为离线 */
     private static final long ONLINE_TTL_MS = 5 * 60 * 1000L;
@@ -247,7 +247,7 @@ public class AdminDashboardService {
      * 在线用户统计：当前在线用户数、今日峰值
      *
      * 通过 Redis ZSET 统计 5 分钟内有请求的用户数；
-     * 峰值通过 key `XFJY_PEAK_yyyyMMdd` 记录当日最大在线数
+     * 峰值通过 key `ITXINFEI_SOCIAL_PEAK_yyyyMMdd` 记录当日最大在线数
      */
     public Map<String, Object> onlineStats() {
         Map<String, Object> result = new HashMap<>();
@@ -262,10 +262,10 @@ public class AdminDashboardService {
         }
         result.put("onlineUsers", onlineUsers);
 
-        // 峰值：取当日已记录的最大值（key: XFJY_PEAK_yyyyMMdd）
+        // 峰值：取当日已记录的最大值（key: ITXINFEI_SOCIAL_PEAK_yyyyMMdd）
         long peakToday = onlineUsers;
         try {
-            String peakKey = "XFJY_PEAK_" + LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd"));
+            String peakKey = "ITXINFEI_SOCIAL_PEAK_" + LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd"));
             String peakVal = this.redisTemplate.opsForValue().get(peakKey);
             if (peakVal != null) {
                 peakToday = Math.max(peakToday, Long.parseLong(peakVal));

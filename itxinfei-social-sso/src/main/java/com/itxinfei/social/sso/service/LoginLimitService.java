@@ -27,10 +27,10 @@ public class LoginLimitService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(LoginLimitService.class);
 
-    private static final String IP_KEY_PREFIX = "XFJY_SSO_LIMIT_IP_";
-    private static final String FAIL_KEY_PREFIX = "XFJY_SSO_LOGIN_FAIL_";
-    private static final String LOCK_KEY_PREFIX = "XFJY_SSO_LOGIN_LOCK_";
-    private static final String CODE_LIMIT_KEY_PREFIX = "XFJY_SSO_CODE_LIMIT_";
+    private static final String IP_KEY_PREFIX = "ITXINFEI_SOCIAL_SSO_LIMIT_IP_";
+    private static final String FAIL_KEY_PREFIX = "ITXINFEI_SOCIAL_SSO_LOGIN_FAIL_";
+    private static final String LOCK_KEY_PREFIX = "ITXINFEI_SOCIAL_SSO_LOGIN_LOCK_";
+    private static final String CODE_LIMIT_KEY_PREFIX = "ITXINFEI_SOCIAL_SSO_CODE_LIMIT_";
 
     private static final Duration IP_WINDOW = Duration.ofSeconds(60);
     private static final Duration LOCK_DURATION = Duration.ofMinutes(15);

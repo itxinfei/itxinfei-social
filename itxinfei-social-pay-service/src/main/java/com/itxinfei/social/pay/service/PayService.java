@@ -46,7 +46,7 @@ public class PayService {
     private static final Logger LOGGER = LoggerFactory.getLogger(PayService.class);
 
     /** 订单号 Redis 自增序列 key 前缀（按天分桶，避免无限增长） */
-    private static final String ORDER_SEQ_PREFIX = "XFJY_ORDER_SEQ_";
+    private static final String ORDER_SEQ_PREFIX = "ITXINFEI_SOCIAL_ORDER_SEQ_";
     /** 订单有效期：30 分钟 */
     private static final int ORDER_EXPIRE_MINUTES = 30;
 
@@ -79,14 +79,14 @@ public class PayService {
     @Lazy
     private PayService self;
 
-    /** 支付二维码缓存 key 前缀：XFJY_PAY_QR_{orderNo} */
-    private static final String QR_KEY_PREFIX = "XFJY_PAY_QR_";
+    /** 支付二维码缓存 key 前缀：ITXINFEI_SOCIAL_PAY_QR_{orderNo} */
+    private static final String QR_KEY_PREFIX = "ITXINFEI_SOCIAL_PAY_QR_";
 
-    /** 支付中心交易单号缓存前缀：XFJY_PAY_TRADING_{orderNo}，轮询查单需要它（不是本地订单 id） */
-    private static final String TRADING_KEY_PREFIX = "XFJY_PAY_TRADING_";
+    /** 支付中心交易单号缓存前缀：ITXINFEI_SOCIAL_PAY_TRADING_{orderNo}，轮询查单需要它（不是本地订单 id） */
+    private static final String TRADING_KEY_PREFIX = "ITXINFEI_SOCIAL_PAY_TRADING_";
 
-    /** 权益每日已用次数 Redis key 前缀：XFJY_BENEFIT_USED_{userId}_{code}_{yyyyMMdd} */
-    private static final String BENEFIT_USED_PREFIX = "XFJY_BENEFIT_USED_";
+    /** 权益每日已用次数 Redis key 前缀：ITXINFEI_SOCIAL_BENEFIT_USED_{userId}_{code}_{yyyyMMdd} */
+    private static final String BENEFIT_USED_PREFIX = "ITXINFEI_SOCIAL_BENEFIT_USED_";
 
     /** 权益每日限次 Lua 脚本：INCR→首日设TTL→超限DECR回滚返回-1，原子防并发超扣 */
     private static final DefaultRedisScript<Long> BENEFIT_USAGE_SCRIPT;

@@ -31,7 +31,7 @@ public class RiskControlService {
     /** 行为类型：点赞/喜欢 */
     public static final String ACTION_LIKE = "LIKE";
 
-    private static final String KEY_PREFIX = "XFJY_RISK_";
+    private static final String KEY_PREFIX = "ITXINFEI_SOCIAL_RISK_";
     private static final Duration WINDOW = Duration.ofSeconds(60);
 
     /**

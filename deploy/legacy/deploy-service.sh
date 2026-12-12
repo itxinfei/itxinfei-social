@@ -28,9 +28,9 @@ set -u
 
 SERVICE="${1:-}"
 JAR_SRC="${2:-}"
-BASE_DIR="${XFJY_BASE_DIR:-/home/itxinfei/mytanhua}"
-LOG_DIR="${XFJY_LOG_DIR:-/home/itxinfei/logs}"
-JDK_HOME="${XFJY_JDK_HOME:-/home/itxinfei/tools/jdk25}"
+BASE_DIR="${ITXINFEI_SOCIAL_BASE_DIR:-/home/itxinfei/mytanhua}"
+LOG_DIR="${ITXINFEI_SOCIAL_LOG_DIR:-/home/itxinfei/logs}"
+JDK_HOME="${ITXINFEI_SOCIAL_JDK_HOME:-/home/itxinfei/tools/jdk25}"
 
 if [ -z "$SERVICE" ]; then
   echo "[ERROR] 未指定服务名。用法: bash deploy-service.sh <service-name> [jar路径]"
@@ -89,16 +89,16 @@ LOG_FILE="${LOG_DIR}/${SERVICE}.log"
 
 export JAVA_HOME="$JDK_HOME"
 export PATH="${JDK_HOME}/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-export MYSQL_URL="${XFJY_MYSQL_URL:-jdbc:mysql://127.0.0.1:3306/itxinfei-social?useUnicode=true&characterEncoding=utf8&autoReconnect=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai}"
-export MYSQL_USERNAME="${XFJY_MYSQL_USERNAME:-itxinfei-social}"
-export MYSQL_PASSWORD="${XFJY_MYSQL_PASSWORD:-123456}"
-export REDIS_HOST="${XFJY_REDIS_HOST:-127.0.0.1}"
-export REDIS_PORT="${XFJY_REDIS_PORT:-6379}"
-export REDIS_PASSWORD="${XFJY_REDIS_PASSWORD:-}"
-export NACOS_SERVER_ADDR="${XFJY_NACOS_ADDR:-127.0.0.1:8848}"
-export NACOS_PASSWORD="${XFJY_NACOS_PASSWORD:-}"
-export ROCKETMQ_NAME_SERVER="${XFJY_ROCKETMQ:-127.0.0.1:9876}"
-export NEO4J_PASSWORD="${XFJY_NEO4J_PASSWORD:-itxinfei123456}"
+export MYSQL_URL="${ITXINFEI_SOCIAL_MYSQL_URL:-jdbc:mysql://127.0.0.1:3306/itxinfei-social?useUnicode=true&characterEncoding=utf8&autoReconnect=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai}"
+export MYSQL_USERNAME="${ITXINFEI_SOCIAL_MYSQL_USERNAME:-itxinfei-social}"
+export MYSQL_PASSWORD="${ITXINFEI_SOCIAL_MYSQL_PASSWORD:-123456}"
+export REDIS_HOST="${ITXINFEI_SOCIAL_REDIS_HOST:-127.0.0.1}"
+export REDIS_PORT="${ITXINFEI_SOCIAL_REDIS_PORT:-6379}"
+export REDIS_PASSWORD="${ITXINFEI_SOCIAL_REDIS_PASSWORD:-}"
+export NACOS_SERVER_ADDR="${ITXINFEI_SOCIAL_NACOS_ADDR:-127.0.0.1:8848}"
+export NACOS_PASSWORD="${ITXINFEI_SOCIAL_NACOS_PASSWORD:-}"
+export ROCKETMQ_NAME_SERVER="${ITXINFEI_SOCIAL_ROCKETMQ:-127.0.0.1:9876}"
+export NEO4J_PASSWORD="${ITXINFEI_SOCIAL_NEO4J_PASSWORD:-itxinfei123456}"
 
 cd "$BASE_DIR" || exit 1
 setsid nohup java -Xms128m -Xmx256m -jar "$TARGET_JAR" > "$LOG_FILE" 2>&1 < /dev/null &

@@ -42,13 +42,13 @@ public class AdminDashboardStatsService {
     private static final Logger LOGGER = LoggerFactory.getLogger(AdminDashboardStatsService.class);
 
     /** 在线用户 ZSET key，与 TokenInterceptor / AdminDashboardService 保持一致 */
-    private static final String ONLINE_KEY = "XFJY_ONLINE_USERS";
+    private static final String ONLINE_KEY = "ITXINFEI_SOCIAL_ONLINE_USERS";
 
     /** 在线用户心跳有效期：5 分钟无请求视为离线 */
     private static final long ONLINE_TTL_MS = 5 * 60 * 1000L;
 
-    /** 日活用户 SET key 前缀（XFJY_ACTIVE_yyyyMMdd），与 TokenInterceptor 保持一致 */
-    private static final String ACTIVE_KEY_PREFIX = "XFJY_ACTIVE_";
+    /** 日活用户 SET key 前缀（ITXINFEI_SOCIAL_ACTIVE_yyyyMMdd），与 TokenInterceptor 保持一致 */
+    private static final String ACTIVE_KEY_PREFIX = "ITXINFEI_SOCIAL_ACTIVE_";
 
     /** 留存计算档位（天） */
     private static final int[] RETENTION_DAYS = {1, 3, 7, 30};
@@ -96,7 +96,7 @@ public class AdminDashboardStatsService {
         // 今日峰值：取当日已记录最大值，并在当前在线数创新高时回写（与旧端点同逻辑）
         long peakToday = onlineUsers;
         try {
-            String peakKey = "XFJY_PEAK_" + LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE);
+            String peakKey = "ITXINFEI_SOCIAL_PEAK_" + LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE);
             String peakVal = this.redisTemplate.opsForValue().get(peakKey);
             if (peakVal != null) {
                 peakToday = Math.max(peakToday, Long.parseLong(peakVal));

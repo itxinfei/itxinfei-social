@@ -35,7 +35,7 @@ public class UsersController {
     private StringRedisTemplate redisTemplate;
 
     /** 实名认证状态 Redis key 前缀（value 存认证摘要，存在即已认证） */
-    private static final String VERIFY_KEY_PREFIX = "XFJY_VERIFY_";
+    private static final String VERIFY_KEY_PREFIX = "ITXINFEI_SOCIAL_VERIFY_";
 
     /**
      * 用户资料 - 读取

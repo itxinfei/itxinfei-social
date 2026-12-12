@@ -45,7 +45,7 @@ public class RateLimitGlobalFilter implements GlobalFilter, Ordered {
     private static final Pattern VIDEO_COMMENT_PATTERN =
             Pattern.compile("^/small-videos/[^/]+/comments$");
 
-    private static final String KEY_PREFIX = "XFJY_GATEWAY_LIMIT_";
+    private static final String KEY_PREFIX = "ITXINFEI_SOCIAL_GATEWAY_LIMIT_";
 
     /** 默认限流参数（Redis 中无配置或不可达时兜底） */
     private static final int DEFAULT_LIMIT = 5;

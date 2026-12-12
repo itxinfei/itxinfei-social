@@ -2,7 +2,7 @@
  * H5 演示 GIF 录制脚本（一次性工具，按 .gitignore 白名单约定以 `_` 前缀不入库）
  *
  * 用法（在 itxinfei-social-app 下）：
- *   $env:XFJY_LOGIN_PHONE="<测试账号手机号>"
+ *   $env:ITXINFEI_SOCIAL_LOGIN_PHONE="<测试账号手机号>"
  *   node scripts/_record-demo-gif.mjs
  *
  * 流程：登录页真实输入手机号 + 测试验证码 → 真实点击登录 → 首页起录 10fps 逐帧
@@ -22,9 +22,9 @@ const { chromium } = require("playwright");
 /** 页面地址：端口以实际可访问为准，可由 DEMO_URL 覆盖 */
 const BASE = process.env.DEMO_URL || "http://localhost:5175";
 /** 登录用测试手机号（仅登录页使用，不进入录制帧） */
-const LOGIN_PHONE = process.env.XFJY_LOGIN_PHONE || "";
+const LOGIN_PHONE = process.env.ITXINFEI_SOCIAL_LOGIN_PHONE || "";
 /** 测试账号固定验证码 */
-const LOGIN_CODE = process.env.XFJY_LOGIN_CODE || "123456";
+const LOGIN_CODE = process.env.ITXINFEI_SOCIAL_LOGIN_CODE || "123456";
 /** 逐帧输出目录 */
 const FRAME_DIR = path.join(tmpdir(), "itxinfei-social-demo-frames");
 /** 录屏帧率 */

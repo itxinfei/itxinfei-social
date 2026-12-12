@@ -76,7 +76,7 @@ public class UsersService {
     private StringRedisTemplate redisTemplate;
 
     /** 短信验证码 Redis key 前缀（与 itxinfei-social-sso 保持一致） */
-    private static final String CODE_KEY_PREFIX = "XFJY_SSO_CODE_";
+    private static final String CODE_KEY_PREFIX = "ITXINFEI_SOCIAL_SSO_CODE_";
     /**
      * 测试账号固定验证码：仅 user 表 ID=1 可用此码注销，其他账号必须使用真实短信验证码。
      */
