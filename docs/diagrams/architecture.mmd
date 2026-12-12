@@ -3,15 +3,15 @@
 %%       本文件不再用于生成 README 配图，保留作结构参考。
 flowchart TB
     subgraph 客户端层
-        A1[管理后台 xfjy-admin<br/>Vue3 + Element Plus + TypeScript]
-        A2[用户端 xfjy-app<br/>uni-app 多端<br/>WuKongIM SDK]
+        A1[管理后台 itxinfei-social-admin<br/>Vue3 + Element Plus + TypeScript]
+        A2[用户端 itxinfei-social-app<br/>uni-app 多端<br/>WuKongIM SDK]
     end
     subgraph 入口与安全
         B["网关 Gateway · :8090<br/>SC-Gateway WebFlux + RateLimitGlobalFilter<br/>InternalToken (GlobalFilter Order=0)"]
         C[SSO · :18080<br/>Sa-Token + Redis<br/>验证码登录]
     end
     subgraph BFF 编排层
-        D[xfjy-server · :18081<br/>业务编排 + 管理后台<br/>QdrantClient + Neo4jClient<br/>SensitiveWord + RiskControl]
+        D[itxinfei-social-server · :18081<br/>业务编排 + 管理后台<br/>QdrantClient + Neo4jClient<br/>SensitiveWord + RiskControl]
     end
     subgraph DG["域服务（X-Internal-Token 鉴权）"]
         E1[user-service · :18090<br/>用户关系 CRUD]
@@ -22,8 +22,8 @@ flowchart TB
         E6[pay-service · :18089<br/>VIP 权益 CRUD]
     end
     subgraph AUX["辅助服务（消费者 / 检索接口）"]
-        H1[xfjy-recommend<br/>RocketMQ → MongoDB 评分]
-        H2[xfjy-elasticsearch · :18088<br/>附近的人 ES HTTP API]
+        H1[itxinfei-social-recommend<br/>RocketMQ → MongoDB 评分]
+        H2[itxinfei-social-elasticsearch · :18088<br/>附近的人 ES HTTP API]
     end
     subgraph 中间件层
         M1[(MySQL 8.0)]

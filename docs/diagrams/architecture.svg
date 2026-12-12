@@ -7,7 +7,7 @@
 <text x="80" y="98" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="46" font-weight="700" fill="#0B1220">心飞交友 · 系统架构</text>
 <text x="80" y="140" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="15.5" fill="#64748B">Spring Boot 4.1.1 · JDK 25 · Spring Cloud Alibaba 2025.1.0.0 · Vue 3.5 · 全栈开源可自托管</text>
 <rect x="2100" y="66" width="216" height="36" rx="18" fill="#F1F5F9"/>
-<text x="2208" y="90" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="13" fill="#475569" text-anchor="middle">xfjy · v1.0 · 2026-11</text>
+<text x="2208" y="90" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="13" fill="#475569" text-anchor="middle">itxinfei-social · v1.0 · 2026-11</text>
 <rect x="80" y="180" width="2240" height="230" rx="24" fill="#F4F8FF" stroke="#E4EEFB" stroke-width="1"/>
 <rect x="112" y="212" width="11" height="11" rx="3" fill="#2563EB"/>
 <text x="133" y="228" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="21" font-weight="600" fill="#0B1220">① 客户端层</text>
@@ -15,12 +15,12 @@
 <text x="2288" y="228" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B" text-anchor="end">客户端直连 IM / 音视频：WSS 5200 / 7880</text>
 <rect x="112" y="276" width="1072" height="110" rx="15" fill="#FFFFFF" stroke="#C7DDF9" stroke-width="1.3" filter="url(#sh)"/>
 <text x="134" y="316" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="22">📱</text>
-<text x="168" y="316" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17.5" font-weight="600" fill="#0B1220">用户端 · xfjy-app</text>
+<text x="168" y="316" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17.5" font-weight="600" fill="#0B1220">用户端 · itxinfei-social-app</text>
 <text x="168" y="354" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">uni-app 多端 · WuKongIM SDK · 视频流</text>
 <text x="1162" y="354" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="11.5" fill="#94A3B8" text-anchor="end">H5 · 小程序 · App</text>
 <rect x="1216" y="276" width="1072" height="110" rx="15" fill="#FFFFFF" stroke="#C7DDF9" stroke-width="1.3" filter="url(#sh)"/>
 <text x="1238" y="316" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="22">🖥</text>
-<text x="1272" y="316" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17.5" font-weight="600" fill="#0B1220">管理后台 · xfjy-admin</text>
+<text x="1272" y="316" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17.5" font-weight="600" fill="#0B1220">管理后台 · itxinfei-social-admin</text>
 <text x="1272" y="354" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">Vue 3.5 · Vite · Element Plus · TypeScript</text>
 <text x="2266" y="354" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="11.5" fill="#94A3B8" text-anchor="end">Web · PC</text>
 <rect x="80" y="460" width="2240" height="230" rx="24" fill="#F7F4FF" stroke="#EAE3FB" stroke-width="1"/>
@@ -29,14 +29,14 @@
 <text x="133" y="530" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="10.5" letter-spacing="2.4" fill="#94A3B8">GATEWAY</text>
 <rect x="112" y="556" width="1072" height="110" rx="15" fill="#FFFFFF" stroke="#DACDF7" stroke-width="1.3" filter="url(#sh)"/>
 <text x="134" y="596" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="22">🚪</text>
-<text x="168" y="596" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17.5" font-weight="600" fill="#0B1220">API 网关 · xfjy-gateway</text>
+<text x="168" y="596" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17.5" font-weight="600" fill="#0B1220">API 网关 · itxinfei-social-gateway</text>
 <rect x="1099.0" y="570" width="69.0" height="26" rx="13" fill="#F2EBFE"/>
 <text x="1133.5" y="588" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" fill="#7C3AED" text-anchor="middle">:8090</text>
 <text x="168" y="634" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">Spring Cloud Gateway · 唯一对外入口 · 限流 + Token 注入</text>
 <text x="1162" y="634" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="11.5" fill="#94A3B8" text-anchor="end">5 次 / 60s / IP</text>
 <rect x="1216" y="556" width="1072" height="110" rx="15" fill="#FFFFFF" stroke="#DACDF7" stroke-width="1.3" filter="url(#sh)"/>
 <text x="1238" y="596" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="22">🔐</text>
-<text x="1272" y="596" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17.5" font-weight="600" fill="#0B1220">统一认证 · xfjy-sso</text>
+<text x="1272" y="596" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17.5" font-weight="600" fill="#0B1220">统一认证 · itxinfei-social-sso</text>
 <rect x="2194.4" y="570" width="77.6" height="26" rx="13" fill="#F2EBFE"/>
 <text x="2233.2" y="588" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" fill="#7C3AED" text-anchor="middle">:18080</text>
 <text x="1272" y="634" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">Sa-Token + Redis · 注册登录 · 切面拦截</text>
@@ -50,7 +50,7 @@
 <text x="260" y="868" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" fill="#B45309" text-anchor="middle">:18081</text>
 <text x="134" y="876" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="22">🧩</text>
 <text x="134" y="910" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17" font-weight="600" fill="#0B1220">BFF 聚合层</text>
-<text x="134" y="932" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">xfjy-server</text>
+<text x="134" y="932" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">itxinfei-social-server</text>
 <text x="134" y="992" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="11.5" fill="#64748B">业务编排 · 鉴权校验</text>
 <text x="134" y="1014" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="11.5" fill="#64748B">Qdrant / Neo4j 客户端</text>
 <text x="134" y="1036" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="11.5" fill="#64748B">敏感词 · 风控</text>
@@ -62,49 +62,49 @@
 <text x="436.0" y="876" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17.5" font-weight="600" fill="#0B1220">用户服务</text>
 <rect x="746.4" y="850" width="77.6" height="26" rx="13" fill="#E8F7F0"/>
 <text x="785.2" y="868" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" fill="#059669" text-anchor="middle">:18090</text>
-<text x="436.0" y="920" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">xfjy-user-service · 用户关系 CRUD</text>
+<text x="436.0" y="920" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">itxinfei-social-user-service · 用户关系 CRUD</text>
 <rect x="862.667" y="836" width="460" height="116" rx="15" fill="#FFFFFF" stroke="#BFE6D2" stroke-width="1.3" filter="url(#sh)"/>
 <text x="884.667" y="876" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="22">💞</text>
 <text x="918.667" y="876" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17.5" font-weight="600" fill="#0B1220">匹配服务</text>
 <rect x="1229.067" y="850" width="77.6" height="26" rx="13" fill="#E8F7F0"/>
 <text x="1267.867" y="868" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" fill="#059669" text-anchor="middle">:18082</text>
-<text x="918.667" y="920" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">xfjy-match-service · 卡片滑动 · 喜欢/匹配</text>
+<text x="918.667" y="920" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">itxinfei-social-match-service · 卡片滑动 · 喜欢/匹配</text>
 <rect x="1345.334" y="836" width="460" height="116" rx="15" fill="#FFFFFF" stroke="#BFE6D2" stroke-width="1.3" filter="url(#sh)"/>
 <text x="1367.334" y="876" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="22">🌐</text>
 <text x="1401.334" y="876" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17.5" font-weight="600" fill="#0B1220">交友圈服务</text>
 <rect x="1711.7340000000002" y="850" width="77.6" height="26" rx="13" fill="#E8F7F0"/>
 <text x="1750.534" y="868" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" fill="#059669" text-anchor="middle">:18084</text>
-<text x="1401.334" y="920" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">xfjy-circle-service · 动态流 · RocketMQ</text>
+<text x="1401.334" y="920" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">itxinfei-social-circle-service · 动态流 · RocketMQ</text>
 <rect x="1828.0010000000002" y="836" width="460" height="116" rx="15" fill="#FFFFFF" stroke="#BFE6D2" stroke-width="1.3" filter="url(#sh)"/>
 <text x="1850.0010000000002" y="876" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="22">🎬</text>
 <text x="1884.0010000000002" y="876" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17.5" font-weight="600" fill="#0B1220">视频服务</text>
 <rect x="2194.4010000000003" y="850" width="77.6" height="26" rx="13" fill="#E8F7F0"/>
 <text x="2233.201" y="868" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" fill="#059669" text-anchor="middle">:18085</text>
-<text x="1884.0010000000002" y="920" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">xfjy-video-service · 视频流 · RocketMQ</text>
+<text x="1884.0010000000002" y="920" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">itxinfei-social-video-service · 视频流 · RocketMQ</text>
 <rect x="380.0" y="974" width="460" height="116" rx="15" fill="#FFFFFF" stroke="#BFE6D2" stroke-width="1.3" filter="url(#sh)"/>
 <text x="402.0" y="1014" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="22">📮</text>
 <text x="436.0" y="1014" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17.5" font-weight="600" fill="#0B1220">消息服务</text>
 <rect x="746.4" y="988" width="77.6" height="26" rx="13" fill="#E8F7F0"/>
 <text x="785.2" y="1006" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" fill="#059669" text-anchor="middle">:18086</text>
-<text x="436.0" y="1058" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">xfjy-message-service · 消息存储 · IM Token</text>
+<text x="436.0" y="1058" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">itxinfei-social-message-service · 消息存储 · IM Token</text>
 <rect x="862.667" y="974" width="460" height="116" rx="15" fill="#FFFFFF" stroke="#BFE6D2" stroke-width="1.3" filter="url(#sh)"/>
 <text x="884.667" y="1014" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="22">💳</text>
 <text x="918.667" y="1014" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17.5" font-weight="600" fill="#0B1220">支付服务</text>
 <rect x="1229.067" y="988" width="77.6" height="26" rx="13" fill="#E8F7F0"/>
 <text x="1267.867" y="1006" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" fill="#059669" text-anchor="middle">:18089</text>
-<text x="918.667" y="1058" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">xfjy-pay-service · VIP 权益 · 订单</text>
+<text x="918.667" y="1058" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" fill="#64748B">itxinfei-social-pay-service · VIP 权益 · 订单</text>
 <rect x="1345.334" y="974" width="460" height="116" rx="15" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.3" filter="url(#sh)"/>
 <text x="1367.334" y="1014" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="22">🧠</text>
 <text x="1401.334" y="1014" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17.5" font-weight="600" fill="#0B1220">推荐引擎</text>
 <rect x="1711.7340000000002" y="988" width="77.6" height="26" rx="13" fill="#FEF3C7"/>
 <text x="1750.534" y="1006" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" fill="#B45309" text-anchor="middle">:18087</text>
-<text x="1401.334" y="1058" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="11.5" fill="#64748B">xfjy-recommend · RocketMQ 消费 · 双塔打分</text>
+<text x="1401.334" y="1058" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="11.5" fill="#64748B">itxinfei-social-recommend · RocketMQ 消费 · 双塔打分</text>
 <rect x="1828.0010000000002" y="974" width="460" height="116" rx="15" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.3" filter="url(#sh)"/>
 <text x="1850.0010000000002" y="1014" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="22">🔎</text>
 <text x="1884.0010000000002" y="1014" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="17.5" font-weight="600" fill="#0B1220">检索服务</text>
 <rect x="2194.4010000000003" y="988" width="77.6" height="26" rx="13" fill="#FEF3C7"/>
 <text x="2233.201" y="1006" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" fill="#B45309" text-anchor="middle">:18088</text>
-<text x="1884.0010000000002" y="1058" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="11.5" fill="#64748B">xfjy-elasticsearch · 附近的人 · HTTP API</text>
+<text x="1884.0010000000002" y="1058" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="11.5" fill="#64748B">itxinfei-social-elasticsearch · 附近的人 · HTTP API</text>
 <rect x="80" y="1200" width="2240" height="520" rx="24" fill="#F6F8FA" stroke="#E6EBF0" stroke-width="1"/>
 <rect x="112" y="1232" width="11" height="11" rx="3" fill="#475569"/>
 <text x="133" y="1248" font-family="'Microsoft YaHei','Segoe UI Emoji','Segoe UI',Arial,sans-serif" font-size="21" font-weight="600" fill="#0B1220">④ 中间件层</text>
