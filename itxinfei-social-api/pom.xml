@@ -55,7 +55,7 @@
             <scope>test</scope>
         </dependency>
         <!--
-          ObjectId 的 Jackson 3 自动装配（MongoObjectIdModule + XfjyJacksonAutoConfiguration）。
+          ObjectId 的 Jackson 3 自动装配（MongoObjectIdModule + SocialJacksonAutoConfiguration）。
           全部 optional：编译期需要，运行期由宿主服务（Spring Boot 应用）提供，
           不向下游传染 Boot/Jackson，未引入这些依赖的使用方会自动跳过该自动配置。
         -->

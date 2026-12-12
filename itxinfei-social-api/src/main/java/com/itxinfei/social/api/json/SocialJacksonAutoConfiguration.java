@@ -15,7 +15,7 @@ import tools.jackson.databind.json.JsonMapper;
  */
 @AutoConfiguration
 @ConditionalOnClass({JsonMapper.class, JsonMapperBuilderCustomizer.class})
-public class XfjyJacksonAutoConfiguration {
+public class SocialJacksonAutoConfiguration {
 
     @Bean
     public JsonMapperBuilderCustomizer mongoObjectIdCustomizer() {

@@ -1,6 +1,6 @@
 package com.itxinfei.social.server.config;
 
-import com.itxinfei.social.api.json.XfjyJacksonAutoConfiguration;
+import com.itxinfei.social.api.json.SocialJacksonAutoConfiguration;
 import com.itxinfei.social.service.pojo.Publish;
 import org.bson.types.ObjectId;
 import org.junit.jupiter.api.Test;
@@ -25,7 +25,7 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 /**
  * 验证 itxinfei-social-api 提供的 ObjectId 自动装配真正作用在容器（Boot 自动配置）使用的 JsonMapper 上。
  *
- * <p>用 ApplicationContextRunner 只装配 JacksonAutoConfiguration + XfjyJacksonAutoConfiguration，
+ * <p>用 ApplicationContextRunner 只装配 JacksonAutoConfiguration + SocialJacksonAutoConfiguration，
  * 拿到的 JsonMapper 与生产环境 MVC / RestClient 使用的是同一个 Bean，因此断言等价于接口行为。
  * 服务端额外的 RestClient 装配（HttpServiceProxyConfig）单独覆盖。</p>
  */
@@ -35,7 +35,7 @@ class JacksonConfigTest {
 
     private final ApplicationContextRunner runner = new ApplicationContextRunner()
             .withConfiguration(AutoConfigurations.of(JacksonAutoConfiguration.class,
-                    XfjyJacksonAutoConfiguration.class));
+                    SocialJacksonAutoConfiguration.class));
 
     @Test
     void objectIdShouldBeSerializedAsHexString() {

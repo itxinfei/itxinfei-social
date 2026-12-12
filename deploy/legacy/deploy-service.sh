@@ -89,7 +89,7 @@ LOG_FILE="${LOG_DIR}/${SERVICE}.log"
 
 export JAVA_HOME="$JDK_HOME"
 export PATH="${JDK_HOME}/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-export MYSQL_URL="${ITXINFEI_SOCIAL_MYSQL_URL:-jdbc:mysql://127.0.0.1:3306/itxinfei-social?useUnicode=true&characterEncoding=utf8&autoReconnect=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai}"
+export MYSQL_URL="${ITXINFEI_SOCIAL_MYSQL_URL:-127.0.0.1:3306itxinfei_social?useUnicode=true&characterEncoding=utf8&autoReconnect=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai}"
 export MYSQL_USERNAME="${ITXINFEI_SOCIAL_MYSQL_USERNAME:-itxinfei-social}"
 export MYSQL_PASSWORD="${ITXINFEI_SOCIAL_MYSQL_PASSWORD:-123456}"
 export REDIS_HOST="${ITXINFEI_SOCIAL_REDIS_HOST:-127.0.0.1}"

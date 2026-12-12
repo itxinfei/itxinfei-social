@@ -1,6 +1,6 @@
 package com.itxinfei.social.circle;
 
-import com.itxinfei.social.api.json.XfjyJacksonAutoConfiguration;
+import com.itxinfei.social.api.json.SocialJacksonAutoConfiguration;
 import com.itxinfei.social.service.pojo.Publish;
 import org.bson.types.ObjectId;
 import org.junit.jupiter.api.Test;
@@ -34,7 +34,7 @@ class ObjectIdJsonTest {
 
     private final ApplicationContextRunner runner = new ApplicationContextRunner()
             .withConfiguration(AutoConfigurations.of(JacksonAutoConfiguration.class,
-                    XfjyJacksonAutoConfiguration.class));
+                    SocialJacksonAutoConfiguration.class));
 
     @Test
     void inboundHexShouldDeserializeToObjectId() {

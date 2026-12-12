@@ -19,13 +19,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>用 ApplicationContextRunner 装配 Boot 的 JacksonAutoConfiguration + 本模块自动配置，
  * 得到的 JsonMapper 与各服务生产容器中的是同一 Bean 形态。</p>
  */
-class XfjyJacksonAutoConfigurationTest {
+class SocialJacksonAutoConfigurationTest {
 
     private static final String HEX_ID = "507f1f77bcf86cd799439011";
 
     private final ApplicationContextRunner runner = new ApplicationContextRunner()
             .withConfiguration(AutoConfigurations.of(JacksonAutoConfiguration.class,
-                    XfjyJacksonAutoConfiguration.class));
+                    SocialJacksonAutoConfiguration.class));
 
     @Test
     void objectIdShouldBeSerializedAsHexString() {
@@ -59,7 +59,7 @@ class XfjyJacksonAutoConfigurationTest {
         ImportCandidates candidates = ImportCandidates.load(AutoConfiguration.class,
                 getClass().getClassLoader());
 
-        assertTrue(candidates.getCandidates().contains(XfjyJacksonAutoConfiguration.class.getName()),
+        assertTrue(candidates.getCandidates().contains(SocialJacksonAutoConfiguration.class.getName()),
                 "自动装配需通过 META-INF/spring/...AutoConfiguration.imports 注册，实际: "
                         + candidates.getCandidates());
     }
