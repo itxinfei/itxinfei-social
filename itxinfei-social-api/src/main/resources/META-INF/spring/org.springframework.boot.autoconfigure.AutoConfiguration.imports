@@ -1,2 +1,2 @@
-com.itxinfei.xfjy.api.json.XfjyJacksonAutoConfiguration
-com.itxinfei.xfjy.api.config.InternalTokenAutoConfiguration
+com.itxinfei.social.api.json.XfjyJacksonAutoConfiguration
+com.itxinfei.social.api.config.InternalTokenAutoConfiguration

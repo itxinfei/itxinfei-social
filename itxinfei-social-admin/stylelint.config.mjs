@@ -1,5 +1,5 @@
-/* xfjy-admin stylelint 配置
-   目标：与 xfjy-app 对齐（禁硬编码颜色），并额外约束「裸数值写间距/圆角」。
+/* itxinfei-social-admin stylelint 配置
+   目标：与 itxinfei-social-app 对齐（禁硬编码颜色），并额外约束「裸数值写间距/圆角」。
    策略：存量一律 warning 分级，不阻断构建；新增代码应做到零 warning。
    真源豁免：src/style.css 是 Token 定义处，允许字面量。 */
 export default {
@@ -24,7 +24,7 @@ export default {
         '/^(margin|margin-top|margin-right|margin-bottom|margin-left|padding|padding-top|padding-right|padding-bottom|gap|row-gap|column-gap)$/': [
           '/\\b(5|6|7|9|10|11|13|14|15|17|18|19|21|22|23|25|26|27|29|30|31|33|34|35|37|38|39)px\\b/',
         ],
-        // 圆角：禁止裸 px 字面量，必须走 --xfjy-radius-* token（50% 圆形/0 不受影响）
+        // 圆角：禁止裸 px 字面量，必须走 --itxinfei-social-radius-* token（50% 圆形/0 不受影响）
         '/^border.*radius$/': [
           '/\\b\\d+px\\b/',
         ],
@@ -41,7 +41,7 @@ export default {
     'at-rule-no-unknown': null,
     'scss/at-rule-no-unknown': true,
 
-    // 与工程现状冲突的高噪点规则（沿用 xfjy-app 的关法）
+    // 与工程现状冲突的高噪点规则（沿用 itxinfei-social-app 的关法）
     'no-descending-specificity': null,
     // 存量：渐变文字合法使用 -webkit-background-clip；break-word 待逐步替换为 overflow-wrap
     'property-no-vendor-prefix': null,

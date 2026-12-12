@@ -1,7 +1,7 @@
 /**
  * H5 演示 GIF 录制脚本（一次性工具，按 .gitignore 白名单约定以 `_` 前缀不入库）
  *
- * 用法（在 xfjy-app 下）：
+ * 用法（在 itxinfei-social-app 下）：
  *   $env:XFJY_LOGIN_PHONE="<测试账号手机号>"
  *   node scripts/_record-demo-gif.mjs
  *
@@ -26,7 +26,7 @@ const LOGIN_PHONE = process.env.XFJY_LOGIN_PHONE || "";
 /** 测试账号固定验证码 */
 const LOGIN_CODE = process.env.XFJY_LOGIN_CODE || "123456";
 /** 逐帧输出目录 */
-const FRAME_DIR = path.join(tmpdir(), "xfjy-demo-frames");
+const FRAME_DIR = path.join(tmpdir(), "itxinfei-social-demo-frames");
 /** 录屏帧率 */
 const FPS = 10;
 /** 每帧目标间隔（ms） */
