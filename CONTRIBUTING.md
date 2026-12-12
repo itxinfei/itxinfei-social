@@ -1,6 +1,6 @@
 # 贡献指南
 
-欢迎参与心飞交友（xfjy）的开发。本文件说明提交改动前需要知道的约定；更完整的架构、接口与代码约束见仓库根目录的 `AGENTS.md`（以该文件为准）。
+欢迎参与心飞交友（itxinfei-social）的开发。本文件说明提交改动前需要知道的约定；更完整的架构、接口与代码约束见仓库根目录的 `AGENTS.md`（以该文件为准）。
 
 ## 环境准备
 
@@ -26,13 +26,13 @@
 # 后端
 mvn -q -DskipTests compile
 
-# xfjy-app（uni-app）
-npm run build:h5 --prefix xfjy-app
-npm run type-check --prefix xfjy-app
+# itxinfei-social-app（uni-app）
+npm run build:h5 --prefix itxinfei-social-app
+npm run type-check --prefix itxinfei-social-app
 
-# xfjy-admin
-npm run build --prefix xfjy-admin
-npm run lint:style --prefix xfjy-admin
+# itxinfei-social-admin
+npm run build --prefix itxinfei-social-admin
+npm run lint:style --prefix itxinfei-social-admin
 
 # 改动涉及规则文件时
 pwsh scripts/sync-agent-rules.ps1 -Check

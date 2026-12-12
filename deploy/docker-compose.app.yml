@@ -2,17 +2,17 @@
 # 心飞交友 - 后端 Java 服务容器编排（部署用）
 #
 # 运行（在宿主机，由 Gitea Actions 自动执行）：
-#   docker compose -p xfjy-app -f deploy/docker-compose.app.yml --env-file deploy/.env up -d --build
+#   docker compose -p itxinfei-social-app -f deploy/docker-compose.app.yml --env-file deploy/.env up -d --build
 # （deploy/.env 存放真实密码，已被 .gitignore 排除；模板见 deploy/.env.example）
 #
 # 设计要点：
-#   - 所有服务接入同一个 bridge 网络 xfjy-app-net，服务之间用容器名互访。
+#   - 所有服务接入同一个 bridge 网络 itxinfei-social-app-net，服务之间用容器名互访。
 #   - 内网虚拟机开发/测试环境，不做安全隔离：所有容器端口直接映射到宿主机并放行防火墙（见 docs/开发测试环境端口开放规范.md）。
-#   - 中间件（MySQL/Redis/Nacos/RocketMQ/Mongo/ES/Neo4j）跑在 xfjy-net，
+#   - 中间件（MySQL/Redis/Nacos/RocketMQ/Mongo/ES/Neo4j）跑在 itxinfei-social-net，
 #     容器通过宿主机 LAN IP 192.168.20.133 访问其映射端口（见 application-local.ci.yml）。
 #   - 镜像由 deploy/docker/Dockerfile.java 基于 maven 已打好的 jar 构建。
 #   - 共用环境变量（见 x-common-env）覆盖 CI 模板里的空默认值（如 MySQL 密码）。
-#   - -p xfjy-app 保证每次 CI 复用同一 compose 工程名，up -d 只重建变化的容器，不会重复创建。
+#   - -p itxinfei-social-app 保证每次 CI 复用同一 compose 工程名，up -d 只重建变化的容器，不会重复创建。
 #
 # 内存限制：11 个服务合计 ~4.0g（开发单机 32Gi，middleware 占 6.4g，留 ~20g 给 IDE/系统/峰値）
 #   gateway 384m(Xmx256m) / sso 384m(Xmx256m) / server 512m(Xmx384m，核心服务留余量防 OOM)
@@ -20,11 +20,11 @@
 #   mem_limit = Xmx + ~128m 堆外余量（metaspace/线程栈/direct memory）
 #   生产环境建议调高 Xmx 至 512m、mem_limit 至 672m
 # ============================================================
-name: xfjy-app
+name: itxinfei-social-app
 
 networks:
-  xfjy-app-net:
-    name: xfjy-app-net
+  itxinfei-social-app-net:
+    name: itxinfei-social-app-net
     driver: bridge
 
 x-common-env: &common-env
@@ -33,11 +33,11 @@ x-common-env: &common-env
   SERVICE_HOST: ${SERVICE_HOST:-192.168.20.133}
   MYSQL_HOST: ${MYSQL_HOST:-192.168.20.133}
   MYSQL_PORT: ${MYSQL_PORT:-3306}
-  MYSQL_URL: ${MYSQL_URL:-jdbc:mysql://192.168.20.133:3306/xfjy?useUnicode=true&characterEncoding=utf8&autoReconnect=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai}
+  MYSQL_URL: ${MYSQL_URL:-jdbc:mysql://192.168.20.133:3306/itxinfei-social?useUnicode=true&characterEncoding=utf8&autoReconnect=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai}
   REDIS_HOST: ${REDIS_HOST:-192.168.20.133}
   REDIS_PORT: ${REDIS_PORT:-6379}
   NACOS_SERVER_ADDR: ${NACOS_SERVER_ADDR:-192.168.20.133:8848}
-  MONGODB_URI: ${MONGODB_URI:-mongodb://192.168.20.133:27017/xfjy}
+  MONGODB_URI: ${MONGODB_URI:-mongodb://192.168.20.133:27017/itxinfei-social}
   ELASTICSEARCH_URIS: ${ELASTICSEARCH_URIS:-http://192.168.20.133:9200}
   NEO4J_URI: ${NEO4J_URI:-http://192.168.20.133:7474}
   MYSQL_USERNAME: ${MYSQL_USERNAME:-root}
@@ -46,7 +46,7 @@ x-common-env: &common-env
   NEO4J_PASSWORD: ${NEO4J_PASSWORD:-itxinfei123456}
   # RocketMQ（circle/video/recommend 生产消费，name-server 指向宿主映射端口）
   ROCKETMQ_NAME_SERVER: ${ROCKETMQ_NAME_SERVER:-192.168.20.133:9876}
-  # match-service 调 xfjy-elasticsearch 应用的 HTTP 接口（区别于 ES 中间件 9200）。
+  # match-service 调 itxinfei-social-elasticsearch 应用的 HTTP 接口（区别于 ES 中间件 9200）。
   # 按 AGENTS §6 统一用宿主机 IP+端口，禁用容器服务名；前提是宝塔/ufw 已放行 docker
   # 私有网段 172.16.0.0/12，否则容器→宿主 IP 的 hairpin 被 DROP（2026-11-05 实测 18088 超时）。
   ES_SERVER_URL: ${ES_SERVER_URL:-http://192.168.20.133:18088/}
@@ -59,7 +59,7 @@ x-common-env: &common-env
   # WuKongIM 开源 IM（自托管长连接，替代已下线的环信 Easemob）
   WUKONGIM_API_HOST: ${WUKONGIM_API_HOST:-http://192.168.20.133:5001}
   # 域服务内部鉴权 Token（生产须替换为高强度随机值）
-  INTERNAL_AUTH_TOKENS: ${INTERNAL_AUTH_TOKENS:-xfjy-internal-dev-token-change-in-prod}
+  INTERNAL_AUTH_TOKENS: ${INTERNAL_AUTH_TOKENS:-itxinfei-social-internal-dev-token-change-in-prod}
   # 网关 CORS 白名单：逗号分隔的前端来源（H5 5173 / admin 5174 / 生产域名）。
   # 必须与实际访问地址一致，否则浏览器预检 403（见 CorsConfig.java）。
   CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:5174,http://192.168.20.133:5173,http://192.168.20.133:5174}
@@ -70,24 +70,24 @@ services:
   # 镜像内实际进程由 deploy/docker/Dockerfile.java 决定：
   #   ENTRYPOINT sh -c "java $JAVA_OPTS -jar /app/app.jar"
   # 即 cmdline 为 `java -Xms.. -Xmx.. -jar /app/app.jar`；jar 在暂存时已重命名为
-  # app.jar，容器内不存在 `xfjy-<svc>-1.0-SNAPSHOT.jar`。
+  # app.jar，容器内不存在 `itxinfei-social-<svc>-1.0-SNAPSHOT.jar`。
   # 旧写法 `pgrep -f '<jar 名>'` 有两种失效方式（均已实测）：
   #   1) 镜像基于 ubuntu:jammy，只装 ca-certificates/fontconfig/locales 等，
   #      不含 procps（25 连 curl/wget 也不装）→ pgrep 不存在 → exit 127 → 永远 unhealthy；
   #   2) 即使 pgrep 存在，healthcheck 以 `/bin/sh -c "<test>"` 执行，该 sh 自身
   #      cmdline 含同样的字符串，pgrep -f 会匹配到自己 → 恒真、永远 healthy。
-  # 因此统一改为端口探测（与 xfjy-gateway 同口径）：能连上服务自身端口才算可用。
+  # 因此统一改为端口探测（与 itxinfei-social-gateway 同口径）：能连上服务自身端口才算可用。
   # 只用 /bin/sh + bash(/dev/tcp) + timeout(coreutils)，三者在 ubuntu base 镜像里都有。
   # start_period 120s 覆盖 Spring Boot 冷启动（Nacos 注册 + 数据源初始化），
   # 最坏判定 unhealthy 需 120s + 3×15s = 165s，仍在 manage.sh 的 --wait-timeout 240s 内。
 
-  xfjy-gateway:
+  itxinfei-social-gateway:
     build:
-      context: build/xfjy-gateway
+      context: build/itxinfei-social-gateway
       dockerfile: Dockerfile
     pull_policy: never
-    image: xfjy/xfjy-gateway:${IMAGE_TAG:-latest}
-    container_name: xfjy-gateway
+    image: itxinfei-social/itxinfei-social-gateway:${IMAGE_TAG:-latest}
+    container_name: itxinfei-social-gateway
     # host 网络模式：让网关直接拿到真实客户端 IP（否则 Docker 网桥地址 192.168.20.133
     # 会被当作客户端 IP，导致限流按服务器地址计数，所有用户共享 5 次/60s 额度）
     network_mode: host
@@ -106,17 +106,17 @@ services:
       retries: 3
       start_period: 60s
 
-  xfjy-sso:
+  itxinfei-social-sso:
     build:
-      context: build/xfjy-sso
+      context: build/itxinfei-social-sso
       dockerfile: Dockerfile
     pull_policy: never
-    image: xfjy/xfjy-sso:${IMAGE_TAG:-latest}
-    container_name: xfjy-sso
+    image: itxinfei-social/itxinfei-social-sso:${IMAGE_TAG:-latest}
+    container_name: itxinfei-social-sso
     ports:
       - "18080:18080"
     networks:
-      - xfjy-app-net
+      - itxinfei-social-app-net
     restart: unless-stopped
     mem_limit: 384m
     environment:
@@ -129,17 +129,17 @@ services:
       retries: 3
       start_period: 120s
 
-  xfjy-user-service:
+  itxinfei-social-user-service:
     build:
-      context: build/xfjy-user-service
+      context: build/itxinfei-social-user-service
       dockerfile: Dockerfile
     pull_policy: never
-    image: xfjy/xfjy-user-service:${IMAGE_TAG:-latest}
-    container_name: xfjy-user-service
+    image: itxinfei-social/itxinfei-social-user-service:${IMAGE_TAG:-latest}
+    container_name: itxinfei-social-user-service
     ports:
       - "18090:18090"
     networks:
-      - xfjy-app-net
+      - itxinfei-social-app-net
     restart: unless-stopped
     mem_limit: 384m
     environment: *common-env
@@ -150,17 +150,17 @@ services:
       retries: 3
       start_period: 120s
 
-  xfjy-circle-service:
+  itxinfei-social-circle-service:
     build:
-      context: build/xfjy-circle-service
+      context: build/itxinfei-social-circle-service
       dockerfile: Dockerfile
     pull_policy: never
-    image: xfjy/xfjy-circle-service:${IMAGE_TAG:-latest}
-    container_name: xfjy-circle-service
+    image: itxinfei-social/itxinfei-social-circle-service:${IMAGE_TAG:-latest}
+    container_name: itxinfei-social-circle-service
     ports:
       - "18084:18084"
     networks:
-      - xfjy-app-net
+      - itxinfei-social-app-net
     restart: unless-stopped
     mem_limit: 384m
     environment: *common-env
@@ -171,17 +171,17 @@ services:
       retries: 3
       start_period: 120s
 
-  xfjy-video-service:
+  itxinfei-social-video-service:
     build:
-      context: build/xfjy-video-service
+      context: build/itxinfei-social-video-service
       dockerfile: Dockerfile
     pull_policy: never
-    image: xfjy/xfjy-video-service:${IMAGE_TAG:-latest}
-    container_name: xfjy-video-service
+    image: itxinfei-social/itxinfei-social-video-service:${IMAGE_TAG:-latest}
+    container_name: itxinfei-social-video-service
     ports:
       - "18085:18085"
     networks:
-      - xfjy-app-net
+      - itxinfei-social-app-net
     restart: unless-stopped
     mem_limit: 384m
     environment: *common-env
@@ -192,17 +192,17 @@ services:
       retries: 3
       start_period: 120s
 
-  xfjy-match-service:
+  itxinfei-social-match-service:
     build:
-      context: build/xfjy-match-service
+      context: build/itxinfei-social-match-service
       dockerfile: Dockerfile
     pull_policy: never
-    image: xfjy/xfjy-match-service:${IMAGE_TAG:-latest}
-    container_name: xfjy-match-service
+    image: itxinfei-social/itxinfei-social-match-service:${IMAGE_TAG:-latest}
+    container_name: itxinfei-social-match-service
     ports:
       - "18082:18082"
     networks:
-      - xfjy-app-net
+      - itxinfei-social-app-net
     restart: unless-stopped
     mem_limit: 384m
     environment: *common-env
@@ -213,17 +213,17 @@ services:
       retries: 3
       start_period: 120s
 
-  xfjy-message-service:
+  itxinfei-social-message-service:
     build:
-      context: build/xfjy-message-service
+      context: build/itxinfei-social-message-service
       dockerfile: Dockerfile
     pull_policy: never
-    image: xfjy/xfjy-message-service:${IMAGE_TAG:-latest}
-    container_name: xfjy-message-service
+    image: itxinfei-social/itxinfei-social-message-service:${IMAGE_TAG:-latest}
+    container_name: itxinfei-social-message-service
     ports:
       - "18086:18086"
     networks:
-      - xfjy-app-net
+      - itxinfei-social-app-net
     restart: unless-stopped
     mem_limit: 384m
     environment: *common-env
@@ -234,17 +234,17 @@ services:
       retries: 3
       start_period: 120s
 
-  xfjy-server:
+  itxinfei-social-server:
     build:
-      context: build/xfjy-server
+      context: build/itxinfei-social-server
       dockerfile: Dockerfile
     pull_policy: never
-    image: xfjy/xfjy-server:${IMAGE_TAG:-latest}
-    container_name: xfjy-server
+    image: itxinfei-social/itxinfei-social-server:${IMAGE_TAG:-latest}
+    container_name: itxinfei-social-server
     ports:
       - "18081:18081"
     networks:
-      - xfjy-app-net
+      - itxinfei-social-app-net
     restart: unless-stopped
     mem_limit: 512m
     environment:
@@ -257,17 +257,17 @@ services:
       retries: 3
       start_period: 120s
 
-  xfjy-recommend:
+  itxinfei-social-recommend:
     build:
-      context: build/xfjy-recommend
+      context: build/itxinfei-social-recommend
       dockerfile: Dockerfile
     pull_policy: never
-    image: xfjy/xfjy-recommend:${IMAGE_TAG:-latest}
-    container_name: xfjy-recommend
+    image: itxinfei-social/itxinfei-social-recommend:${IMAGE_TAG:-latest}
+    container_name: itxinfei-social-recommend
     ports:
       - "18087:18087"
     networks:
-      - xfjy-app-net
+      - itxinfei-social-app-net
     restart: unless-stopped
     mem_limit: 384m
     environment: *common-env
@@ -278,17 +278,17 @@ services:
       retries: 3
       start_period: 120s
 
-  xfjy-elasticsearch:
+  itxinfei-social-elasticsearch:
     build:
-      context: build/xfjy-elasticsearch
+      context: build/itxinfei-social-elasticsearch
       dockerfile: Dockerfile
     pull_policy: never
-    image: xfjy/xfjy-elasticsearch:${IMAGE_TAG:-latest}
-    container_name: xfjy-elasticsearch
+    image: itxinfei-social/itxinfei-social-elasticsearch:${IMAGE_TAG:-latest}
+    container_name: itxinfei-social-elasticsearch
     ports:
       - "18088:18088"
     networks:
-      - xfjy-app-net
+      - itxinfei-social-app-net
     restart: unless-stopped
     mem_limit: 384m
     environment: *common-env
@@ -299,17 +299,17 @@ services:
       retries: 3
       start_period: 120s
 
-  xfjy-pay-service:
+  itxinfei-social-pay-service:
     build:
-      context: build/xfjy-pay-service
+      context: build/itxinfei-social-pay-service
       dockerfile: Dockerfile
     pull_policy: never
-    image: xfjy/xfjy-pay-service:${IMAGE_TAG:-latest}
-    container_name: xfjy-pay-service
+    image: itxinfei-social/itxinfei-social-pay-service:${IMAGE_TAG:-latest}
+    container_name: itxinfei-social-pay-service
     ports:
       - "18089:18089"
     networks:
-      - xfjy-app-net
+      - itxinfei-social-app-net
     restart: unless-stopped
     mem_limit: 384m
     environment: *common-env

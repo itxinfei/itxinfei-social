@@ -10,10 +10,10 @@
 #   minio-init 为一次性任务，不加 mem_limit
 # ============================================================
 
-name: xfjy-middleware
+name: itxinfei-social-middleware
 
 networks:
-  xfjy-net:
+  itxinfei-social-net:
     driver: bridge
 
 volumes:
@@ -34,7 +34,7 @@ services:
 
   mysql:
     image: library/mysql:8.4.13
-    container_name: xfjy-mysql
+    container_name: itxinfei-social-mysql
     restart: unless-stopped
     mem_limit: 768m
     environment:
@@ -55,11 +55,11 @@ services:
       retries: 12
       start_period: 30s
     networks:
-      - xfjy-net
+      - itxinfei-social-net
 
   redis:
     image: library/redis:8.10.3-alpine
-    container_name: xfjy-redis
+    container_name: itxinfei-social-redis
     restart: unless-stopped
     mem_limit: 384m
     command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru --appendonly yes
@@ -73,11 +73,11 @@ services:
       timeout: 3s
       retries: 5
     networks:
-      - xfjy-net
+      - itxinfei-social-net
 
   mongo:
     image: library/mongo:8.2.12
-    container_name: xfjy-mongo
+    container_name: itxinfei-social-mongo
     restart: unless-stopped
     mem_limit: 512m
     environment:
@@ -94,11 +94,11 @@ services:
       retries: 6
       start_period: 20s
     networks:
-      - xfjy-net
+      - itxinfei-social-net
 
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:9.5.7
-    container_name: xfjy-es
+    container_name: itxinfei-social-es
     restart: unless-stopped
     mem_limit: 768m
     environment:
@@ -118,11 +118,11 @@ services:
       retries: 12
       start_period: 60s
     networks:
-      - xfjy-net
+      - itxinfei-social-net
 
   nacos:
     image: nacos/nacos-server:v3.3.1
-    container_name: xfjy-nacos
+    container_name: itxinfei-social-nacos
     restart: unless-stopped
     mem_limit: 512m
     environment:
@@ -150,11 +150,11 @@ services:
       retries: 12
       start_period: 30s
     networks:
-      - xfjy-net
+      - itxinfei-social-net
 
   rocketmq-namesrv:
     image: apache/rocketmq:5.5.0
-    container_name: xfjy-rocketmq-namesrv
+    container_name: itxinfei-social-rocketmq-namesrv
     restart: unless-stopped
     mem_limit: 384m
     command: sh mqnamesrv
@@ -165,11 +165,11 @@ services:
     volumes:
       - rocketmq-namesrv-logs:/home/rocketmq/logs
     networks:
-      - xfjy-net
+      - itxinfei-social-net
 
   rocketmq-broker:
     image: apache/rocketmq:5.5.0
-    container_name: xfjy-rocketmq-broker
+    container_name: itxinfei-social-rocketmq-broker
     restart: unless-stopped
     mem_limit: 768m
     depends_on:
@@ -185,11 +185,11 @@ services:
       - rocketmq-broker-store:/home/rocketmq/store
       - ./rocketmq/broker.conf:/home/rocketmq/rocketmq-5.3.1/conf/broker.conf:ro
     networks:
-      - xfjy-net
+      - itxinfei-social-net
 
   qdrant:
     image: qdrant/qdrant:v1.20.0
-    container_name: xfjy-qdrant
+    container_name: itxinfei-social-qdrant
     restart: unless-stopped
     mem_limit: 384m
     ports:
@@ -197,11 +197,11 @@ services:
     volumes:
       - qdrant-data:/qdrant/storage
     networks:
-      - xfjy-net
+      - itxinfei-social-net
 
   neo4j:
     image: library/neo4j:2026.10.2
-    container_name: xfjy-neo4j
+    container_name: itxinfei-social-neo4j
     restart: unless-stopped
     mem_limit: 768m
     environment:
@@ -222,12 +222,12 @@ services:
       retries: 10
       start_period: 40s
     networks:
-      - xfjy-net
+      - itxinfei-social-net
 
   minio:
     # 对象存储（替代阿里云 OSS）：S3 API 9000，管理控制台 9001
     image: minio/minio:${MINIO_VERSION:-RELEASE.2026-06-06T02-44-06Z}
-    container_name: xfjy-minio
+    container_name: itxinfei-social-minio
     restart: unless-stopped
     mem_limit: 384m
     command: server /data --console-address ":9001"
@@ -247,12 +247,12 @@ services:
       retries: 10
       start_period: 20s
     networks:
-      - xfjy-net
+      - itxinfei-social-net
 
   minio-init:
     # 一次性任务：创建业务桶 test-media 并设为公开下载（匿名可读），与 server minio.bucketName 对齐
     image: minio/mc:${MINIO_VERSION:-RELEASE.2026-06-06T02-44-06Z}
-    container_name: xfjy-minio-init
+    container_name: itxinfei-social-minio-init
     depends_on:
       minio:
         condition: service_healthy
@@ -270,14 +270,14 @@ services:
       mc ls local;
       "
     networks:
-      - xfjy-net
+      - itxinfei-social-net
 
-  # CI/CD 已迁移到 Gitea：见 deploy/docker-compose.gitea.yml（xfjy-gitea + xfjy-act-runner）
+  # CI/CD 已迁移到 Gitea：见 deploy/docker-compose.gitea.yml（itxinfei-social-gitea + itxinfei-social-act-runner）
 
   wukongim:
     # 即时消息/信令通道（替代环信）：HTTP API 5001、TCP 5100、WebSocket 5200、管理台 5300
     image: wukongim/wukongim:v1.2.0   # 已核实存在；本段 env/数据目录/healthcheck 均按 1.2.x 写，跨到 3.0.0 必须先重核 WK_* 与数据目录，别只改 tag
-    container_name: xfjy-wukongim
+    container_name: itxinfei-social-wukongim
     restart: unless-stopped
     mem_limit: 384m
     environment:
@@ -299,7 +299,7 @@ services:
       retries: 10
       start_period: 20s
     networks:
-      - xfjy-net
+      - itxinfei-social-net
 
   livekit:
     # 音视频 SFU 媒体服务器（替代环信音视频）：信令 7880、TCP 回退 7881、UDP 媒体 50000-51000
@@ -307,7 +307,7 @@ services:
     # 注意：--network host 模式下不映射端口，省掉 dockerd iptables 表（万级端口会让 dockerd 卡死）
     # 生产部署改为 bridge + 端口映射，按需调大到 5000-10000
     image: livekit/livekit-server:v1.13.11   # 已核实 Hub 最高稳定 tag；前端 SDK 不匹配时退回 v1.9.12
-    container_name: xfjy-livekit
+    container_name: itxinfei-social-livekit
     restart: unless-stopped
     mem_limit: 384m
     command: --config /etc/livekit/config.yaml

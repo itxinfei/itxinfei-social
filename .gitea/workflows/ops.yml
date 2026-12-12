@@ -14,7 +14,7 @@
 #   rollback_tag : rollback 专用：指定镜像 tag（commit 短 SHA）；留空 = 上一个成功版本
 #
 # 并发策略：
-#   - 独立并发组 xfjy-ops，cancel-in-progress=false：
+#   - 独立并发组 itxinfei-social-ops，cancel-in-progress=false：
 #     运维操作（尤其 rollback）一旦开始不应被中途取消，排队串行执行
 #
 # 回滚语义（与 deploy.yml 的 tag 轮换配套）：
@@ -53,24 +53,24 @@ on:
           - 'all · 全部（11个后端微服务 + 2个前端）'
           - 'app · App H5（手机端页面）'
           - 'admin · 后台管理前端'
-          - 'xfjy-gateway · 网关（唯一对外入口 :8090）'
-          - 'xfjy-sso · 登录认证（Sa-Token :18080）'
-          - 'xfjy-user-service · 用户服务（资料/关系 :18090）'
-          - 'xfjy-circle-service · 圈子动态（:18084）'
-          - 'xfjy-video-service · 小视频（:18085）'
-          - 'xfjy-match-service · 匹配（附近的人/探花 :18082）'
-          - 'xfjy-message-service · 消息/IM Token（:18086）'
-          - 'xfjy-server · 主业务 BFF（上传/编排 :18081）'
-          - 'xfjy-recommend · 推荐消费者（双塔算法，无端口）'
-          - 'xfjy-elasticsearch · ES 检索服务（无端口）'
-          - 'xfjy-pay-service · 支付/VIP（:18089）'
+          - 'itxinfei-social-gateway · 网关（唯一对外入口 :8090）'
+          - 'itxinfei-social-sso · 登录认证（Sa-Token :18080）'
+          - 'itxinfei-social-user-service · 用户服务（资料/关系 :18090）'
+          - 'itxinfei-social-circle-service · 圈子动态（:18084）'
+          - 'itxinfei-social-video-service · 小视频（:18085）'
+          - 'itxinfei-social-match-service · 匹配（附近的人/探花 :18082）'
+          - 'itxinfei-social-message-service · 消息/IM Token（:18086）'
+          - 'itxinfei-social-server · 主业务 BFF（上传/编排 :18081）'
+          - 'itxinfei-social-recommend · 推荐消费者（双塔算法，无端口）'
+          - 'itxinfei-social-elasticsearch · ES 检索服务（无端口）'
+          - 'itxinfei-social-pay-service · 支付/VIP（:18089）'
       rollback_tag:
         description: 'rollback 专用：回滚到指定镜像 tag（commit 短 SHA，如 abc1234）；留空 = 回滚到上一个成功部署版本'
         required: false
         default: ''
 
 concurrency:
-  group: xfjy-ops
+  group: itxinfei-social-ops
   cancel-in-progress: false
 
 env:
@@ -84,7 +84,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     container:
-      image: xfjy/ci:latest
+      image: itxinfei-social/ci:latest
       volumes:
         - /home/itxinfei/.cache/ci-state:/opt/ci-state
     env:
@@ -98,7 +98,7 @@ jobs:
           mkdir -p /ci
           cd /ci
           git init -q .
-          git remote add origin http://gitea:3000/admin/xfjy.git
+          git remote add origin http://gitea:3000/admin/itxinfei-social.git
           if ! git fetch -q --depth 1 origin "${CI_SHA}"; then
             echo "[checkout] 按 SHA fetch 失败，回退按分支 fetch: ${CI_REF}"
             git fetch -q --depth 1 origin "refs/heads/${CI_REF}"

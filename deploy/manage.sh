@@ -3,29 +3,29 @@
 # 心飞交友 - 统一部署管理脚本
 #
 # 覆盖三组 Docker 编排：
-#   - 后端微服务（11 个 Spring Boot）：deploy/docker-compose.app.yml  → 工程名 xfjy-app
-#   - 后台管理系统 admin（Vue3）      ：deploy/docker-compose.web.yml  → 工程名 xfjy-web
-#   - App H5（uni-app）              ：deploy/docker-compose.web.yml  → 工程名 xfjy-web
+#   - 后端微服务（11 个 Spring Boot）：deploy/docker-compose.app.yml  → 工程名 itxinfei-social-app
+#   - 后台管理系统 admin（Vue3）      ：deploy/docker-compose.web.yml  → 工程名 itxinfei-social-web
+#   - App H5（uni-app）              ：deploy/docker-compose.web.yml  → 工程名 itxinfei-social-web
 #
 # 用法：
 #   bash deploy/manage.sh up|deploy all                 # 全部（后端微服务 + admin + h5）
 #   bash deploy/manage.sh up|deploy backend             # 全部后端微服务（11 个）
 #   bash deploy/manage.sh up|deploy admin               # 只部署后台管理系统（Vue3）
 #   bash deploy/manage.sh up|deploy app                 # 只部署 App H5（uni-app，h5 同义）
-#   bash deploy/manage.sh up|deploy xfjy-server         # 只部署某一个微服务
-#   bash deploy/manage.sh up|deploy xfjy-server xfjy-admin  # 多个（可跨前后端）
+#   bash deploy/manage.sh up|deploy itxinfei-social-server         # 只部署某一个微服务
+#   bash deploy/manage.sh up|deploy itxinfei-social-server itxinfei-social-admin  # 多个（可跨前后端）
 #   bash deploy/manage.sh down|restart|build|status     # 停止/重启/构建/查看状态（同样支持上述目标）
-#   bash deploy/manage.sh logs xfjy-server              # 跟踪日志
+#   bash deploy/manage.sh logs itxinfei-social-server              # 跟踪日志
 #   bash deploy/manage.sh clean                         # 清理垃圾（悬空镜像/停止容器/构建缓存/旧日志）
 #   bash deploy/manage.sh clean --all                   # 彻底清理（额外含未使用数据卷，慎用）
 #
-# 目标别名：all=全部；backend=全部后端微服务；admin=xfjy-admin；app/h5=xfjy-h5
+# 目标别名：all=全部；backend=全部后端微服务；admin=itxinfei-social-admin；app/h5=itxinfei-social-h5
 #
 # 说明：
 #   - 密码等敏感项从 deploy/.env 读取（该文件被 .gitignore 排除，不入库）；
 #     文件不存在时退回 compose 内置默认值（仅适合本地/测试）。
 #   - 后端服务用 network_mode: host，直接复用宿主机已映射的中间件端口。
-#   - 固定 compose 工程名（-p xfjy-app / -p xfjy-web），重复执行只会重建变化的服务。
+#   - 固定 compose 工程名（-p itxinfei-social-app / -p itxinfei-social-web），重复执行只会重建变化的服务。
 # ============================================================
 set -euo pipefail
 
@@ -49,27 +49,27 @@ export IMAGE_TAG
 
 APP_COMPOSE="deploy/docker-compose.app.yml"
 WEB_COMPOSE="deploy/docker-compose.web.yml"
-APP_PROJECT="xfjy-app"
-WEB_PROJECT="xfjy-web"
+APP_PROJECT="itxinfei-social-app"
+WEB_PROJECT="itxinfei-social-web"
 ENV_FILE="deploy/.env"
 
 # ---- 服务清单 ----
 BACKEND_SERVICES=(
-  xfjy-gateway
-  xfjy-sso
-  xfjy-user-service
-  xfjy-circle-service
-  xfjy-video-service
-  xfjy-match-service
-  xfjy-message-service
-  xfjy-server
-  xfjy-recommend
-  xfjy-elasticsearch
-  xfjy-pay-service
+  itxinfei-social-gateway
+  itxinfei-social-sso
+  itxinfei-social-user-service
+  itxinfei-social-circle-service
+  itxinfei-social-video-service
+  itxinfei-social-match-service
+  itxinfei-social-message-service
+  itxinfei-social-server
+  itxinfei-social-recommend
+  itxinfei-social-elasticsearch
+  itxinfei-social-pay-service
 )
 WEB_SERVICES=(
-  xfjy-admin
-  xfjy-h5
+  itxinfei-social-admin
+  itxinfei-social-h5
 )
 ALL_SERVICES=("${BACKEND_SERVICES[@]}" "${WEB_SERVICES[@]}")
 
@@ -105,7 +105,7 @@ compose_cmd() {
 }
 
 # 按服务名/目标别名分组，分别落到 app / web 两套编排
-# 目标别名：all=全部；backend=全部后端微服务；admin=xfjy-admin；app/h5=xfjy-h5；其余为具体服务名
+# 目标别名：all=全部；backend=全部后端微服务；admin=itxinfei-social-admin；app/h5=itxinfei-social-h5；其余为具体服务名
 resolve_targets() {
   local -a targets=("$@")
   local -a expanded=()
@@ -114,8 +114,8 @@ resolve_targets() {
     case "${t}" in
       all)        expanded+=("${BACKEND_SERVICES[@]}" "${WEB_SERVICES[@]}") ;;
       backend)    expanded+=("${BACKEND_SERVICES[@]}") ;;
-      admin)      expanded+=("xfjy-admin") ;;
-      app|h5)     expanded+=("xfjy-h5") ;;
+      admin)      expanded+=("itxinfei-social-admin") ;;
+      app|h5)     expanded+=("itxinfei-social-h5") ;;
       *)          expanded+=("${t}") ;;
     esac
   done
@@ -182,7 +182,7 @@ do_status() {
   log "前端（工程 ${WEB_PROJECT}）"
   docker compose -p "${WEB_PROJECT}" -f "${WEB_COMPOSE}" ps 2>/dev/null || true
   log "全部相关容器"
-  docker ps --filter "name=xfjy-" --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}" || true
+  docker ps --filter "name=itxinfei-social-" --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}" || true
 }
 
 # 暂存最小构建上下文
@@ -206,7 +206,7 @@ stage_contexts() {
 do_logs() {
   local svc="${1:-}"
   if [ -z "${svc}" ]; then
-    err "logs 需要指定服务名，例如：bash deploy/manage.sh logs xfjy-server"
+    err "logs 需要指定服务名，例如：bash deploy/manage.sh logs itxinfei-social-server"
     exit 1
   fi
   # 注意：禁止 -f（follow）——CI 工作流里调用本命令，-f 会永久阻塞 job 并堵死整个部署队列
@@ -232,7 +232,7 @@ do_clean() {
   # 2.5 删除旧 tag 镜像（保留每仓库最新 2 个 tag、latest、运行中容器镜像）
   local running_tags repo idx tag created
   running_tags="$(docker ps --format '{{.Image}}' 2>/dev/null | sort -u || true)"
-  for repo in $(docker images --format '{{.Repository}}' 2>/dev/null | grep '^xfjy/' | sort -u || true); do
+  for repo in $(docker images --format '{{.Repository}}' 2>/dev/null | grep '^itxinfei-social/' | sort -u || true); do
     idx=0
     while IFS=$'\t' read -r tag created; do
       if [ -z "${tag}" ] || [ "${tag}" = "<none>" ]; then continue; fi
@@ -256,17 +256,17 @@ do_clean() {
     docker volume prune -f 2>/dev/null || true
   fi
 
-  # 6. CI 镜像保护：xfjy/ci:latest 是 act_runner 拉起 job 容器的必需镜像，缺失则 CI 全挂
-  if ! docker image inspect xfjy/ci:latest >/dev/null 2>&1; then
-    warn "xfjy/ci:latest 镜像缺失，自动重建中..."
+  # 6. CI 镜像保护：itxinfei-social/ci:latest 是 act_runner 拉起 job 容器的必需镜像，缺失则 CI 全挂
+  if ! docker image inspect itxinfei-social/ci:latest >/dev/null 2>&1; then
+    warn "itxinfei-social/ci:latest 镜像缺失，自动重建中..."
     if [ -f "${SCRIPT_DIR}/gitea/Dockerfile.ci" ]; then
-      if docker build -f "${SCRIPT_DIR}/gitea/Dockerfile.ci" -t xfjy/ci:latest "${SCRIPT_DIR}/gitea"; then
-        ok "xfjy/ci:latest 重建完成"
+      if docker build -f "${SCRIPT_DIR}/gitea/Dockerfile.ci" -t itxinfei-social/ci:latest "${SCRIPT_DIR}/gitea"; then
+        ok "itxinfei-social/ci:latest 重建完成"
       else
-        warn "xfjy/ci:latest 重建失败，请手动执行：docker build -f deploy/gitea/Dockerfile.ci -t xfjy/ci:latest deploy/gitea"
+        warn "itxinfei-social/ci:latest 重建失败，请手动执行：docker build -f deploy/gitea/Dockerfile.ci -t itxinfei-social/ci:latest deploy/gitea"
       fi
     else
-      warn "Dockerfile.ci 不存在（${SCRIPT_DIR}/gitea/Dockerfile.ci），请手动重建 xfjy/ci:latest"
+      warn "Dockerfile.ci 不存在（${SCRIPT_DIR}/gitea/Dockerfile.ci），请手动重建 itxinfei-social/ci:latest"
     fi
   fi
 
@@ -326,7 +326,7 @@ main() {
         echo "[ERROR] 后端服务启动失败，容器状态："
         docker compose -p "${APP_PROJECT}" -f "${APP_COMPOSE}" ps
         echo "---- 失败容器日志（最近 80 行）----"
-        for c in $(docker ps -a --filter "name=xfjy-" --format "{{.Names}}" | head -20); do
+        for c in $(docker ps -a --filter "name=itxinfei-social-" --format "{{.Names}}" | head -20); do
           status=$(docker inspect --format "{{.State.Status}}" "${c}" 2>/dev/null || echo "unknown")
           echo ">> ${c} 状态=${status}"
           if [ "${status}" != "running" ] && [ "${status}" != "exited" ]; then

@@ -2,7 +2,7 @@
 -- 幂等：可重复执行；已存在同名索引时跳过
 -- 前置：执行前确认没有重复手机号，否则 ALTER 会失败并提示 Duplicate entry
 --   SELECT mobile, COUNT(*) c FROM tb_user GROUP BY mobile HAVING c > 1;
-USE xfjy;
+USE itxinfei-social;
 SET NAMES utf8mb4;
 
 -- ----------------------------

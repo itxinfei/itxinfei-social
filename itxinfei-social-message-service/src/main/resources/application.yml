@@ -1,0 +1,30 @@
+server:
+  port: 18086
+
+spring:
+  application:
+    name: itxinfei-social-message-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.20.88:8848
+        username: nacos
+        password: nacos
+        namespace:
+        # 默认不注册，仅订阅（discovery 仍可用）：本地裸跑通常只起部分服务，
+        # 注册后会被网关/其他服务轮询到并因下游不可达返回 503。
+        # CI/容器打包由 deploy/application-local.ci.yml 覆盖为 true；本地需参与服务发现时
+        # 在 application-local.yml 里显式设回 true。
+        register-enabled: false
+  profiles:
+    active: local
+
+# 内部服务鉴权 Token（可选逗号分隔，生产环境建议通过 INTERNAL_AUTH_TOKENS 环境变量注入覆盖）
+internal:
+  auth:
+    tokens: itxinfei-social-internal-dev-token-change-in-prod
+
+# WuKongIM 开源 IM 服务端配置（REST API 对接）
+# API 无需鉴权（内部系统专用），仅需服务地址；端口 5001 与 docker-compose.middleware.yml 对应
+wukongim:
+  api-host: http://192.168.20.88:5001

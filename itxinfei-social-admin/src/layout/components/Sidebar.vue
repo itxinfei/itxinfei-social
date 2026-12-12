@@ -1,0 +1,208 @@
+<template>
+  <div class="sidebar-wrapper">
+    <!-- Logo：用 router-link 渲染为真链接，键盘可聚焦回车跳转，替代 div@click 的不可达语义 -->
+    <router-link to="/dashboard" class="sidebar-logo" aria-label="返回数据看板">
+      <img
+        v-if="collapsed"
+        class="logo-icon"
+        src="/logo/logo-icon-transparent.png"
+        alt="心飞交友"
+      />
+      <img
+        v-else
+        class="logo-horizontal"
+        src="/logo/logo-horizontal-transparent.png"
+        alt="心飞交友后台"
+      />
+    </router-link>
+
+    <!-- 菜单（清新卡片式：白色背景，玫红激活态） -->
+    <el-scrollbar>
+      <el-menu
+        :default-active="activeMenu"
+        :collapse="collapsed"
+        :collapse-transition="false"
+        :unique-opened="true"
+        background-color="var(--itxinfei-social-sidebar-bg)"
+        text-color="var(--itxinfei-social-sidebar-text)"
+        active-text-color="var(--itxinfei-social-sidebar-active-text)"
+        router
+        class="sidebar-menu"
+      >
+        <template v-for="menuRoute in menuRoutes" :key="menuRoute.path">
+          <!-- 可见子项为 0：跳过（防御空菜单） -->
+          <template v-if="visibleChildrenOf(menuRoute).length > 0">
+            <!-- 单可见子项：顶级菜单项（若依单路由平铺） -->
+            <el-menu-item
+              v-if="visibleChildrenOf(menuRoute).length === 1"
+              :index="joinPath(menuRoute.path, visibleChildrenOf(menuRoute)[0].path || '')"
+            >
+              <el-icon><component :is="visibleChildrenOf(menuRoute)[0].meta?.icon || menuRoute.meta?.icon" /></el-icon>
+              <template #title>{{ visibleChildrenOf(menuRoute)[0].meta?.title }}</template>
+            </el-menu-item>
+
+            <!-- 多可见子项：el-sub-menu 分组（若依风格，折叠后 hover 弹出 popup） -->
+            <el-sub-menu v-else :index="menuRoute.path">
+              <template #title>
+                <el-icon><component :is="menuRoute.meta?.icon" /></el-icon>
+                <span>{{ menuRoute.meta?.title }}</span>
+              </template>
+              <el-menu-item
+                v-for="child in visibleChildrenOf(menuRoute)"
+                :key="child.path"
+                :index="joinPath(menuRoute.path, child.path)"
+              >
+                <el-icon><component :is="child.meta?.icon" /></el-icon>
+                <template #title>{{ child.meta?.title }}</template>
+              </el-menu-item>
+            </el-sub-menu>
+          </template>
+        </template>
+      </el-menu>
+    </el-scrollbar>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { useAppStore } from '@/stores/app'
+import { useAuthStore } from '@/stores/auth'
+import { routes } from '@/router'
+
+const route = useRoute()
+const appStore = useAppStore()
+const authStore = useAuthStore()
+
+const collapsed = computed(() => appStore.sidebarCollapsed)
+
+// 过滤出需要显示的菜单路由（排除登录页和404）
+const menuRoutes = computed(() =>
+  routes.filter((r) => !r.meta?.hidden && r.path !== '/login' && r.path !== '/:pathMatch(.*)*')
+)
+
+// 提取路由中非 hidden 且当前角色有权访问的可见子项
+const visibleChildrenOf = (r: (typeof routes)[number]) =>
+  (r.children || []).filter(
+    (c) => !c.meta?.hidden && authStore.hasRole(c.meta?.roles as string[] | undefined)
+  )
+
+// 拼接父/子路径，避免根路由 '/' 拼出 '//dashboard' 导致菜单不高亮
+const joinPath = (parent: string, child: string) => {
+  const base = parent.endsWith('/') ? parent.slice(0, -1) : parent
+  return `${base}/${child}`
+}
+
+// 当前激活菜单
+const activeMenu = computed(() => {
+  return (route.meta?.activeMenu as string) || route.path
+})
+</script>
+
+<style scoped>
+.sidebar-wrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-logo {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: var(--itxinfei-social-sidebar-bg);
+  border-bottom: 1px solid var(--itxinfei-social-sidebar-border);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.logo-icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.logo-horizontal {
+  height: 38px;
+  max-width: 180px;
+  object-fit: contain;
+}
+
+.el-scrollbar {
+  flex: 1;
+}
+
+/* ==================== 清新卡片式主题 ==================== */
+.sidebar-menu {
+  border-right: 1px solid var(--itxinfei-social-sidebar-border);
+}
+
+/* 菜单文字：统一用侧边栏字号令牌，避免 Element 默认 14px 偏小 */
+:deep(.el-menu-item),
+:deep(.el-sub-menu__title) {
+  font-size: var(--itxinfei-social-sidebar-font-size);
+}
+
+/* ------------------------------------------------------------------
+ * 以下菜单覆盖规则统一使用 !important：
+ * Element Plus el-menu 组件内部以高优先级选择器预设 hover/active
+ * 配色（如 .el-menu-item:hover），不提升优先级无法覆盖。
+ * 详见 AGENTS.md §7.2 / §11 存量豁免。
+ * ------------------------------------------------------------------ */
+/* 顶级菜单项 hover */
+:deep(.el-menu-item:hover) {
+  background-color: var(--itxinfei-social-sidebar-hover) !important;
+  color: var(--itxinfei-social-text-primary) !important;
+}
+
+/* 顶级菜单项激活 - 仅淡玫红底 + 深玫红字，去掉左竖条与加粗（三重强调减法） */
+:deep(.el-menu-item.is-active) {
+  background-color: var(--itxinfei-social-sidebar-active-bg) !important;
+  color: var(--itxinfei-social-sidebar-active-text) !important;
+}
+
+/* sub-menu 标题 hover */
+:deep(.el-sub-menu__title:hover) {
+  background-color: var(--itxinfei-social-sidebar-hover) !important;
+  color: var(--itxinfei-social-text-primary) !important;
+}
+
+/* 子菜单区域底色 */
+:deep(.el-sub-menu .el-menu) {
+  background-color: var(--itxinfei-social-sidebar-sub-bg) !important;
+}
+
+/* 子菜单项 hover */
+:deep(.el-sub-menu .el-menu-item:hover) {
+  background-color: var(--itxinfei-social-sidebar-hover) !important;
+}
+
+/* 子菜单项激活 */
+:deep(.el-sub-menu .el-menu-item.is-active) {
+  background-color: var(--itxinfei-social-sidebar-active-bg) !important;
+  color: var(--itxinfei-social-sidebar-active-text) !important;
+}
+
+/* 折叠 popup 弹层 */
+:deep(.el-menu--popup) {
+  background-color: var(--itxinfei-social-sidebar-bg) !important;
+  border: 1px solid var(--itxinfei-social-sidebar-border);
+  border-radius: var(--itxinfei-social-radius-md);
+  box-shadow: var(--itxinfei-social-shadow-dropdown);
+}
+:deep(.el-menu--popup .el-menu-item:hover) {
+  background-color: var(--itxinfei-social-sidebar-hover) !important;
+}
+:deep(.el-menu--popup .el-menu-item.is-active) {
+  background-color: var(--itxinfei-social-sidebar-active-bg) !important;
+  color: var(--itxinfei-social-sidebar-active-text) !important;
+}
+
+/* 折叠态下 sub-menu 标题居中 */
+:deep(.el-menu--collapse .el-sub-menu__title) {
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- 折叠态内距视觉微调，见 AGENTS.md §11 存量豁免 */
+  padding: 0 18px !important;
+}
+</style>

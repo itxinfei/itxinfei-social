@@ -18,7 +18,7 @@
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://192.168.20.88:3306/xfjy?useUnicode=true&characterEncoding=utf8&autoReconnect=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://192.168.20.88:3306/itxinfei-social?useUnicode=true&characterEncoding=utf8&autoReconnect=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
     username: root
     password: 123456
     hikari:
@@ -48,7 +48,7 @@ spring:
         # CI/容器部署必须注册，否则网关无法发现 BFF、各服务也无法互相发现。
         register-enabled: true
 
-xfjy:
+itxinfei-social:
   neo4j:
     # 覆盖 base application.yml 的空默认值，直连运行间 Neo4j 的真实密码
     password: ${NEO4J_PASSWORD:itxinfei123456}

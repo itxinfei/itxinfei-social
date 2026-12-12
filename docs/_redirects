@@ -10,12 +10,12 @@
 
 /itxinfei-dating        /itxinfei-dating/      301
 /itxinfei-dating/*      /:splat       200
-# Cloudflare Pages 路径前缀映射（GitHub Pages 自带 /xfjy/，CF 站点根无前缀）
+# Cloudflare Pages 路径前缀映射（GitHub Pages 自带 /itxinfei-social/，CF 站点根无前缀）
 # 顺序敏感：以下两条必须在其他规则之前，首条命中即生效。
-/xfjy/       /            200
+/itxinfei-social/       /            200
 
-/xfjy        /xfjy/      301
-/xfjy/*      /:splat       200
+/itxinfei-social        /itxinfei-social/      301
+/itxinfei-social/*      /:splat       200
 
 
 

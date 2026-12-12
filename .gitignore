@@ -62,60 +62,60 @@ target/
 !/deploy/**
 
 # 7) 后端/微服务源码与构建描述
-!/xfjy-*/pom.xml
-!/xfjy-*/README.md
-!/xfjy-*/src/**
+!/itxinfei-social-*/pom.xml
+!/itxinfei-social-*/README.md
+!/itxinfei-social-*/src/**
 
-# 8) xfjy-admin（截图产物、.vscode 不放行）
-!/xfjy-admin/src/**
-!/xfjy-admin/public/**
-!/xfjy-admin/index.html
-!/xfjy-admin/package.json
-!/xfjy-admin/package-lock.json
-!/xfjy-admin/vite.config.ts
-!/xfjy-admin/tsconfig.json
-!/xfjy-admin/tsconfig.app.json
-!/xfjy-admin/tsconfig.node.json
-!/xfjy-admin/eslint.config.mjs
-!/xfjy-admin/stylelint.config.mjs
-!/xfjy-admin/stylelint-baseline.json
-!/xfjy-admin/stylelint.ui-guard.mjs
-!/xfjy-admin/ui-style-baseline.json
-!/xfjy-admin/scripts/stylelint-gate.mjs
-!/xfjy-admin/scripts/ui-style.mjs
-!/xfjy-admin/tests/visual/**
-!/xfjy-admin/playwright.config.ts
-!/xfjy-admin/.env.e2e.example
-!/xfjy-admin/.env.development
-!/xfjy-admin/.env.production
-!/xfjy-admin/.gitignore
-!/xfjy-admin/README.md
+# 8) itxinfei-social-admin（截图产物、.vscode 不放行）
+!/itxinfei-social-admin/src/**
+!/itxinfei-social-admin/public/**
+!/itxinfei-social-admin/index.html
+!/itxinfei-social-admin/package.json
+!/itxinfei-social-admin/package-lock.json
+!/itxinfei-social-admin/vite.config.ts
+!/itxinfei-social-admin/tsconfig.json
+!/itxinfei-social-admin/tsconfig.app.json
+!/itxinfei-social-admin/tsconfig.node.json
+!/itxinfei-social-admin/eslint.config.mjs
+!/itxinfei-social-admin/stylelint.config.mjs
+!/itxinfei-social-admin/stylelint-baseline.json
+!/itxinfei-social-admin/stylelint.ui-guard.mjs
+!/itxinfei-social-admin/ui-style-baseline.json
+!/itxinfei-social-admin/scripts/stylelint-gate.mjs
+!/itxinfei-social-admin/scripts/ui-style.mjs
+!/itxinfei-social-admin/tests/visual/**
+!/itxinfei-social-admin/playwright.config.ts
+!/itxinfei-social-admin/.env.e2e.example
+!/itxinfei-social-admin/.env.development
+!/itxinfei-social-admin/.env.production
+!/itxinfei-social-admin/.gitignore
+!/itxinfei-social-admin/README.md
 
-# 9) xfjy-app（docs 下的演示截图 / GIF 已放行；temp_*.json 与 _ 前缀脚本默认不放行，按需单独白名单）
-!/xfjy-app/src/**
-!/xfjy-app/docs/**
-!/xfjy-app/index.html
-!/xfjy-app/package.json
-!/xfjy-app/package-lock.json
-!/xfjy-app/vite.config.ts
-!/xfjy-app/tsconfig.json
-!/xfjy-app/shims-uni.d.ts
-!/xfjy-app/uno.config.ts
-!/xfjy-app/eslint.config.mjs
-!/xfjy-app/stylelint.config.cjs
-!/xfjy-app/stylelint.ui-guard.mjs
-!/xfjy-app/ui-style-baseline.json
-!/xfjy-app/.gitignore
-!/xfjy-app/.env.production
-!/xfjy-app/scripts/gen-icons.mjs
-!/xfjy-app/scripts/check-tabbar.mjs
-!/xfjy-app/scripts/_record-demo-gif.mjs
-!/xfjy-app/scripts/ui-style.mjs
+# 9) itxinfei-social-app（docs 下的演示截图 / GIF 已放行；temp_*.json 与 _ 前缀脚本默认不放行，按需单独白名单）
+!/itxinfei-social-app/src/**
+!/itxinfei-social-app/docs/**
+!/itxinfei-social-app/index.html
+!/itxinfei-social-app/package.json
+!/itxinfei-social-app/package-lock.json
+!/itxinfei-social-app/vite.config.ts
+!/itxinfei-social-app/tsconfig.json
+!/itxinfei-social-app/shims-uni.d.ts
+!/itxinfei-social-app/uno.config.ts
+!/itxinfei-social-app/eslint.config.mjs
+!/itxinfei-social-app/stylelint.config.cjs
+!/itxinfei-social-app/stylelint.ui-guard.mjs
+!/itxinfei-social-app/ui-style-baseline.json
+!/itxinfei-social-app/.gitignore
+!/itxinfei-social-app/.env.production
+!/itxinfei-social-app/scripts/gen-icons.mjs
+!/itxinfei-social-app/scripts/check-tabbar.mjs
+!/itxinfei-social-app/scripts/_record-demo-gif.mjs
+!/itxinfei-social-app/scripts/ui-style.mjs
 
-# 10) xfjy-recsys（训练代码入库；output/ 模型产物不入库）
-!/xfjy-recsys/README.md
-!/xfjy-recsys/requirements.txt
-!/xfjy-recsys/train/**
+# 10) itxinfei-social-recsys（训练代码入库；output/ 模型产物不入库）
+!/itxinfei-social-recsys/README.md
+!/itxinfei-social-recsys/requirements.txt
+!/itxinfei-social-recsys/train/**
 
 # 11) 安全/产物兜底（必须放在所有 `!` 之后，覆盖上面的放行）
 __pycache__/

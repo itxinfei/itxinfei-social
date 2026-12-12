@@ -1,0 +1,47 @@
+<template>
+  <div class="page-header">
+    <div class="page-header__main">
+      <h1 class="page-header__title">{{ title }}</h1>
+      <p v-if="subtitle" class="page-header__subtitle">{{ subtitle }}</p>
+    </div>
+    <div v-if="$slots.actions" class="page-header__actions">
+      <slot name="actions" />
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+defineProps<{
+  title: string
+  subtitle?: string
+}>()
+</script>
+
+<style scoped>
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--itxinfei-social-space-4);
+}
+
+.page-header__title {
+  font-size: var(--itxinfei-social-font-size-lg);
+  font-weight: 600;
+  color: var(--itxinfei-social-text-primary);
+  line-height: 1.4;
+}
+
+.page-header__subtitle {
+  font-size: var(--itxinfei-social-font-size-sm);
+  color: var(--itxinfei-social-text-secondary);
+  margin-top: var(--itxinfei-social-space-1);
+}
+
+.page-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--itxinfei-social-space-2);
+  flex-shrink: 0;
+}
+</style>

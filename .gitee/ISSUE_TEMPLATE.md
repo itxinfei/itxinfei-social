@@ -9,7 +9,7 @@
 - 部署方式：本地裸机 / Docker Compose / 其他
 - 操作系统与版本：
 - JDK / Node 版本：
-- 涉及模块（如 `xfjy-server` / `xfjy-app` / `xfjy-admin` / `deploy`）：
+- 涉及模块（如 `itxinfei-social-server` / `itxinfei-social-app` / `itxinfei-social-admin` / `deploy`）：
 - 复现频率（必现 / 偶发）：
 
 ## 复现步骤（Bug 必填）

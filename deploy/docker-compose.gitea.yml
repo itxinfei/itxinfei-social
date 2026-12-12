@@ -8,12 +8,12 @@
 #
 # 用法：
 #   # 1) 先构建 CI 镜像（必须在宿主机跑，镜像才进宿主 docker，act_runner 才能拉起 job 容器）
-#   docker build -f deploy/gitea/Dockerfile.ci -t xfjy/ci:latest deploy/gitea
+#   docker build -f deploy/gitea/Dockerfile.ci -t itxinfei-social/ci:latest deploy/gitea
 #   # 2) 在 Gitea 后台「管理 → Runner → 创建 Runner」拿到注册令牌，写入下方 GITEA_RUNNER_TOKEN
 #   #    （可放 deploy/gitea/.env，切勿把明文提交进仓库）
 #   docker compose -f deploy/docker-compose.gitea.yml --env-file deploy/gitea/.env up -d
 # ============================================================
-name: xfjy-gitea
+name: itxinfei-social-gitea
 
 networks:
   gitea-net:
@@ -30,7 +30,7 @@ services:
     # 28.0 breaking：actions 新增 RUN_RETENTION_DAYS（默认 400 天清理历史 run），
     # 下方显式设 0 = 永不自动清理；Git 网络操作改走内部代理，升级后需验证 clone/push
     image: gitea/gitea:28.3.0
-    container_name: xfjy-gitea
+    container_name: itxinfei-social-gitea
     restart: unless-stopped
     environment:
       GITEA__server__APP_DATA_PATH: /data/gitea
@@ -64,7 +64,7 @@ services:
     # 注册信息持久化在 runner-config 卷（/data/.runner），升级镜像无需重新注册；
     # 旧版 gitea/act_runner / gitea/runner:2.0.0 标签均已废弃
     image: gitea/runner:5.2.4
-    container_name: xfjy-act-runner
+    container_name: itxinfei-social-act-runner
     restart: unless-stopped
     # GITEA_RUNNER_TOKEN 来自 Gitea 后台「管理 → Runner → 创建 Runner」生成的注册令牌
     environment:
@@ -72,10 +72,10 @@ services:
       # 写成后者会报 "instance address is empty" 导致 runner 无法注册
       GITEA_INSTANCE_URL: http://gitea:3000
       GITEA_RUNNER_REGISTRATION_TOKEN: ${GITEA_RUNNER_TOKEN}
-      GITEA_RUNNER_NAME: xfjy-runner
+      GITEA_RUNNER_NAME: itxinfei-social-runner
       # 标签 ubuntu-latest 直接映射到我们的 CI 镜像，保证 job 容器含 JDK25/Maven39/Node22/ssh；
       # 工作流里的 container.image 与之保持一致（双保险）。
-      GITEA_RUNNER_LABELS: "ubuntu-latest:docker://xfjy/ci:latest"
+      GITEA_RUNNER_LABELS: "ubuntu-latest:docker://itxinfei-social/ci:latest"
       # 指向 runner 配置文件（关键：container.network 让 job 容器加入 gitea-net，
       # 否则 job 内 checkout 会报 "Could not resolve host: gitea"）
       CONFIG_FILE: /config/config.yaml

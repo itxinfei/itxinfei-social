@@ -23,9 +23,9 @@ FINGERPRINT_DIR="${CI_STATE_DIR}/fingerprints"
 ACTION="${1:-save}"
 
 ALL_MODULES=(
-  xfjy-gateway xfjy-sso xfjy-user-service xfjy-circle-service
-  xfjy-video-service xfjy-match-service xfjy-message-service
-  xfjy-api xfjy-server xfjy-recommend xfjy-elasticsearch xfjy-pay-service
+  itxinfei-social-gateway itxinfei-social-sso itxinfei-social-user-service itxinfei-social-circle-service
+  itxinfei-social-video-service itxinfei-social-match-service itxinfei-social-message-service
+  itxinfei-social-api itxinfei-social-server itxinfei-social-recommend itxinfei-social-elasticsearch itxinfei-social-pay-service
 )
 
 log() { printf '%s[cache]%s %s\n' $'\033[36m' $'\033[0m' "$*"; }
@@ -73,8 +73,8 @@ save_fingerprints() {
     dir_fingerprint "${m}/src" "${m}/pom.xml" | sha256sum | cut -d' ' -f1 > "${FINGERPRINT_DIR}/${m}.fp"
   done
   sha256sum pom.xml | cut -d' ' -f1 > "${FINGERPRINT_DIR}/__root_pom__.fp"
-  dir_fingerprint xfjy-admin/src xfjy-admin/package.json xfjy-admin/vite.config.ts xfjy-admin/index.html | sha256sum | cut -d' ' -f1 > "${FINGERPRINT_DIR}/__admin__.fp"
-  dir_fingerprint xfjy-app/src xfjy-app/package.json xfjy-app/vite.config.ts xfjy-app/manifest.json | sha256sum | cut -d' ' -f1 > "${FINGERPRINT_DIR}/__app__.fp"
+  dir_fingerprint itxinfei-social-admin/src itxinfei-social-admin/package.json itxinfei-social-admin/vite.config.ts itxinfei-social-admin/index.html | sha256sum | cut -d' ' -f1 > "${FINGERPRINT_DIR}/__admin__.fp"
+  dir_fingerprint itxinfei-social-app/src itxinfei-social-app/package.json itxinfei-social-app/vite.config.ts itxinfei-social-app/manifest.json | sha256sum | cut -d' ' -f1 > "${FINGERPRINT_DIR}/__app__.fp"
   dir_fingerprint deploy/docker deploy/docker-compose.web.yml | sha256sum | cut -d' ' -f1 > "${FINGERPRINT_DIR}/__deploy_web__.fp"
   dir_fingerprint deploy/docker deploy/docker-compose.app.yml | sha256sum | cut -d' ' -f1 > "${FINGERPRINT_DIR}/__deploy_app__.fp"
 

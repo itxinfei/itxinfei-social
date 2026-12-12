@@ -10,7 +10,7 @@
 #   - 与上一次构建记录在 $CI_STATE_DIR/fingerprints/ 下的指纹比对
 #   - 差异即为「变更模块」
 #   - 再沿内部依赖图做反向闭包：模块 A 变更 → 依赖 A 的模块也必须重打
-#     （本项目 xfjy-api 被 9 个服务依赖，改 api 会牵连全部服务，这是正确行为）
+#     （本项目 itxinfei-social-api 被 9 个服务依赖，改 api 会牵连全部服务，这是正确行为）
 #
 # 输入环境变量：
 #   CI_STATE_DIR  持久化状态目录（宿主挂载），默认 /opt/ci-state
@@ -18,7 +18,7 @@
 #
 # 输出（写入 $CI_STATE_DIR/affected.env，供 workflow 后续步骤 source）：
 #   BACKEND_AFFECTED   受影响的后端服务（可部署的 11 个之一）
-#   FRONTEND_AFFECTED  受影响的前端（xfjy-admin / xfjy-h5）
+#   FRONTEND_AFFECTED  受影响的前端（itxinfei-social-admin / itxinfei-social-h5）
 #   BUILD_MODULES      需要执行 mvn package 的模块
 #   FULL_BUILD         =true 表示本次为全量构建
 # ============================================================
@@ -35,17 +35,17 @@ JAR_CACHE_DIR="${CI_STATE_DIR}/jars"
 AFFECTED_ENV="${CI_STATE_DIR}/affected.env"
 
 # ---- 服务清单 ----
-# 可部署的后端服务（xfjy-api 只是接口库，不单独部署）
+# 可部署的后端服务（itxinfei-social-api 只是接口库，不单独部署）
 BACKEND_SERVICES=(
-  xfjy-gateway xfjy-sso xfjy-user-service xfjy-circle-service
-  xfjy-video-service xfjy-match-service xfjy-message-service
-  xfjy-server xfjy-recommend xfjy-elasticsearch xfjy-pay-service
+  itxinfei-social-gateway itxinfei-social-sso itxinfei-social-user-service itxinfei-social-circle-service
+  itxinfei-social-video-service itxinfei-social-match-service itxinfei-social-message-service
+  itxinfei-social-server itxinfei-social-recommend itxinfei-social-elasticsearch itxinfei-social-pay-service
 )
-# 全部 Maven 模块（含接口库 xfjy-api）
+# 全部 Maven 模块（含接口库 itxinfei-social-api）
 ALL_MODULES=(
-  xfjy-gateway xfjy-sso xfjy-user-service xfjy-circle-service
-  xfjy-video-service xfjy-match-service xfjy-message-service
-  xfjy-api xfjy-server xfjy-recommend xfjy-elasticsearch xfjy-pay-service
+  itxinfei-social-gateway itxinfei-social-sso itxinfei-social-user-service itxinfei-social-circle-service
+  itxinfei-social-video-service itxinfei-social-match-service itxinfei-social-message-service
+  itxinfei-social-api itxinfei-social-server itxinfei-social-recommend itxinfei-social-elasticsearch itxinfei-social-pay-service
 )
 
 RED=$'\033[31m'; GREEN=$'\033[32m'; YELLOW=$'\033[33m'; CYAN=$'\033[36m'; RESET=$'\033[0m'
@@ -89,11 +89,11 @@ dir_fingerprint() {
   rm -f "${file_list}"
 }
 
-# 模块内部依赖：读取 pom 中对其它 xfjy-* 模块的依赖
+# 模块内部依赖：读取 pom 中对其它 itxinfei-social-* 模块的依赖
 module_deps() {
   local mod="$1" dep
   [ -f "${mod}/pom.xml" ] || return 0
-  grep -o '<artifactId>xfjy-[a-z0-9-]*</artifactId>' "${mod}/pom.xml" 2>/dev/null \
+  grep -o '<artifactId>itxinfei-social-[a-z0-9-]*</artifactId>' "${mod}/pom.xml" 2>/dev/null \
     | sed 's|<artifactId>||; s|</artifactId>||' \
     | grep -v "^${mod}$" \
     | sort -u
@@ -152,8 +152,8 @@ for m in "${ALL_MODULES[@]}"; do
   CUR_FP["${m}"]="$(dir_fingerprint "${m}/src" "${m}/pom.xml" | sha256sum | cut -d' ' -f1)"
 done
 CUR_FP["__root_pom__"]="$(sha256sum pom.xml | cut -d' ' -f1)"
-CUR_FP["__admin__"]="$(dir_fingerprint xfjy-admin/src xfjy-admin/package.json xfjy-admin/vite.config.ts xfjy-admin/index.html | sha256sum | cut -d' ' -f1)"
-CUR_FP["__app__"]="$(dir_fingerprint xfjy-app/src xfjy-app/package.json xfjy-app/vite.config.ts xfjy-app/manifest.json | sha256sum | cut -d' ' -f1)"
+CUR_FP["__admin__"]="$(dir_fingerprint itxinfei-social-admin/src itxinfei-social-admin/package.json itxinfei-social-admin/vite.config.ts itxinfei-social-admin/index.html | sha256sum | cut -d' ' -f1)"
+CUR_FP["__app__"]="$(dir_fingerprint itxinfei-social-app/src itxinfei-social-app/package.json itxinfei-social-app/vite.config.ts itxinfei-social-app/manifest.json | sha256sum | cut -d' ' -f1)"
 CUR_FP["__deploy_web__"]="$(dir_fingerprint deploy/docker deploy/docker-compose.web.yml | sha256sum | cut -d' ' -f1)"
 CUR_FP["__deploy_app__"]="$(dir_fingerprint deploy/docker deploy/docker-compose.app.yml | sha256sum | cut -d' ' -f1)"
 
@@ -220,7 +220,7 @@ FRONTEND_AFFECTED=()
 
 if [ "${FULL_BUILD}" = "true" ]; then
   BACKEND_AFFECTED=("${BACKEND_SERVICES[@]}")
-  FRONTEND_AFFECTED=("xfjy-admin" "xfjy-h5")
+  FRONTEND_AFFECTED=("itxinfei-social-admin" "itxinfei-social-h5")
 else
   for m in "${AFFECTED_MODULES[@]}"; do
     if is_backend_service "${m}"; then
@@ -229,9 +229,9 @@ else
   done
   for key in "${CHANGED[@]}"; do
     case "${key}" in
-      __admin__)  FRONTEND_AFFECTED+=("xfjy-admin") ;;
-      __app__)    FRONTEND_AFFECTED+=("xfjy-h5") ;;
-      __deploy_web__) FRONTEND_AFFECTED+=("xfjy-admin" "xfjy-h5") ;;
+      __admin__)  FRONTEND_AFFECTED+=("itxinfei-social-admin") ;;
+      __app__)    FRONTEND_AFFECTED+=("itxinfei-social-h5") ;;
+      __deploy_web__) FRONTEND_AFFECTED+=("itxinfei-social-admin" "itxinfei-social-h5") ;;
     esac
   done
   # 后端编排或运行镜像变更 → 全部后端容器都要重建

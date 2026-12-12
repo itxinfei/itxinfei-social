@@ -19,13 +19,13 @@ runner:
   timeout: 3h
   # 标签映射：ubuntu-latest 指向本项目自建的 CI 镜像
   labels:
-    - "ubuntu-latest:docker://xfjy/ci:latest"
+    - "ubuntu-latest:docker://itxinfei-social/ci:latest"
 
 cache:
   enabled: true
 
 container:
-  network: "xfjy-gitea_gitea-net"
+  network: "itxinfei-social-gitea_gitea-net"
   privileged: false
   # Runner 5.x 默认 sweep=true：job 结束强删"经 Docker proxy 创建"的容器/网络/卷。
   # 本项目 job 用 docker compose 部署的是常驻微服务，会被误删（2026-11-02 run#119 事故根因）。

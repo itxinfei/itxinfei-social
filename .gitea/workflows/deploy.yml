@@ -9,7 +9,7 @@
 #   action    : deploy(默认,增量构建并部署) | build(仅构建镜像) | start | stop
 #               | restart | status | logs
 #   target    : 下拉单选构建/操作目标，选项格式「服务名 · 中文职责」（如
-#               xfjy-user-service · 用户服务（资料/关系 :18090）），脚本用
+#               itxinfei-social-user-service · 用户服务（资料/关系 :18090）），脚本用
 #               ${TARGET_RAW%% *} 只取空格前服务名，中文仅用于页面辨识：
 #               auto(默认,按代码变更自动推断，仅对 deploy/build 有效)
 #               all(11 个后端 + admin + app) / backend(11 个后端)
@@ -22,7 +22,7 @@
 #   full_build: true = 强制全量重建（忽略增量判定）
 #
 # 并发策略：
-#   - 独立并发组 xfjy-deploy，cancel-in-progress=false：
+#   - 独立并发组 itxinfei-social-deploy，cancel-in-progress=false：
 #     实测共享组跨 workflow 会把先入组排队的对方 run 直接 cancel（0 步空跑），
 #     与 cancel-in-progress 取值无关，所以 ci/deploy 必须分组
 #   - 与 ci.yml 的 m2/npm 缓存卷互斥改用 deploy/ci/build-lock.sh 文件锁：
@@ -37,7 +37,7 @@
 # 增量构建原理：
 #   1. 对每个 Maven 模块 / 前端目录计算源码指纹（文件内容 SHA256 汇总）
 #   2. 与上次构建写入的指纹基线比对 → 得到变更模块
-#   3. 沿模块依赖图做反向闭包（改 xfjy-api 会牵连所有依赖它的服务）
+#   3. 沿模块依赖图做反向闭包（改 itxinfei-social-api 会牵连所有依赖它的服务）
 #   4. 只对受影响模块跑 mvn package；未受影响的 jar 从产物缓存还原
 #   5. 只重建受影响服务的镜像与容器，其余容器原地不动
 #
@@ -77,17 +77,17 @@ on:
           - 'backend · 全部后端（11个微服务）'
           - 'app · App H5（手机端页面）'
           - 'admin · 后台管理前端'
-          - 'xfjy-gateway · 网关（唯一对外入口 :8090）'
-          - 'xfjy-sso · 登录认证（Sa-Token :18080）'
-          - 'xfjy-user-service · 用户服务（资料/关系 :18090）'
-          - 'xfjy-circle-service · 圈子动态（:18084）'
-          - 'xfjy-video-service · 小视频（:18085）'
-          - 'xfjy-match-service · 匹配（附近的人/探花 :18082）'
-          - 'xfjy-message-service · 消息/IM Token（:18086）'
-          - 'xfjy-server · 主业务 BFF（上传/编排 :18081）'
-          - 'xfjy-recommend · 推荐消费者（双塔算法，无端口）'
-          - 'xfjy-elasticsearch · ES 检索服务（无端口）'
-          - 'xfjy-pay-service · 支付/VIP（:18089）'
+          - 'itxinfei-social-gateway · 网关（唯一对外入口 :8090）'
+          - 'itxinfei-social-sso · 登录认证（Sa-Token :18080）'
+          - 'itxinfei-social-user-service · 用户服务（资料/关系 :18090）'
+          - 'itxinfei-social-circle-service · 圈子动态（:18084）'
+          - 'itxinfei-social-video-service · 小视频（:18085）'
+          - 'itxinfei-social-match-service · 匹配（附近的人/探花 :18082）'
+          - 'itxinfei-social-message-service · 消息/IM Token（:18086）'
+          - 'itxinfei-social-server · 主业务 BFF（上传/编排 :18081）'
+          - 'itxinfei-social-recommend · 推荐消费者（双塔算法，无端口）'
+          - 'itxinfei-social-elasticsearch · ES 检索服务（无端口）'
+          - 'itxinfei-social-pay-service · 支付/VIP（:18089）'
       skip_ci:
         description: '跳过编译打包（start/stop/restart/status/logs 会自动跳过；auto 目标被拒绝时改选具体服务）'
         type: choice
@@ -106,7 +106,7 @@ on:
           - 'true'
 
 concurrency:
-  group: xfjy-deploy
+  group: itxinfei-social-deploy
   cancel-in-progress: false
 
 env:
@@ -118,8 +118,8 @@ env:
   # 数组形式 contains(["start",...], '') 精确匹配元素，空串返回 false。
   SKIP_CI: ${{ (github.event.inputs.skip_ci == 'true' || contains(fromJSON('["start","stop","restart","status","logs"]'), github.event.inputs.action)) && 'true' || 'false' }}
   FULL_BUILD: ${{ github.event.inputs.full_build || 'false' }}
-  # 11 个可部署 Spring Boot 应用（xfjy-api 仅为接口库，不打包）
-  SERVICES: "xfjy-gateway xfjy-sso xfjy-user-service xfjy-circle-service xfjy-video-service xfjy-match-service xfjy-message-service xfjy-server xfjy-recommend xfjy-elasticsearch xfjy-pay-service"
+  # 11 个可部署 Spring Boot 应用（itxinfei-social-api 仅为接口库，不打包）
+  SERVICES: "itxinfei-social-gateway itxinfei-social-sso itxinfei-social-user-service itxinfei-social-circle-service itxinfei-social-video-service itxinfei-social-match-service itxinfei-social-message-service itxinfei-social-server itxinfei-social-recommend itxinfei-social-elasticsearch itxinfei-social-pay-service"
   CI_STATE_DIR: /opt/ci-state
   MVN_ARGS: "-B -ntp -s deploy/ci/settings.xml -Dmaven.repo.local=/root/.m2/repository"
 
@@ -128,7 +128,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     container:
-      image: xfjy/ci:latest
+      image: itxinfei-social/ci:latest
       volumes:
         - /home/itxinfei/.cache/m2:/root/.m2/repository
         - /home/itxinfei/.cache/npm:/root/.npm
@@ -145,7 +145,7 @@ jobs:
           mkdir -p /ci
           cd /ci
           git init -q .
-          git remote add origin http://gitea:3000/admin/xfjy.git
+          git remote add origin http://gitea:3000/admin/itxinfei-social.git
           if ! git fetch -q --depth 1 origin "${CI_SHA}"; then
             echo "[checkout] 按 SHA fetch 失败，回退按分支 fetch: ${CI_REF}"
             git fetch -q --depth 1 origin "refs/heads/${CI_REF}"
@@ -244,19 +244,19 @@ jobs:
           NODE_EXPECTED=$(cat .nvmrc | tr -d '[:space:]')
           NODE_ACTUAL=$(node -v | sed 's/^v//')
           if [ "$NODE_ACTUAL" != "$NODE_EXPECTED" ]; then
-            echo "[前端][警告] Node 版本漂移：镜像内 $NODE_ACTUAL，.nvmrc 为 $NODE_EXPECTED，需重建 xfjy/ci:latest"
+            echo "[前端][警告] Node 版本漂移：镜像内 $NODE_ACTUAL，.nvmrc 为 $NODE_EXPECTED，需重建 itxinfei-social/ci:latest"
           fi
-          echo "[前端] 构建 xfjy-admin + xfjy-app(H5)（始终全量构建，Docker 镜像需要完整产物）"
+          echo "[前端] 构建 itxinfei-social-admin + itxinfei-social-app(H5)（始终全量构建，Docker 镜像需要完整产物）"
           PIDS=""
           # admin / h5 互不依赖，并行构建
-          echo "[前端] xfjy-admin 构建中..."
-          ( cd xfjy-admin \
+          echo "[前端] itxinfei-social-admin 构建中..."
+          ( cd itxinfei-social-admin \
             && npm ci --legacy-peer-deps --no-audit --no-fund \
             && npm rebuild --no-audit --no-fund \
             && npm run build ) > /tmp/build-admin.log 2>&1 &
           PIDS="$PIDS $!"
-          echo "[前端] xfjy-app(H5) 构建中..."
-          ( cd xfjy-app \
+          echo "[前端] itxinfei-social-app(H5) 构建中..."
+          ( cd itxinfei-social-app \
             && npm ci --legacy-peer-deps --no-audit --no-fund \
             && npm rebuild --no-audit --no-fund \
             && npm run build:h5 ) > /tmp/build-h5.log 2>&1 &
@@ -265,17 +265,17 @@ jobs:
           for p in ${PIDS}; do
             wait "${p}" || FAIL=1
           done
-          echo "---- xfjy-admin 构建日志（尾部）----"
+          echo "---- itxinfei-social-admin 构建日志（尾部）----"
           tail -30 /tmp/build-admin.log 2>/dev/null || true
-          echo "---- xfjy-app(H5) 构建日志（尾部）----"
+          echo "---- itxinfei-social-app(H5) 构建日志（尾部）----"
           tail -30 /tmp/build-h5.log 2>/dev/null || true
           if [ "${FAIL}" != "0" ]; then
             echo "[ERROR] 前端构建失败，完整日志见上"
             exit 1
           fi
           # 校验构建产物
-          [ -f xfjy-admin/dist/index.html ] || { echo "ERROR: xfjy-admin/dist/index.html 缺失"; exit 1; }
-          [ -f xfjy-app/dist/build/h5/index.html ] || { echo "ERROR: xfjy-app/dist/build/h5/index.html 缺失"; exit 1; }
+          [ -f itxinfei-social-admin/dist/index.html ] || { echo "ERROR: itxinfei-social-admin/dist/index.html 缺失"; exit 1; }
+          [ -f itxinfei-social-app/dist/build/h5/index.html ] || { echo "ERROR: itxinfei-social-app/dist/build/h5/index.html 缺失"; exit 1; }
           echo "[前端] 构建完成"
 
       # ── 暂存构建上下文 ────────────────────────────────────
@@ -386,11 +386,11 @@ jobs:
         run: |
           cd /ci
           echo "==== 后端容器状态 ===="
-          docker compose -p xfjy -f deploy/docker-compose.app.yml ps 2>&1 || true
+          docker compose -p itxinfei-social -f deploy/docker-compose.app.yml ps 2>&1 || true
           echo "==== 前端容器状态 ===="
-          docker compose -p xfjy-web -f deploy/docker-compose.web.yml ps 2>&1 || true
+          docker compose -p itxinfei-social-web -f deploy/docker-compose.web.yml ps 2>&1 || true
           echo "==== 失败容器日志（最近 60 行）===="
-          for c in $(docker ps -a --filter "name=xfjy-" --format "{{.Names}}"); do
+          for c in $(docker ps -a --filter "name=itxinfei-social-" --format "{{.Names}}"); do
             status=$(docker inspect --format "{{.State.Status}}" "${c}" 2>/dev/null || echo "unknown")
             exit_code=$(docker inspect --format "{{.State.ExitCode}}" "${c}" 2>/dev/null || echo "?")
             echo ">> ${c} status=${status} exit=${exit_code}"

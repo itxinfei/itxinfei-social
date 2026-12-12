@@ -1,8 +1,8 @@
-# 心飞家政（xfjy）设计语言基线
+# 心飞家政（itxinfei-social）设计语言基线
 
-> 真源：本文件是 xfjy 全部前端的唯一设计口径。颜色、字号、间距、圆角、阴影、动效、图标、组件接线八条线在此定死；各端令牌只能映射到本文件，禁止各端自造色值与尺度。
+> 真源：本文件是 itxinfei-social 全部前端的唯一设计口径。颜色、字号、间距、圆角、阴影、动效、图标、组件接线八条线在此定死；各端令牌只能映射到本文件，禁止各端自造色值与尺度。
 >
-> 适用范围：管理端 `xfjy-admin`、移动端 `xfjy-app`（uni-app）。
+> 适用范围：管理端 `itxinfei-social-admin`、移动端 `itxinfei-social-app`（uni-app）。
 > 修订顺序：先改本文件 → 再改令牌文件 → 再改页面。反过来做视为违规。
 
 ## 1. 设计原则
@@ -18,15 +18,15 @@
 
 | 端 | 现状 | 目标位置 |
 |---|---|---|
-| `xfjy-admin` | 只有 `src/style.css` 一个全局样式文件，**无令牌层** | 新建 `src/styles/tokens.css`，在 `src/main.ts` 中 import |
-| `xfjy-app` | 无令牌层，页面内散写色值 | 新建 `src/styles/tokens.scss`，在 `App.vue` 与 `uni.scss` 引入 |
+| `itxinfei-social-admin` | 只有 `src/style.css` 一个全局样式文件，**无令牌层** | 新建 `src/styles/tokens.css`，在 `src/main.ts` 中 import |
+| `itxinfei-social-app` | 无令牌层，页面内散写色值 | 新建 `src/styles/tokens.scss`，在 `App.vue` 与 `uni.scss` 引入 |
 
 > 本文件 §2.2 起为令牌取值口径；令牌文件按此建好后，页面里只准出现 `var(--xxx)`。
 > 建好之前，**新页面一律不写 hex**——先补令牌，再写页面。
 
 ### 2.2 品牌色
 
-现有代码实测主色为玫瑰粉 `#FE3C72`（`xfjy-admin` 与 `xfjy-app` 均出现，为当前事实值）。
+现有代码实测主色为玫瑰粉 `#FE3C72`（`itxinfei-social-admin` 与 `itxinfei-social-app` 均出现，为当前事实值）。
 
 | 令牌 | 值 | 用途 | 备注 |
 |---|---|---|---|
@@ -80,8 +80,8 @@
 
 | 端 | 技术栈（实测） | 令牌位置（目标） | 接线要求 |
 |---|---|---|---|
-| `xfjy-admin` | Vue 3.5.46 / Element Plus 2.14.9 / Pinia 4.1.0 / Vite 8.4.1 / TS ~6.0.3 | `src/styles/tokens.css` | `main.ts` 中在 Element Plus 样式之后 import |
-| `xfjy-app` | uni-app / Vue ^3.5.44 / Pinia ^4.1.0 / Vite 5.2.8 | `src/styles/tokens.scss` | `App.vue` 全局引入，页面只用 var() |
+| `itxinfei-social-admin` | Vue 3.5.46 / Element Plus 2.14.9 / Pinia 4.1.0 / Vite 8.4.1 / TS ~6.0.3 | `src/styles/tokens.css` | `main.ts` 中在 Element Plus 样式之后 import |
+| `itxinfei-social-app` | uni-app / Vue ^3.5.44 / Pinia ^4.1.0 / Vite 5.2.8 | `src/styles/tokens.scss` | `App.vue` 全局引入，页面只用 var() |
 
 ## 5. 禁止清单
 
@@ -96,6 +96,6 @@
 
 ## 7. 待办
 
-1. 建 `xfjy-admin/src/styles/tokens.css` 与 `xfjy-app/src/styles/tokens.scss`，值取本文件 §2。
+1. 建 `itxinfei-social-admin/src/styles/tokens.css` 与 `itxinfei-social-app/src/styles/tokens.scss`，值取本文件 §2。
 2. Element Plus 主色改走 `--el-color-primary: var(--brand-strong)`（用 AA 档，不用 `--brand`）。
 3. 存量页面按「改一屏清一屏」收敛裸色，不做全局一次性替换。

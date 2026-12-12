@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# xfjy-sso 单服务部署 + 并发登录验证
+# itxinfei-social-sso 单服务部署 + 并发登录验证
 #
 # 背景：tb_user.mobile 已加唯一索引 uk_user_mobile，UserService 已改为
 #       「insert 撞唯一键 → 按手机号回查」。本脚本把这份代码部署到目标机，
@@ -13,12 +13,12 @@
 #   bash deploy/ci/deploy-sso.sh verify --keep    # 验证后保留测试数据，只打印清理命令
 #
 # 复用现有约定，不另造一套：
-#   - 暂存：deploy/ci/stage-artifacts.sh xfjy-sso（jar → deploy/build/xfjy-sso/app.jar + Dockerfile）
-#   - compose：deploy/docker-compose.app.yml，工程名 xfjy-app，服务名 xfjy-sso
-#   - 镜像：xfjy/xfjy-sso:${IMAGE_TAG}（默认 "<git 短 SHA>-p0fix"）
+#   - 暂存：deploy/ci/stage-artifacts.sh itxinfei-social-sso（jar → deploy/build/itxinfei-social-sso/app.jar + Dockerfile）
+#   - compose：deploy/docker-compose.app.yml，工程名 itxinfei-social-app，服务名 itxinfei-social-sso
+#   - 镜像：itxinfei-social/itxinfei-social-sso:${IMAGE_TAG}（默认 "<git 短 SHA>-p0fix"）
 #   - 运行时镜像：deploy/docker/Dockerfile.java，jar 在镜像内固定为 /app/app.jar
 #
-# 只重建 xfjy-sso 一个容器（up -d --no-deps），不碰其他服务容器，不改 docker 全局配置。
+# 只重建 itxinfei-social-sso 一个容器（up -d --no-deps），不碰其他服务容器，不改 docker 全局配置。
 #
 # 副作用（来自 stage-artifacts.sh，不是本脚本引入）：
 #   暂存指定服务后，stage-artifacts.sh 会 rm -rf 掉 deploy/build/ 下「本次未暂存」的
@@ -34,13 +34,13 @@
 # 可用环境变量（均有安全默认值）：
 #   IMAGE_TAG            镜像标签，默认 "<git短SHA>-p0fix"；deploy/.env 里有值时会用 .env 的值
 #   CI_STATE_DIR         jar 缓存根目录，默认 /opt/ci-state；缓存文件路径 <CI_STATE_DIR>/jars/<svc>-1.0-SNAPSHOT.jar
-#   JAR_PATH             首选 jar，默认 xfjy-sso/target/xfjy-sso-1.0-SNAPSHOT.jar
+#   JAR_PATH             首选 jar，默认 itxinfei-social-sso/target/itxinfei-social-sso-1.0-SNAPSHOT.jar
 #                        来源规则：JAR_PATH 存在则用它，否则用 CI_STATE_DIR 下的缓存 jar，两者都无才失败
 #   EXPECTED_JAR_SHA256  可选；设置后与暂存后的 jar 摘要比对（仅部署前校验）
 #   SSO_BASE_URL         探测地址，默认 http://127.0.0.1:18080（宿主机端口，不是容器内端口）
 #   WAIT_SECONDS         等待就绪上限，默认 180
 #   REDIS_HOST/PORT/PASSWORD   默认 127.0.0.1:6379，无密码
-#   MYSQL_HOST/PORT/USERNAME/DB  默认 127.0.0.1:3306 / root / xfjy
+#   MYSQL_HOST/PORT/USERNAME/DB  默认 127.0.0.1:3306 / root / itxinfei-social
 #   MYSQL_PASSWORD       默认空。仓库里没有可复用的默认口令：
 #                          · CI 模板 deploy/application-local.ci.yml 用的是它自身 spring.datasource.password
 #                          · compose 里是 ${MYSQL_PASSWORD:-...} 的兜底值
@@ -50,7 +50,7 @@
 #   KEEP_TEST_DATA       1=验证后不清理
 #
 # 关于 healthy：compose 里 sso 的 healthcheck 是
-#   pgrep -f 'xfjy-sso-1.0-SNAPSHOT.jar'，而镜像内 jar 固定为 /app/app.jar，
+#   pgrep -f 'itxinfei-social-sso-1.0-SNAPSHOT.jar'，而镜像内 jar 固定为 /app/app.jar，
 #   所以该 healthcheck 在当前镜像必然 unhealthy（既有问题，非本次代码引入）。
 #   本脚本以「容器 Running + 端口可响应 + 登录接口可用」判定就绪，
 #   health 状态仅告警，不作为失败条件。
@@ -77,8 +77,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 cd "${REPO_ROOT}"
 
-SERVICE="xfjy-sso"
-PROJECT="xfjy-app"
+SERVICE="itxinfei-social-sso"
+PROJECT="itxinfei-social-app"
 COMPOSE_FILE="deploy/docker-compose.app.yml"
 STAGE_DIR="deploy/build/${SERVICE}"
 ENV_FILE="deploy/.env"
@@ -134,7 +134,7 @@ env_or REDIS_PORT "6379"
 env_or REDIS_PASSWORD ""
 env_or MYSQL_HOST "127.0.0.1"
 env_or MYSQL_PORT "3306"
-env_or MYSQL_DB "xfjy"
+env_or MYSQL_DB "itxinfei-social"
 env_or MYSQL_USERNAME "root"
 env_or MYSQL_PASSWORD ""
 env_or IMAGE_TAG ""
@@ -157,7 +157,7 @@ if [ "${IMAGE_TAG_SOURCE}" = "${ENV_FILE}" ] && [ "${IMAGE_TAG}" = "latest" ]; t
   warn "  要与旧镜像区分，请显式 export IMAGE_TAG=<tag> 后再跑（调用方优先于 ${ENV_FILE}）。"
 fi
 
-IMAGE="xfjy/${SERVICE}:${IMAGE_TAG}"
+IMAGE="itxinfei-social/${SERVICE}:${IMAGE_TAG}"
 CONTAINER="${SERVICE}"
 
 COMPOSE=(docker compose -p "${PROJECT}" -f "${COMPOSE_FILE}")
@@ -357,7 +357,7 @@ check_deployed() {
   ok "容器运行中，镜像标签匹配"
 
   if [ "${health}" = "unhealthy" ]; then
-    warn "容器 health=unhealthy：这是 compose 中 pgrep 'xfjy-sso-1.0-SNAPSHOT.jar' 与镜像内 /app/app.jar 不匹配导致的既有问题，不代表进程异常"
+    warn "容器 health=unhealthy：这是 compose 中 pgrep 'itxinfei-social-sso-1.0-SNAPSHOT.jar' 与镜像内 /app/app.jar 不匹配导致的既有问题，不代表进程异常"
   fi
 
   local img_sha
@@ -389,8 +389,8 @@ print_cleanup_commands() {
     warn "  redis-cli -h ${REDIS_HOST} -p ${REDIS_PORT} DEL Authorization:login:token:${t} Authorization:login:last-activity:${t}"
   done
   warn "  # 若没有本机客户端，可改用容器内客户端："
-  warn "  docker exec -e MYSQL_PWD=<密码> xfjy-mysql mysql -h 127.0.0.1 -P 3306 -u${MYSQL_USERNAME} -N -B ${MYSQL_DB} -e \"DELETE FROM tb_user WHERE mobile='${TEST_PHONE}';\""
-  warn "  docker exec xfjy-redis redis-cli DEL ${code_key} ${fail_key}"
+  warn "  docker exec -e MYSQL_PWD=<密码> itxinfei-social-mysql mysql -h 127.0.0.1 -P 3306 -u${MYSQL_USERNAME} -N -B ${MYSQL_DB} -e \"DELETE FROM tb_user WHERE mobile='${TEST_PHONE}';\""
+  warn "  docker exec itxinfei-social-redis redis-cli DEL ${code_key} ${fail_key}"
 }
 
 # ---------- 验证：并发首次登录 ----------

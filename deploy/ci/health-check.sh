@@ -14,7 +14,7 @@ set -uo pipefail
 cd "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 APP_COMPOSE="deploy/docker-compose.app.yml"
-APP_PROJECT="xfjy-app"
+APP_PROJECT="itxinfei-social-app"
 
 echo "=== 等待容器健康（最多 60s）==="
 for i in $(seq 1 30); do
@@ -45,7 +45,7 @@ done
 
 echo ""
 echo "=== 网关探测 ==="
-# 网关端口 8090，探测 /admin/ 接口（应由 xfjy-server 路由转发）。
+# 网关端口 8090，探测 /admin/ 接口（应由 itxinfei-social-server 路由转发）。
 # 注意：HTTP 000 表示 curl 连接失败（容器未监听/网络问题），绝不能当成功；
 # 只有 2xx/4xx/5xx 都算"网关在响应"。旧逻辑 `!= 000` 在 000 时死循环 15 次后
 # 无输出且 exit 0（看似通过），run 401 就出现「HTTP 000000 + [OK]」的误报。
@@ -68,7 +68,7 @@ echo ""
 echo "=== 网关路由匹配断言（防路由配置静默失效）==="
 # SC 2025.x 前缀迁移类事故（07a220c）中容器 healthy、端口在听，但路由表为空 →
 # 全 404。仅探测端口无法发现，必须断言已知路由能匹配到下游（非 404）。
-# 选 /movements（xfjy-server 路由）与 /user/query（xfjy-sso 路由）两个锚点：
+# 选 /movements（itxinfei-social-server 路由）与 /user/query（itxinfei-social-sso 路由）两个锚点：
 # 注意：/user/query 是 sso 真实存在的 GET 端点（UserController L99）；
 #   /user/login 端点不存在，用它探测会恒 404 造成误报，勿用。
 # 期望 200/400/401/403/500/503 等（只要不是 404 就说明路由已加载并转发）。

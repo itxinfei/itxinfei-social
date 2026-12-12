@@ -10,8 +10,8 @@
 #   bash deploy-service.sh <service-name> [jar路径]
 #
 # 例:
-#   bash deploy-service.sh xfjy-server
-#   bash deploy-service.sh xfjy-video-service
+#   bash deploy-service.sh itxinfei-social-server
+#   bash deploy-service.sh itxinfei-social-video-service
 #
 # 动作:
 #   1. 校验 jar 存在
@@ -89,8 +89,8 @@ LOG_FILE="${LOG_DIR}/${SERVICE}.log"
 
 export JAVA_HOME="$JDK_HOME"
 export PATH="${JDK_HOME}/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-export MYSQL_URL="${XFJY_MYSQL_URL:-jdbc:mysql://127.0.0.1:3306/xfjy?useUnicode=true&characterEncoding=utf8&autoReconnect=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai}"
-export MYSQL_USERNAME="${XFJY_MYSQL_USERNAME:-xfjy}"
+export MYSQL_URL="${XFJY_MYSQL_URL:-jdbc:mysql://127.0.0.1:3306/itxinfei-social?useUnicode=true&characterEncoding=utf8&autoReconnect=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai}"
+export MYSQL_USERNAME="${XFJY_MYSQL_USERNAME:-itxinfei-social}"
 export MYSQL_PASSWORD="${XFJY_MYSQL_PASSWORD:-123456}"
 export REDIS_HOST="${XFJY_REDIS_HOST:-127.0.0.1}"
 export REDIS_PORT="${XFJY_REDIS_PORT:-6379}"

@@ -2,7 +2,7 @@
 
 <img src="docs/brand/banner.png" width="100%" alt="心飞交友 · XINFEI DATING">
 
-<h1>心飞交友（xfjy）</h1>
+<h1>心飞交友（itxinfei-social）</h1>
 
 陌生人社交平台，自托管部署。匹配、圈子、短视频、IM、会员、内容审核都在里面，IM 和音视频用的开源方案，不按连接数付授权费。
 
@@ -32,8 +32,8 @@
 
 <br>
 
-[![Gitee Star](https://gitee.com/itxinfei/xfjy/badge/star.svg?theme=gvp)](https://gitee.com/itxinfei/xfjy/stargazers)
-[![Gitee Fork](https://gitee.com/itxinfei/xfjy/badge/fork.svg?theme=gvp)](https://gitee.com/itxinfei/xfjy/members)
+[![Gitee Star](https://gitee.com/itxinfei/social/badge/star.svg?theme=gvp)](https://gitee.com/itxinfei/social/stargazers)
+[![Gitee Fork](https://gitee.com/itxinfei/social/badge/fork.svg?theme=gvp)](https://gitee.com/itxinfei/social/members)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![Business](https://img.shields.io/badge/business-social%20networking-important)
 ![Deploy](https://img.shields.io/badge/deploy-self--hosted-success)
@@ -41,15 +41,15 @@
 </div>
 
 <p align="center">
-  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/xfjy/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/xfjy/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/xfjy/demo/app/"><b>📱 用户端</b></a>
+  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/itxinfei-social/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-social/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-social/demo/app/"><b>📱 用户端</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b> <a href="https://itxinfei-xfjy.pages.dev/xfjy/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei-xfjy.pages.dev/xfjy/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei-xfjy.pages.dev/xfjy/demo/app/"><b>📱 用户端</b></a>
+  <b>Cloudflare</b> <a href="https://itxinfei-xfjy.pages.dev/itxinfei-social/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-xfjy.pages.dev/itxinfei-social/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-xfjy.pages.dev/itxinfei-social/demo/app/"><b>📱 用户端</b></a>
 </p>
 
 ---
@@ -118,7 +118,7 @@
   </tr>
 </table>
 
-口径说明：中间件按常驻容器算，不含 `minio-init` 这个一次性任务；核心域服务指 user / match / circle / video / message / pay 六个，`xfjy-server` 是 BFF，`recommend`、`elasticsearch` 按能力组件另算。
+口径说明：中间件按常驻容器算，不含 `minio-init` 这个一次性任务；核心域服务指 user / match / circle / video / message / pay 六个，`itxinfei-social-server` 是 BFF，`recommend`、`elasticsearch` 按能力组件另算。
 
 ---
 
@@ -129,7 +129,7 @@
 ### 移动端 App（uni-app，多端同源）
 
 <p align="center">
-  <img src="xfjy-app/docs/demo/app-demo.gif" width="320" alt="心飞交友移动端 H5 操作演示：匹配首页与底部 Tab 切换"/>
+  <img src="itxinfei-social-app/docs/demo/app-demo.gif" width="320" alt="心飞交友移动端 H5 操作演示：匹配首页与底部 Tab 切换"/>
   <br/>
   <sub>匹配首页 → 圈子 / 视频 / 我的 → 回到首页</sub>
 </p>
@@ -193,7 +193,7 @@
 | 文档数据库 | MongoDB 7（compose `mongo:7`）+ spring-data-mongodb | 动态、评论、消息、行为日志这类 Schema 会变的数据放这里；MySQL 只留强约束的关系表 |
 | 搜索引擎 | Elasticsearch 9.4.5 + spring-data-elasticsearch | 「附近的人」走 geo 查询，没套 MySQL geo 函数。实测召回 <50ms |
 | 缓存 | Redis 8.10.3（`redis:8.10.3-alpine`）+ Spring Cache + Lettuce | 会话、热点缓存、网关限流计数、用户风控计数，共用一套 Redis |
-| 消息队列 | RocketMQ 5.3.1（starter 2.3.6） | 发动态、发小视频不阻塞主链路，行为评分异步丢给 `xfjy-recommend` 消费 |
+| 消息队列 | RocketMQ 5.3.1（starter 2.3.6） | 发动态、发小视频不阻塞主链路，行为评分异步丢给 `itxinfei-social-recommend` 消费 |
 | 对象存储 | MinIO（S3 兼容） | 图片视频存 MinIO，本地和云上同一套 S3 接口，不绑厂商 |
 | 即时通讯 | WuKongIM（Apache-2.0，自托管 WS 长连接）+ LiveKit SFU（WebRTC） | 换掉了商业 IM 和音视频 SDK，连接数取决于自己的机器 |
 | 向量数据库 | Qdrant（纯 REST，point id 直接用 userId） | 双塔 embedding 存这里，检索不用维护 id 映射；挂掉就降级回原召回 |
@@ -211,8 +211,8 @@
 
 | 项目 | 框架栈 | 说明 |
 |------|--------|------|
-| **xfjy-app** | uni-app + Vue 3.5 + Pinia + Sass | 一套代码出 13 端：H5、App、微信 / 支付宝 / 抖音 / QQ / 百度 / 快手 / 飞书 / 小红书 / 京东 小程序、鸿蒙、快应用 |
-| **xfjy-admin** | Vue 3.5 + TS + Element Plus 2.14 + ECharts 6 + Vite 8 + Pinia | 运营后台，热更新实测 50ms。接口字段改错编译期就报 |
+| **itxinfei-social-app** | uni-app + Vue 3.5 + Pinia + Sass | 一套代码出 13 端：H5、App、微信 / 支付宝 / 抖音 / QQ / 百度 / 快手 / 飞书 / 小红书 / 京东 小程序、鸿蒙、快应用 |
+| **itxinfei-social-admin** | Vue 3.5 + TS + Element Plus 2.14 + ECharts 6 + Vite 8 + Pinia | 运营后台，热更新实测 50ms。接口字段改错编译期就报 |
 | WuKongIM SDK | 独立 JS SDK，在 uni-app 侧集成 | 前端后端用同一个 SDK，离线消息、历史、漫游不用自己写 |
 
 ---
@@ -239,7 +239,7 @@
 | 在线落地 | Qdrant `PUT /points` upsert | pointId = userId，免映射检索 |
 | 离线验证 | `--mock` 模式跑管线 | 不依赖外部服务也能验证训练 + 召回 |
 
-训练和权重导出已经能跑通。Qdrant 召回默认是关的（`xfjy.qdrant.enabled=false`），线上候选还是原来的召回链路出。要打开得先把向量灌进去，再灰度一阵子。
+训练和权重导出已经能跑通。Qdrant 召回默认是关的（`itxinfei-social.qdrant.enabled=false`），线上候选还是原来的召回链路出。要打开得先把向量灌进去，再灰度一阵子。
 
 ![双塔训练管线](docs/diagrams/recommend-twin-tower.png)
 
@@ -278,17 +278,17 @@
 
 | 服务 | 端口 | 映射 | 职责 |
 |------|------|------|------|
-| xfjy-gateway | 8090 | 对外 | 路由 + 限流 + 跨域 + InternalToken 透传 |
-| xfjy-sso | 18080 | 内网 | Sa-Token 认证 |
-| xfjy-server | 18081 | 内网 | BFF 编排 + 推荐评分 + Qdrant + Neo4j |
-| xfjy-user-service | 18090 | 内网 | 用户关系 CRUD |
-| xfjy-match-service | 18082 | 内网 | 探花匹配评分 |
-| xfjy-circle-service | 18084 | 内网 | 圈子动态发布 → RocketMQ |
-| xfjy-video-service | 18085 | 内网 | 小视频流 → RocketMQ |
-| xfjy-message-service | 18086 | 内网 | WuKongIM Token + LiveKit Token |
-| xfjy-pay-service | 18089 | 内网 | VIP 权益 CRUD |
-| xfjy-recommend | 18087 | 内网，不走网关 | MQ 消费者 + 推荐评分 |
-| xfjy-elasticsearch | 18088 | 内网，不走网关 | ES HTTP 检索接口 |
+| itxinfei-social-gateway | 8090 | 对外 | 路由 + 限流 + 跨域 + InternalToken 透传 |
+| itxinfei-social-sso | 18080 | 内网 | Sa-Token 认证 |
+| itxinfei-social-server | 18081 | 内网 | BFF 编排 + 推荐评分 + Qdrant + Neo4j |
+| itxinfei-social-user-service | 18090 | 内网 | 用户关系 CRUD |
+| itxinfei-social-match-service | 18082 | 内网 | 探花匹配评分 |
+| itxinfei-social-circle-service | 18084 | 内网 | 圈子动态发布 → RocketMQ |
+| itxinfei-social-video-service | 18085 | 内网 | 小视频流 → RocketMQ |
+| itxinfei-social-message-service | 18086 | 内网 | WuKongIM Token + LiveKit Token |
+| itxinfei-social-pay-service | 18089 | 内网 | VIP 权益 CRUD |
+| itxinfei-social-recommend | 18087 | 内网，不走网关 | MQ 消费者 + 推荐评分 |
+| itxinfei-social-elasticsearch | 18088 | 内网，不走网关 | ES HTTP 检索接口 |
 
 ### CI/CD
 
@@ -315,11 +315,11 @@ Runner 5.x 有个坑：每个 job 经 docker socket proxy 建容器，job 结束
 ```bash
 # 推 tag → 精确版本
 git tag v1.2.3 && git push origin --tags
-# → xfjy/xfjy-server:v1.2.3
+# → itxinfei-social/itxinfei-social-server:v1.2.3
 
 # 推分支 → commit 标记
 git push origin master
-# → xfjy/xfjy-server:master-a1b2c3d
+# → itxinfei-social/itxinfei-social-server:master-a1b2c3d
 
 # 本地部署，自动从 git 取
 ./manage.sh deploy
@@ -337,14 +337,14 @@ git push origin master
 ## 十、项目结构
 
 ```
-xfjy/
+itxinfei-social/
 ├── pom.xml                     # 根 pom：SB 4.1.1 parent + 版本集中管理
 │
-├── xfjy-gateway/               # 统一入口（8090）
+├── itxinfei-social-gateway/               # 统一入口（8090）
 │   └── filter/                 #   ├── RateLimitGlobalFilter（IP 限流）
 │                               #   └── InternalTokenFilter（Token 透传）
 │
-├── xfjy-server/                # BFF（18081）
+├── itxinfei-social-server/                # BFF（18081）
 │   ├── vector/                 #   ├── QdrantClient（upsert + topK）
 │   ├── graph/                  #   └── Neo4jClient（好友度 + 二度推荐）
 │   ├── interceptor/            #   └── AdminTokenInterceptor
@@ -360,20 +360,20 @@ xfjy/
 │       ├── TodayBestService        # 推荐混合评分（5 层漏斗）
 │       └── AdminService            # BCrypt 密码鉴权
 │
-├── xfjy-sso/                   # Sa-Token + Redis 认证（18080）
-├── xfjy-user-service/          # 用户关系（18090）
-├── xfjy-match-service/         # 探花匹配（18082）
-├── xfjy-circle-service/        # 圈子动态 + RocketMQ（18084）
-├── xfjy-video-service/         # 小视频 + RocketMQ（18085）
-├── xfjy-message-service/       # WuKongIM + LiveKit（18086）
-├── xfjy-pay-service/           # VIP 权益（18089）
-├── xfjy-recommend/             # RocketMQ 评分消费者
-├── xfjy-elasticsearch/         # ES Geo 检索 API
+├── itxinfei-social-sso/                   # Sa-Token + Redis 认证（18080）
+├── itxinfei-social-user-service/          # 用户关系（18090）
+├── itxinfei-social-match-service/         # 探花匹配（18082）
+├── itxinfei-social-circle-service/        # 圈子动态 + RocketMQ（18084）
+├── itxinfei-social-video-service/         # 小视频 + RocketMQ（18085）
+├── itxinfei-social-message-service/       # WuKongIM + LiveKit（18086）
+├── itxinfei-social-pay-service/           # VIP 权益（18089）
+├── itxinfei-social-recommend/             # RocketMQ 评分消费者
+├── itxinfei-social-elasticsearch/         # ES Geo 检索 API
 │
-├── xfjy-api/                   # @HttpExchange 契约模块（POJO + 接口）
+├── itxinfei-social-api/                   # @HttpExchange 契约模块（POJO + 接口）
 │
-├── xfjy-admin/                 # Vue3 + Element Plus + ECharts
-├── xfjy-app/                   # uni-app + Vue 3.5（13 端）
+├── itxinfei-social-admin/                 # Vue3 + Element Plus + ECharts
+├── itxinfei-social-app/                   # uni-app + Vue 3.5（13 端）
 │
 ├── deploy/
 │   ├── docker-compose.app.yml  # 11 个 Java 容器
@@ -443,18 +443,18 @@ xfjy/
 
 ```bash
 # 1. 克隆
-git clone https://gitee.com/itxinfei/xfjy.git && cd xfjy
+git clone https://gitee.com/itxinfei/social.git && cd itxinfei-social
 
 # 2. MySQL 初始化（容器首次启动会自动执行；手动导入按文件名顺序）
-mysql -u root -p --default-character-set=utf8mb4 -e "CREATE DATABASE IF NOT EXISTS xfjy DEFAULT CHARSET utf8mb4;"
-for f in deploy/mysql/init/*.sql; do mysql -u root -p --default-character-set=utf8mb4 xfjy < "$f"; done
+mysql -u root -p --default-character-set=utf8mb4 -e "CREATE DATABASE IF NOT EXISTS itxinfei-social DEFAULT CHARSET utf8mb4;"
+for f in deploy/mysql/init/*.sql; do mysql -u root -p --default-character-set=utf8mb4 itxinfei-social < "$f"; done
 
 # 3. 后端一键部署（自动解析 git tag）
 bash deploy/manage.sh deploy all
 
 # 4. 前端
-cd xfjy-admin && npm run dev    # 管理后台 http://localhost:5174
-cd xfjy-app && npm run dev:h5   # C 端 H5 http://localhost:5173
+cd itxinfei-social-admin && npm run dev    # 管理后台 http://localhost:5174
+cd itxinfei-social-app && npm run dev:h5   # C 端 H5 http://localhost:5173
 ```
 
 ### 开发工具链
@@ -466,7 +466,7 @@ cd xfjy-app && npm run dev:h5   # C 端 H5 http://localhost:5173
 | VS Code | Vue3 / 管理后台 |
 | DataGrip / DBeaver | 数据库建模 |
 | Postman / Apifox | 接口调试 |
-| Python + PyTorch（`xfjy-recsys/train`） | 双塔模型训练 |
+| Python + PyTorch（`itxinfei-social-recsys/train`） | 双塔模型训练 |
 | Docker Desktop | 中间件编排 |
 
 ---
@@ -505,7 +505,7 @@ curl http://127.0.0.1:18081/actuator/health
 1. Fork 后从 `feat/your-feature` 起分支
 2. 提交信息 `type: 简述`，type 用 feat / fix / refactor / docs / test / chore / perf
 3. 密钥不入库，统一 `.env` 外置
-4. 改 `xfjy-api` 要 `mvn -am` 连带构建
+4. 改 `itxinfei-social-api` 要 `mvn -am` 连带构建
 5. 新增域服务接口，同步 `X-Internal-Token` 透传
 6. 数据库表变更走对应域服务，不要跨域写表
 7. Qdrant / Neo4j 的调用必须有 `enabled: false` 降级开关

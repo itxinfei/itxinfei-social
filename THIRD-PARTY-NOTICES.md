@@ -37,7 +37,7 @@
 
 | 组件 | 用途 | 许可证线索 |
 |---|---|---|
-| PyTorch | 双塔模型训练（`xfjy-recsys`） | BSD-3-Clause |
+| PyTorch | 双塔模型训练（`itxinfei-social-recsys`） | BSD-3-Clause |
 | JDK 25、Maven、Node.js、npm | 构建工具链 | 各自官方许可 |
 
 ## 复核命令
@@ -47,8 +47,8 @@
 mvn dependency:tree
 
 # 前端：列出实际安装的包
-npm ls --all --prefix xfjy-app
-npm ls --all --prefix xfjy-admin
+npm ls --all --prefix itxinfei-social-app
+npm ls --all --prefix itxinfei-social-admin
 
 # Python：列出训练环境依赖
 pip freeze

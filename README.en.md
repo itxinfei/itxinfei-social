@@ -1,4 +1,4 @@
-# Xinfei Dating (xfjy)
+# Xinfei Dating (itxinfei-social)
 
 [中文](README.md) · English
 

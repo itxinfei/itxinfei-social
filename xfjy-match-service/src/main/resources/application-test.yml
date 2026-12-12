@@ -1,8 +1,0 @@
-# 测试环境
-spring:
-  mongodb:
-    uri: mongodb://192.168.20.88:27017/xfjy
-
-es:
-  server:
-    url: http://127.0.0.1:18088/

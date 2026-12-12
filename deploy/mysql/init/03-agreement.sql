@@ -1,9 +1,9 @@
 -- 协议管理表（由同步脚本从 agreement_init.sql 同步，勿手改）
-USE xfjy;
+USE itxinfei-social;
 SET NAMES utf8mb4;
 
 -- 协议管理表（心飞交友）
--- 对应实体 com.itxinfei.xfjy.server.pojo.Agreement
+-- 对应实体 com.itxinfei.social.server.pojo.Agreement
 CREATE TABLE IF NOT EXISTS tb_agreement (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   type VARCHAR(20) NOT NULL COMMENT 'USER-用户协议 PRIVACY-隐私政策',

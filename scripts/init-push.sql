@@ -1,7 +1,7 @@
 -- ============================================================
 -- 极光推送：用户设备绑定表（registrationId 绑定）
 -- 幂等导入（utf8mb4 避免中文乱码）：
---   mysql -u root -p --default-character-set=utf8mb4 xfjy < scripts/init-push.sql
+--   mysql -u root -p --default-character-set=utf8mb4 itxinfei-social < scripts/init-push.sql
 -- ============================================================
 
 -- ----------------------------

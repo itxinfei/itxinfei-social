@@ -8,9 +8,9 @@
 # runner 只需挂载宿主 docker.sock 即可拉起它（镜像须在宿主机构建）。
 #
 # 构建（在服务器宿主机执行，使镜像进入宿主 docker，act_runner 可直接用）：
-#   docker build -f deploy/gitea/Dockerfile.ci -t xfjy/ci:latest deploy/gitea
+#   docker build -f deploy/gitea/Dockerfile.ci -t itxinfei-social/ci:latest deploy/gitea
 #
-# 若用私有镜像仓库，把 tag 改成 registry.example.com/xfjy/ci:latest，
+# 若用私有镜像仓库，把 tag 改成 registry.example.com/itxinfei-social/ci:latest，
 # 并同步修改 .gitea/workflows/deploy.yml 的 container.image。
 #
 # ── 国内网络优化说明 ───────────────────────────────────────

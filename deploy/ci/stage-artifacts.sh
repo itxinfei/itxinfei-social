@@ -29,7 +29,7 @@
 #
 # 用法：
 #   bash deploy/ci/stage-artifacts.sh                    # 暂存所有服务
-#   bash deploy/ci/stage-artifacts.sh xfjy-server ...    # 只暂存指定后端服务
+#   bash deploy/ci/stage-artifacts.sh itxinfei-social-server ...    # 只暂存指定后端服务
 #   bash deploy/ci/stage-artifacts.sh --frontend-only    # 只暂存前端
 # ============================================================
 set -uo pipefail
@@ -43,9 +43,9 @@ JAR_CACHE_DIR="${CI_STATE_DIR}/jars"
 STAGE_ROOT="deploy/build"
 
 BACKEND_SERVICES=(
-  xfjy-gateway xfjy-sso xfjy-user-service xfjy-circle-service
-  xfjy-video-service xfjy-match-service xfjy-message-service
-  xfjy-server xfjy-recommend xfjy-elasticsearch xfjy-pay-service
+  itxinfei-social-gateway itxinfei-social-sso itxinfei-social-user-service itxinfei-social-circle-service
+  itxinfei-social-video-service itxinfei-social-match-service itxinfei-social-message-service
+  itxinfei-social-server itxinfei-social-recommend itxinfei-social-elasticsearch itxinfei-social-pay-service
 )
 
 log() { printf '%s[stage]%s %s\n' $'\033[36m' $'\033[0m' "$*"; }
@@ -123,7 +123,7 @@ fi
 
 # ---- 前端 ----
 # pair 格式：<服务名>:<dist产物目录>:<Dockerfile 名>
-for pair in "xfjy-admin:xfjy-admin/dist:Dockerfile.admin" "xfjy-h5:xfjy-app/dist/build/h5:Dockerfile.h5"; do
+for pair in "itxinfei-social-admin:itxinfei-social-admin/dist:Dockerfile.admin" "itxinfei-social-h5:itxinfei-social-app/dist/build/h5:Dockerfile.h5"; do
   svc="${pair%%:*}"; rest="${pair#*:}"; dist_dir="${rest%%:*}"; df="${rest#*:}"
   if [ "${FRONTEND_ONLY}" = "true" ] || { [ ${#TARGETS[@]} -eq 0 ] && [ "${FRONTEND_ONLY}" != "true" ]; } \
      || printf '%s\n' "${TARGETS[@]}" | grep -qx "${svc}"; then

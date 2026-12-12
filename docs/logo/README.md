@@ -22,8 +22,8 @@
 
 ## 前端取用位置
 
-- App 端（uni-app）：`xfjy-app/src/static/logo/`（全套 10 张）
-- 管理端（Vue）：`xfjy-admin/public/logo/`（导航/图标/登录页常用 6 张，含 favicon.png）
+- App 端（uni-app）：`itxinfei-social-app/src/static/logo/`（全套 10 张）
+- 管理端（Vue）：`itxinfei-social-admin/public/logo/`（导航/图标/登录页常用 6 张，含 favicon.png）
 
 ## 使用规则
 

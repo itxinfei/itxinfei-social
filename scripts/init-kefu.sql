@@ -1,7 +1,7 @@
 -- ============================================================
 -- 客服系统阶段1：FAQ 常见问题 + 意见反馈
 -- 幂等导入（utf8mb4 避免中文乱码）：
---   mysql -u root -p --default-character-set=utf8mb4 xfjy < scripts/init-kefu.sql
+--   mysql -u root -p --default-character-set=utf8mb4 itxinfei-social < scripts/init-kefu.sql
 -- ============================================================
 
 -- ----------------------------

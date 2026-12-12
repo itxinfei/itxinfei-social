@@ -7,8 +7,8 @@
 ## 验证结果
 
 - [ ] 后端 `mvn -q -DskipTests compile` 通过（改动涉及后端时）
-- [ ] `npm run build:h5` 与 `npm run type-check` 通过（改动涉及 `xfjy-app` 时）
-- [ ] `npm run build` 与 `npm run lint:style` 通过（改动涉及 `xfjy-admin` 时）
+- [ ] `npm run build:h5` 与 `npm run type-check` 通过（改动涉及 `itxinfei-social-app` 时）
+- [ ] `npm run build` 与 `npm run lint:style` 通过（改动涉及 `itxinfei-social-admin` 时）
 - [ ] `pwsh scripts/sync-agent-rules.ps1 -Check` 通过（改动涉及规则文件时）
 - [ ] 接口改动已附 curl 示例与响应字段说明
 
