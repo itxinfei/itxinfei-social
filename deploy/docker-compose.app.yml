@@ -33,7 +33,7 @@ x-common-env: &common-env
   SERVICE_HOST: ${SERVICE_HOST:-192.168.20.133}
   MYSQL_HOST: ${MYSQL_HOST:-192.168.20.133}
   MYSQL_PORT: ${MYSQL_PORT:-3306}
-  MYSQL_URL: ${MYSQL_URL:-192.168.20.133:3306itxinfei_social?useUnicode=true&characterEncoding=utf8&autoReconnect=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai}
+  MYSQL_URL: ${MYSQL_URL:-jdbc:mysql://192.168.20.88:3306/itxinfei_social?useUnicode=true&characterEncoding=utf8&autoReconnect=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai}
   REDIS_HOST: ${REDIS_HOST:-192.168.20.133}
   REDIS_PORT: ${REDIS_PORT:-6379}
   NACOS_SERVER_ADDR: ${NACOS_SERVER_ADDR:-192.168.20.133:8848}
