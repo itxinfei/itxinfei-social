@@ -32,8 +32,8 @@
 
 <br>
 
-[![Gitee Star](https://gitee.com/itxinfei/social/badge/star.svg?theme=gvp)](https://gitee.com/itxinfei/social/stargazers)
-[![Gitee Fork](https://gitee.com/itxinfei/social/badge/fork.svg?theme=gvp)](https://gitee.com/itxinfei/social/members)
+[![Gitee Star](https://gitee.com/itxinfei/itxinfei-social/badge/star.svg?theme=gvp)](https://gitee.com/itxinfei/itxinfei-social/stargazers)
+[![Gitee Fork](https://gitee.com/itxinfei/itxinfei-social/badge/fork.svg?theme=gvp)](https://gitee.com/itxinfei/itxinfei-social/members)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![Business](https://img.shields.io/badge/business-social%20networking-important)
 ![Deploy](https://img.shields.io/badge/deploy-self--hosted-success)
@@ -41,13 +41,13 @@
 </div>
 
 <p align="center">
-  <b>GitHub Pages</b> <a href="https://itxinfei.github.io/itxinfei-social/"><b>🌐 官网</b></a> ·
+  <b>GitHub Pages</b>　<a href="https://itxinfei.github.io/itxinfei-social/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-social/demo/admin/"><b>🖥 后台演示</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-social/demo/app/"><b>📱 用户端</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b> <a href="https://itxinfei-social.pages.dev/itxinfei-social/"><b>🌐 官网</b></a> ·
+  <b>Cloudflare</b>　<a href="https://itxinfei-social.pages.dev/itxinfei-social/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei-social.pages.dev/itxinfei-social/demo/admin/"><b>🖥 后台演示</b></a> ·
   <a href="https://itxinfei-social.pages.dev/itxinfei-social/demo/app/"><b>📱 用户端</b></a>
 </p>
@@ -443,7 +443,7 @@ itxinfei-social/
 
 ```bash
 # 1. 克隆
-git clone https://gitee.com/itxinfei/social.git && cd itxinfei-social
+git clone https://gitee.com/itxinfei/itxinfei-social.git && cd itxinfei-social
 
 # 2. MySQL 初始化（容器首次启动会自动执行；手动导入按文件名顺序）
 mysql -u root -p --default-character-set=utf8mb4 -e "CREATE DATABASE IF NOT EXISTS itxinfei-social DEFAULT CHARSET utf8mb4;"
