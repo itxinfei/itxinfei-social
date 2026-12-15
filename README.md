@@ -4,7 +4,9 @@
 
 <h1>心飞交友（itxinfei-social）</h1>
 
-陌生人社交平台，自托管部署。匹配、圈子、短视频、IM、会员、内容审核都在里面，IM 和音视频用的开源方案，不按连接数付授权费。
+陌生人社交平台，自托管部署。定位是一套能自己掌控的陌生人社交全栈方案——匹配、圈子、短视频、IM、会员、内容审核都在里面，IM 和音视频用的开源方案，不按连接数付授权费。
+
+这套解决的痛点很直接：社交平台的 IM 和音视频按连接数付授权费，量一大成本失控；匹配、内容、关系各找一套系统，数据和审核对不齐。这里把全链路收进一个自托管工程，连接费为零、审核一处收口。
 
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.10-brightgreen?logo=springboot&logoColor=white)
 ![JDK](https://img.shields.io/badge/JDK-25%20LTS-orange?logo=openjdk&logoColor=white)
@@ -101,7 +103,7 @@
 
 ---
 
-## 二、数字说话
+## 关键数字
 
 <table>
   <tr>
