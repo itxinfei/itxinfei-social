@@ -49,9 +49,9 @@
 </p>
 
 <p align="center">
-  <b>Cloudflare</b>　<a href="https://itxinfei-social.pages.dev/itxinfei-social/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei-social.pages.dev/itxinfei-social/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei-social.pages.dev/itxinfei-social/demo/app/"><b>📱 用户端</b></a>
+  <b>Cloudflare</b>　<a href="https://itxinfei-social.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-social.pages.dev/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-social.pages.dev/demo/app/"><b>📱 用户端</b></a>
 </p>
 
 ---
