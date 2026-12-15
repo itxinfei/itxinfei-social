@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>心飞交友 · 审核台 演示</title>
+<meta name="description" content="心飞交友 审核台 演示环境，数据为本地虚构。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../assets/demo.css">
+<script src="../assets/gate/demo-gate.js" data-demo-project="itxinfei-social" data-demo-title="心飞交友 · 审核台" data-demo-code="itxinfei" data-demo-qrcode="../assets/gate/qrcode.jpg" data-demo-mp-name="心飞为你飞" data-demo-login="login.html"></script>
+</head>
+<body>
+<div id="app"></div>
+<script id="demo-data" type="application/json">{"name":"心飞交友","menu":["待审队列","举报与处置"],"subtitle":"内容审核台 · 演示","views":[{"kpis":[{"unit":"条","value":"26","label":"待审内容"},{"unit":"条","value":"286","label":"今日已审"},{"unit":"%","value":"92.4","label":"通过率"},{"delta":"图片为主","unit":"条","value":"18","label":"机审拦截","tone":"warn"}],"chart":{"bars":[{"v":246,"l":"周三"},{"v":268,"l":"周四"},{"v":286,"l":"周五"},{"v":186,"l":"周六"},{"v":162,"l":"周日"},{"v":274,"l":"周一"},{"v":286,"l":"今日"}],"note":"单位：条","title":"近 7 日审核量"},"lines":{"note":"按时间倒序","title":"机审拦截","items":[{"meta":"用户 u_2286 · 已拦截","time":"11:20","title":"图片含敏感文字"},{"meta":"含微信号 · 待人工复核","time":"11:02","title":"动态疑似营销引流"},{"meta":"已自动改为「用户 8821」","time":"10:40","title":"昵称含违规词"},{"meta":"命中图库 · 已下架","time":"10:12","title":"头像疑似盗用"},{"meta":"同 IP 12 个账号 · 已限流","time":"09:30","title":"批量注册行为"}]},"title":"待审队列","sub":"待处理 26 条"},{"kpis":[{"unit":"条","value":"6","label":"待处理举报"},{"unit":"条","value":"12","label":"今日举报"},{"unit":"个","value":"3","label":"处置账号"}],"table":{"rows":[["动态 #2286","涉黄图片","3","10:20",{"t":"待处置","tone":"warn"}],["用户 u_8821","骚扰","2","10:32",{"t":"待处置","tone":"warn"}],["动态 #2240","虚假身份","1","10:48",{"t":"待处置","tone":"warn"}],["用户 u_1122","营销引流","1","11:02",{"t":"已限流","tone":"ok"}],["动态 #2196","侵权","1","11:20",{"t":"已下架","tone":"ok"}],["用户 u_3344","辱骂","2","11:34",{"t":"已禁言","tone":"ok"}],["动态 #2180","重复内容","1","12:02",{"t":"已忽略","tone":"mute"}],["用户 u_5566","头像盗用","1","12:10",{"t":"已下架","tone":"mute"}]],"note":"按紧急度","title":"举报列表","cols":["对象","类型","举报数","时间","状态"]},"title":"举报与处置","sub":"紧急优先"}],"updated":"数据截至 12-15 12:45","glyph":"REV","module":"审核台","brand":"#FE3C72","mode":"admin","project":"itxinfei-social"}</script>
+<script>(function(){if(document.getElementById('demo-data')&&!document.getElementById('demo-app-js')){var s=document.createElement('script');s.id='demo-app-js';s.src="../assets/demo.js";document.body.appendChild(s);}})();</script>
+</body></html>
