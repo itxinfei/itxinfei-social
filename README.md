@@ -1,58 +1,50 @@
-<div align="center">
+<p align="center"><img src="docs/brand/banner.png" alt="心飞交友 · ITXINFEI DATING" width="100%"/></p>
 
-<img src="docs/brand/banner.png" width="100%" alt="心飞交友 · XINFEI DATING">
-
-<h1>心飞交友（itxinfei-social）</h1>
-
-陌生人社交平台，自托管部署。定位是一套能自己掌控的陌生人社交全栈方案——匹配、圈子、短视频、IM、会员、内容审核都在里面，IM 和音视频用的开源方案，不按连接数付授权费。
-
-这套解决的痛点很直接：社交平台的 IM 和音视频按连接数付授权费，量一大成本失控；匹配、内容、关系各找一套系统，数据和审核对不齐。这里把全链路收进一个自托管工程，连接费为零、审核一处收口。
-
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.10-brightgreen?logo=springboot&logoColor=white)
-![JDK](https://img.shields.io/badge/JDK-25%20LTS-orange?logo=openjdk&logoColor=white)
-![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-2025.1.4-green?logo=spring&logoColor=white)
-![Nacos](https://img.shields.io/badge/Nacos-3.x-2C84EA?logo=alibabacloud&logoColor=white)
-![Sa-Token](https://img.shields.io/badge/Sa--Token-1.46.0-red)
-![MyBatis Plus](https://img.shields.io/badge/MyBatis%20Plus-3.5.18.1-blue)
-![WuKongIM](https://img.shields.io/badge/WuKongIM-长连接-ff6b35?logo=wechat&logoColor=white)
-![LiveKit](https://img.shields.io/badge/LiveKit-SFU%20音视频-563dff?logo=livekit&logoColor=white)
-![Vue.js](https://img.shields.io/badge/Vue-3.5-42b883?logo=vue.js&logoColor=white)
-![uni-app](https://img.shields.io/badge/uni--app-Vue3-purple)
-![Element Plus](https://img.shields.io/badge/Element%20Plus-2.14-blue)
-![ECharts](https://img.shields.io/badge/ECharts-6-006699?logo=apacheecharts&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
-![Pinia](https://img.shields.io/badge/Pinia-4-F7D336?logo=vue.js&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-7.0-47A248?logo=mongodb&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-7.x-DC382D?logo=redis&logoColor=white)
-![ES](https://img.shields.io/badge/Elasticsearch-9.x-005571?logo=elasticsearch&logoColor=white)
-![RocketMQ](https://img.shields.io/badge/RocketMQ-5.x-D773A2?logo=apache-rocketmq&logoColor=white)
-![MinIO](https://img.shields.io/badge/MinIO-S3-FF2389?logo=minio&logoColor=white)
-![Qdrant](https://img.shields.io/badge/Qdrant-向量检索-4285F4)
-![Neo4j](https://img.shields.io/badge/Neo4j-5.x%20图数据库-008CC1?logo=neo4j&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-双塔模型-EE4C2C?logo=pytorch&logoColor=white)
-
-<br>
-
-[![Gitee Star](https://gitee.com/itxinfei/itxinfei-social/badge/star.svg?theme=gvp)](https://gitee.com/itxinfei/itxinfei-social/stargazers)
-[![Gitee Fork](https://gitee.com/itxinfei/itxinfei-social/badge/fork.svg?theme=gvp)](https://gitee.com/itxinfei/itxinfei-social/members)
-![License](https://img.shields.io/badge/license-Apache--2.0-blue)
-![Business](https://img.shields.io/badge/business-social%20networking-important)
-![Deploy](https://img.shields.io/badge/deploy-self--hosted-success)
-
-</div>
+<h1 align="center">心飞交友</h1>
 
 <p align="center">
-  <b>GitHub Pages</b>　<a href="https://itxinfei.github.io/itxinfei-social/"><b>🌐 官网</b></a> ·
+  <b>自托管的陌生人社交全栈平台：匹配、圈子、短视频、IM、会员、内容审核一体</b><br/>
+  11 个可启动服务 + 1 个 API 契约模块，WuKongIM 长连接与 LiveKit 音视频均用开源方案，不按连接数付授权费
+</p>
+
+<p align="center">
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/itxinfei-social/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-social/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-social/demo/app/"><b>📱 用户端</b></a>
+  <a href="https://itxinfei.github.io/itxinfei-social/demo/app/"><b>📱 用户端</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-social/demo/censor/"><b>🛡 审核台</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b>　<a href="https://itxinfei-social.pages.dev/"><b>🌐 官网</b></a> ·
+  <b>Cloudflare</b>　
+  <a href="https://itxinfei-social.pages.dev/"><b>🌐 官网</b></a> ·
   <a href="https://itxinfei-social.pages.dev/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei-social.pages.dev/demo/app/"><b>📱 用户端</b></a>
+  <a href="https://itxinfei-social.pages.dev/demo/app/"><b>📱 用户端</b></a> ·
+  <a href="https://itxinfei-social.pages.dev/demo/censor/"><b>🛡 审核台</b></a>
 </p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-social" target="_blank">Gitee</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-social" target="_blank">GitHub</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-social/releases">版本发布</a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-social/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-social/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-social/members"><img src="https://gitee.com/itxinfei/itxinfei-social/badge/fork.svg?theme=gvp" alt="fork"></a>
+</p>
+
+<p align="center">
+  <img src="docs/badges/jdk.svg" alt="Java 25"/>
+  <img src="docs/badges/spring-boot.svg" alt="Spring Boot 4.0.10"/>
+  <img src="docs/badges/spring-cloud.svg" alt="Spring Cloud 2025.1.5"/>
+  <img src="docs/badges/spring-cloud-alibaba.svg" alt="Spring Cloud Alibaba 2025.1.0.0"/>
+  <img src="docs/badges/license.svg" alt="License Apache-2.0"/>
+</p>
+
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），演示账号 <code>admin / 123456</code> 已预填，各端登录页直接点「登录」即可。完整后端需按「快速启动」本地部署。GitHub Pages 为备用镜像。</sub></p>
 
 ---
 
@@ -340,7 +332,7 @@ git push origin master
 
 ```
 itxinfei-social/
-├── pom.xml                     # 根 pom：SB 4.1.1 parent + 版本集中管理
+├── pom.xml                     # 根 pom：SB 4.0.10 parent + 版本集中管理
 │
 ├── itxinfei-social-gateway/               # 统一入口（8090）
 │   └── filter/                 #   ├── RateLimitGlobalFilter（IP 限流）
