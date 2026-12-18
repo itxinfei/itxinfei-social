@@ -36,8 +36,8 @@ spring:
             - id: itxinfei-social-server
               uri: lb://itxinfei-social-server
               predicates:
-                - Path=/users/**,/movements/**,/comments/**,/messages/**,/small-videos/**,/baidu/**,/itxinfei-social/**,/admin/**,/test-media/**,/kefu/**,/upload/**,/agreements/**
-          # 测试素材静态资源：/test-media/** → gateway → server(18081) → file:d:/MyCode/mytanhua/test-assets/
+                - Path=/users/**,/movements/**,/comments/**,/messages/**,/small-videos/**,/baidu/**,/itxinfei-social/**,/admin/**,/kefu/**,/upload/**,/agreements/**
+          # 原 /test-media/** 本地素材路由已移除（2026-12-18）：素材统一走 MinIO，见 minio.urlPrefix
           # 编排层(BFF)决策：前端业务请求统一经 gateway → server(18081)，server 通过 @HttpExchange 契约代理
           # 调用各域服务(user 18090 / match 18082 / circle 18084 / video 18085 / message 18086)，
           # gateway 不直连各域服务，避免跨域聚合逻辑散落到前端。路由已切换 lb://itxinfei-social-server 服务发现。
