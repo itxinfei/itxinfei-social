@@ -1,26 +1,26 @@
-<p align="center"><img src="docs/brand/banner.png" alt="心飞交友 · ITXINFEI DATING" width="100%"/></p>
+<p align="center"><img src="docs/brand/banner.png" alt="心飞交友 · ITXINFEI SOCIAL" width="100%"/></p>
 
-<h1 align="center">心飞交友</h1>
+<h1 align="center">心飞交友 · itxinfei-social</h1>
 
 <p align="center">
-  <b>自托管的陌生人社交全栈平台：匹配、圈子、短视频、IM、会员、内容审核一体</b><br/>
-  11 个可启动服务 + 1 个 API 契约模块，WuKongIM 长连接与 LiveKit 音视频均用开源方案，不按连接数付授权费
+  <b>自托管陌生人社交全栈平台：匹配 · 圈子 · 短视频 · IM · 会员 · 内容审核</b><br/>
+  Spring Boot 4.0.10 · JDK 25 · Spring Cloud 2025.1.5 · Spring Cloud Alibaba 2025.1.0.0 · Nacos / Gateway / MyBatis-Plus / Redis / Elasticsearch · Apache-2.0
 </p>
 
 <p align="center">
   <b>GitHub Pages</b>　
   <a href="https://itxinfei.github.io/itxinfei-social/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-social/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-social/demo/admin/"><b>🖥️ 后台演示</b></a> ·
   <a href="https://itxinfei.github.io/itxinfei-social/demo/app/"><b>📱 用户端</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-social/demo/censor/"><b>🛡 审核台</b></a>
+  <a href="https://itxinfei.github.io/itxinfei-social/demo/censor/"><b>🛡️ 审核台</b></a>
 </p>
 
 <p align="center">
-  <b>Cloudflare</b>　
+  <b>Cloudflare Pages</b>　
   <a href="https://itxinfei-social.pages.dev/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei-social.pages.dev/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-social.pages.dev/demo/admin/"><b>🖥️ 后台演示</b></a> ·
   <a href="https://itxinfei-social.pages.dev/demo/app/"><b>📱 用户端</b></a> ·
-  <a href="https://itxinfei-social.pages.dev/demo/censor/"><b>🛡 审核台</b></a>
+  <a href="https://itxinfei-social.pages.dev/demo/censor/"><b>🛡️ 审核台</b></a>
 </p>
 
 <p align="center">
@@ -44,518 +44,217 @@
 
 <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
 
-<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），演示账号 <code>admin / 123456</code> 已预填，各端登录页直接点「登录」即可。完整后端需按「快速启动」本地部署。GitHub Pages 为备用镜像。</sub></p>
+<p align="center"><sub>在线演示为静态 mock 数据，不对接真实后端；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），演示账号 <code>admin / 123456</code> 已预填，各端登录页直接点「登录」即可。完整后端需按「快速启动」本地部署。GitHub Pages 为备用镜像。</sub></p>
 
 ---
 
-## 目录
+## 60 秒看懂
 
-- [一、核心亮点](#一核心亮点)
-- [二、数字说话](#二数字说话)
-- [三、产品功能预览](#三产品功能预览)
-- [四、技术选型](#四技术选型)
-  - [后端](#后端)
-  - [前端](#前端)
-- [五、内容安全](#五内容安全)
-- [六、推荐引擎](#六推荐引擎)
-- [七、系统架构](#七系统架构)
-- [八、安全设计](#八安全设计)
-- [九、部署运维](#九部署运维)
-- [十、项目结构](#十项目结构)
-- [十一、环境变量](#十一环境变量)
-- [十二、快速启动](#十二快速启动)
-- [十三、监控与可观测](#十三监控与可观测)
-- [十四、文档](#十四文档)
-- [十五、贡献指南](#十五贡献指南)
-- [十六、路线图](#十六路线图)
-- [十七、商业支持](#十七商业支持)
-- [十八、License](#十八license)
+心飞交友（itxinfei-social）是一个**自托管的陌生人社交全栈教学平台**，覆盖匹配、圈子、短视频、即时消息（IM）、会员付费与内容审核等场景。后端采用 Spring Cloud 微服务架构，拆分为 12 个 Maven 模块、11 个可启动服务；后台为 Vue 3 + Element Plus 工程，用户端为 UniApp 多端工程（H5 / App / 微信等小程序）。IM 长连接与音视频采用开源方案（WuKongIM、LiveKit，作为独立服务部署），不按连接数支付商业授权费。
 
----
+| 维度 | 说明 |
+| --- | --- |
+| 定位 | 陌生人社交 / 交友全栈教学与二次开发骨架（匹配、圈子、短视频、IM、会员、审核） |
+| 后端 | Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.5 + SCA 2025.1.0.0，12 个模块、11 个启动服务 |
+| 前端 | 后台 Vue 3.5.46 + Element Plus 2.14.9 + Pinia；用户端 UniApp（Vue 3.5.44）多端，Node 24.16.0 |
+| 中间件 | Nacos、Gateway、MyBatis-Plus、MySQL、Redis、Elasticsearch；WuKongIM / LiveKit 独立部署 |
+| 开源 | Apache-2.0，可自由使用、修改与商用（社交运营须自行落实合规责任） |
 
-## 一、核心亮点
+> **合规提示**：本仓为教学与技术演示，**不提供真实社交运营、实名核验、内容审核资质或支付通道**；UGC 社交场景的实名、内容安全、未成年人保护、个人信息保护与支付合规由运营方自行负责，详见「边界与限制」。
 
-<table>
-  <tr>
-    <td align="center" width="33%"><b>探花匹配</b><br/><span>左滑跳过，右滑喜欢，还有超级喜欢<br/>互相喜欢就弹「It's a Match!」</span></td>
-    <td align="center" width="33%"><b>即时通讯</b><br/><span>WuKongIM 自托管长连接，按自己的机器给连接数<br/>LiveKit SFU 已就绪，1v1 通话接口在 P3</span></td>
-    <td align="center" width="33%"><b>推荐</b><br/><span>5 层召回漏斗，双塔向量召回<br/>再叠一层 Neo4j 二度好友</span></td>
-  </tr>
-  <tr>
-    <td align="center" width="33%"><b>内容安全</b><br/><span>文本走 DFA 敏感词，图视先发后审<br/>三级定级，词库改完不用重启</span></td>
-    <td align="center" width="33%"><b>附近的人</b><br/><span>ES geo 500km 召回<br/>实测 &lt;50ms</span></td>
-    <td align="center" width="33%"><b>一套代码 13 端</b><br/><span>H5、App、各平台小程序<br/>鸿蒙、快应用</span></td>
-  </tr>
-  <tr>
-    <td align="center" width="33%"><b>会员</b><br/><span>套餐、支付订单、收入统计<br/>一条链路走完</span></td>
-    <td align="center" width="33%"><b>短视频</b><br/><span>上下滑的视频流<br/>手势和抖音一致</span></td>
-    <td align="center" width="33%"><b>审核工作台</b><br/><span>A 通过、R 驳回<br/>人工处理时联动自动下架</span></td>
-  </tr>
-</table>
+## 三条主线
 
----
+1. **社交互动主线**：匹配服务 match（18082）、圈子服务 circle（18084）、短视频服务 video（18085）、消息服务 message（18086）与推荐服务 recommend（18087）共同支撑交友匹配、圈子动态、短视频与 IM 消息；IM 长连接对接独立部署的 WuKongIM，音视频可对接 LiveKit。
+2. **平台治理主线**：后台前端 `itxinfei-social-admin` 与审核台演示 `docs/demo/censor` 支撑用户、内容、举报与审核管理；Elasticsearch 服务 es（18088）提供检索与内容检索能力，会员 / 付费业务由 pay-service（18089）承载（教学实现，不接真实资金）。
+3. **基础支撑主线**：网关 gateway（8090）统一入口，SSO 单点登录 sso（18080）、用户服务 user（18090）、聚合服务 server（18081）与 API 契约模块 `itxinfei-social-api` 提供认证、用户与跨服务契约；Nacos 负责注册配置，Redis 缓存、MySQL 持久化。
 
 ## 关键数字
 
-<table>
-  <tr>
-    <td align="center"><span style="font-size:28px;font-weight:700;line-height:1.5">12</span><br/>微服务模块</td>
-    <td align="center"><span style="font-size:28px;font-weight:700;line-height:1.5">13</span><br/>端统一输出</td>
-    <td align="center"><span style="font-size:28px;font-weight:700;line-height:1.5">12</span><br/>中间件容器</td>
-    <td align="center"><span style="font-size:28px;font-weight:700;line-height:1.5">6</span><br/>核心域服务</td>
-  </tr>
-  <tr>
-    <td align="center"><span style="font-size:28px;font-weight:700;line-height:1.5">5 层</span><br/>推荐召回漏斗</td>
-    <td align="center"><span style="font-size:28px;font-weight:700;line-height:1.5">64 维</span><br/>用户 Embedding</td>
-    <td align="center"><span style="font-size:28px;font-weight:700;line-height:1.5">&lt;50ms</span><br/>地理召回延迟</td>
-    <td align="center"><span style="font-size:28px;font-weight:700;line-height:1.5">¥0</span><br/>IM / 音视频授权费</td>
-  </tr>
-</table>
+以下为 2026-12-19 对当前工作区的结构统计（非压测数据）：
 
-口径说明：中间件按常驻容器算，不含 `minio-init` 这个一次性任务；核心域服务指 user / match / circle / video / message / pay 六个，`itxinfei-social-server` 是 BFF，`recommend`、`elasticsearch` 按能力组件另算。
+- **后端结构**：根 POM 聚合 **12 个 Maven 模块**；约 **287 个 Java 文件**、**11 个启动类**（gateway、sso、user、match、circle、video、message、recommend、es、pay、server）、约 **35 个 Controller**、**23 个 Mapper**；`itxinfei-social-api` 为 API 契约模块（无启动类）。
+- **版本基线**：Spring Boot **4.0.10**、JDK **25**、Spring Cloud **2025.1.5**、Spring Cloud Alibaba **2025.1.0.0**（根 POM 继承 `spring-boot-starter-parent`）。
+- **服务端口（各服务 application.yml 实测）**：gateway **8090**、sso **18080**、server **18081**、match **18082**、circle **18084**、video **18085**、message **18086**、recommend **18087**、es **18088**、pay **18089**、user **18090**（18083 为预留空位，以实际配置为准）。
+- **前端工程**：`itxinfei-social-admin`（package name `itxinfei-dating-admin`，Vue 3.5.46 + Element Plus 2.14.9 + Pinia 4.1.0 + vue-router 5.6.0 + ECharts 6.1.0 + axios 1.20.0，`dev=vite`、`build=vue-tsc -b && vite build`，含 Playwright 视觉测试）；`itxinfei-social-app`（package name `itxinfei-dating-app`，UniApp + Vue 3.5.44 + Pinia 4.1.0 + vue-i18n 11.4.16，支持 H5 / App / 微信 / 支付宝 / 抖音等多端，`dev:h5`、`build:h5`）；两个工程 `.nvmrc` 均为 **24.16.0**。
+- **数据脚本**：`docs` 外的 SQL 共 **11 个**，主结构 `02-schema.sql` 约 **19 张表 / 218 条 INSERT**，另有 `03-agreement.sql`（协议）、`04-user-device.sql`、`05-sys-config.sql`、`seed_users.sql` 与增量脚本 `2026-11-08-unlimited-swipe-vip1.sql` 等；`01-init.sql`、`06-user-mobile-unique.sql` 等以建库 / 约束增量为主。
+- **演示与素材**：`docs/demo/` 含 **admin / app / censor / assets** 四组静态演示；`docs/screenshots/` 共 **13 张**截图；`docs/paid/` 附商业交付方案（md + docx）；`docs/brand/banner.png` 为 Banner，`docs/brand/wechat-qr.jpg` 为公众号二维码，`docs/demo/assets/gate/qrcode.jpg` 为演示门禁二维码。
+- **CI / 部署**：`.github/workflows/deploy-cf-pages.yml` 部署演示站到 GitHub Pages / Cloudflare Pages；后端编译验证见下。
+- **编译验证**：2026-12-19 在本机 JDK 25 环境执行 `mvn -DskipTests compile` **EXIT=0**（12 个模块全量编译通过）。
+- **许可**：Apache-2.0（见 [LICENSE](LICENSE)）。
 
----
+> 命名说明：前端目录为 `itxinfei-social-admin` / `itxinfei-social-app`，但其 `package.json` 内 `name` 仍保留历史命名 `itxinfei-dating-admin` / `itxinfei-dating-app`；本 README 按仓库现状如实记录，未在本轮改动包名。
 
-## 三、产品功能预览
+## 为什么选它
 
-下面都是跑起来之后截的，不是设计稿。移动端 H5 和运营后台各一组。
+- **社交全链路覆盖**：匹配、圈子、短视频、IM、会员、审核、推荐与 SSO 均有对应微服务模块，适合学习陌生人社交产品的后端拆分。
+- **前后端 + 多端齐全**：Vue 3 后台与 UniApp 用户端工程完整，用户端可一套代码构建 H5、App 与多家小程序，便于演示与二次开发。
+- **开源 IM / 音视频方案**：WuKongIM 长连接与 LiveKit 音视频均采用开源组件独立部署，避免按连接数支付商业授权费（需自行评估部署与许可）。
+- **现代技术基线**：Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.5，前端 Vue 3.5 / Element Plus 2.14 / Pinia 4，Node 24.16.0。
+- **演示与交付材料完整**：三端静态演示、13 张截图、商业交付方案与公众号素材齐备，便于产品演示与方案沟通。
+- **可商用开源（受合规约束）**：Apache-2.0 允许商用，但社交 UGC 运营的实名、内容安全、隐私与支付合规由运营方承担。
 
-### 移动端 App（uni-app，多端同源）
+## 界面预览
 
-<p align="center">
-  <img src="itxinfei-social-app/docs/demo/app-demo.gif" width="320" alt="心飞交友移动端 H5 操作演示：匹配首页与底部 Tab 切换"/>
-  <br/>
-  <sub>匹配首页 → 圈子 / 视频 / 我的 → 回到首页</sub>
-</p>
+仓库自带截图位于 [docs/screenshots/](docs/screenshots/)（共 13 张，文件名以仓库实际文件为准），覆盖后台管理、用户端与审核台等界面。
 
-<table>
-  <tr>
-    <td align="center"><img src="docs/screenshots/app/01-login.png" width="200"/><br/><b>登录注册</b><br/>手机号 + 验证码</td>
-    <td align="center"><img src="docs/screenshots/app/02-match.png" width="200"/><br/><b>探花匹配</b><br/>左滑跳过 · 右滑喜欢 · 超级喜欢</td>
-    <td align="center"><img src="docs/screenshots/app/03-match-success.png" width="200"/><br/><b>配对成功</b><br/>互喜弹「It's a Match!」</td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/screenshots/app/04-circle.png" width="200"/><br/><b>圈子动态</b><br/>好友 / 推荐双 Tab</td>
-    <td align="center"><img src="docs/screenshots/app/05-publish.png" width="200"/><br/><b>发布内容</b><br/>图文 / 视频 + 话题 / 位置</td>
-    <td align="center"><img src="docs/screenshots/app/06-video.png" width="200"/><br/><b>短视频</b><br/>上下滑视频流</td>
-  </tr>
-  <tr>
-    <td align="center" colspan="3"><img src="docs/screenshots/app/07-mine.png" width="200"/><br/><b>个人中心</b><br/>会员权益 · 好友 · 谁看过我</td>
-  </tr>
-</table>
+在线静态演示（访问码 `itxinfei`，`admin / 123456`）：
 
-配对成功的庆祝层不是纯动画：双方互喜时弹层，同时建 IM 好友关系、推匹配通知、通过 IM 实时透一条匹配消息出去。上图是真实渲染（对方头像是占位图，右侧是品牌图标）。
+- [后台演示（GitHub Pages）](https://itxinfei.github.io/itxinfei-social/demo/admin/) · [Cloudflare 镜像](https://itxinfei-social.pages.dev/demo/admin/)
+- [用户端（GitHub Pages）](https://itxinfei.github.io/itxinfei-social/demo/app/) · [Cloudflare 镜像](https://itxinfei-social.pages.dev/demo/app/)
+- [审核台（GitHub Pages）](https://itxinfei.github.io/itxinfei-social/demo/censor/) · [Cloudflare 镜像](https://itxinfei-social.pages.dev/demo/censor/)
 
-### 运营后台（Vue3 + Element Plus + ECharts）
+> 在线演示为静态 mock，不连接真实后端、IM 或支付；完整功能以本地启动的微服务与前端工程为准。
 
-<table>
-  <tr>
-    <td align="center"><img src="docs/screenshots/admin/00-login.png" width="460"/><br/><b>登录页</b><br/>账号 + 密码（DEV 环境标识）</td>
-    <td align="center"><img src="docs/screenshots/admin/01-dashboard.png" width="460"/><br/><b>数据看板</b><br/>总览 + 趋势 + 实时动态</td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/screenshots/admin/02-user.png" width="460"/><br/><b>用户管理</b><br/>125+ 用户 · 封禁 / 重置密码 / 导出</td>
-    <td align="center"><img src="docs/screenshots/admin/03-movement.png" width="460"/><br/><b>动态管理</b><br/>CRUD + 图片 / 视频</td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/screenshots/admin/04-video.png" width="460"/><br/><b>视频管理</b><br/>小视频审核 / 下架</td>
-    <td align="center"><img src="docs/screenshots/admin/05-review.png" width="460"/><br/><b>内容审核</b><br/>A 通过 / R 驳回</td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/screenshots/admin/06-vip.png" width="460"/><br/><b>VIP 套餐</b><br/>权益配置</td>
-    <td align="center"><img src="docs/screenshots/admin/07-pay.png" width="460"/><br/><b>支付订单</b><br/>订单 / 收入统计</td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/screenshots/admin/08-kefu.png" width="460"/><br/><b>客服工作台</b><br/>IM 会话 + 反馈 + FAQ</td>
-    <td align="center"><img src="docs/screenshots/admin/09-system.png" width="460"/><br/><b>系统管理</b><br/>管理员 / 日志 / IM 通道</td>
-  </tr>
-</table>
+## 系统架构
 
----
+后端按社交领域拆分为 12 个 Maven 模块，前端为 Vue 3 后台与 UniApp 用户端，演示站为纯静态页面。
 
-## 四、技术选型
-
-### 后端
-
-| 领域 | 选型 | 说明 |
-|------|------|------|
-| 后端框架 | Spring Boot 4.0.10 + JDK 25 + Spring Cloud 2025.1.5 | 跟当前主线版本，`jakarta.*` 命名空间，没留 javax 兼容层 |
-| 微服务生态 | Spring Cloud Alibaba 2025.1，Nacos 3.0.0 只做服务发现 | 配置没进 Nacos，各模块自己的 `application.yml`。改配置要重启，换来排查简单 |
-| 服务网关 | Spring Cloud Gateway（WebFlux，`spring-cloud-starter-gateway-server-webflux`） | 对外只开 8090，路由、限流、跨域、InternalToken 都收在这一层 |
-| 认证鉴权 | Sa-Token 1.46.0（spring-boot4-starter，Redis 会话只在 sso 引入） | Sa-Token 管登录态签发和校验；业务鉴权走自研拦截器链（`TokenInterceptor`、`AdminTokenInterceptor`、`XInternalTokenInterceptor`） |
-| 持久层 | MyBatis-Plus 3.5.18.1（spring-boot4-starter）+ MySQL 8.0 | 单表 CRUD 交给 MP，复杂查询写 XML。服务间调用用 `@LoadBalanced`，地址不写死 |
-| 文档数据库 | MongoDB 7（compose `mongo:7`）+ spring-data-mongodb | 动态、评论、消息、行为日志这类 Schema 会变的数据放这里；MySQL 只留强约束的关系表 |
-| 搜索引擎 | Elasticsearch 9.4.5 + spring-data-elasticsearch | 「附近的人」走 geo 查询，没套 MySQL geo 函数。实测召回 <50ms |
-| 缓存 | Redis 8.10.3（`redis:8.10.3-alpine`）+ Spring Cache + Lettuce | 会话、热点缓存、网关限流计数、用户风控计数，共用一套 Redis |
-| 消息队列 | RocketMQ 5.3.1（starter 2.3.6） | 发动态、发小视频不阻塞主链路，行为评分异步丢给 `itxinfei-social-recommend` 消费 |
-| 对象存储 | MinIO（S3 兼容） | 图片视频存 MinIO，本地和云上同一套 S3 接口，不绑厂商 |
-| 即时通讯 | WuKongIM（Apache-2.0，自托管 WS 长连接）+ LiveKit SFU（WebRTC） | 换掉了商业 IM 和音视频 SDK，连接数取决于自己的机器 |
-| 向量数据库 | Qdrant（纯 REST，point id 直接用 userId） | 双塔 embedding 存这里，检索不用维护 id 映射；挂掉就降级回原召回 |
-| 图数据库 | Neo4j 5.x（Bolt 原生驱动） | 二度好友、共同喜欢数走图查询，放 MySQL 要多轮 join |
-| AI 模型 | PyTorch 双塔（权重共享 + BPR Loss + L2 归一化） | 出 64 维 embedding。管线带 `--mock`，不装依赖也能验证一遍 |
-| 密码安全 | spring-security-crypto（BCrypt，强度 10） | 存的是 BCrypt 哈希，不用 MD5，盐值在哈希串里 |
-| 服务发现 | `@LoadBalanced RestClient.Builder` | `lb://` 服务名做负载均衡，IP 和域名不进代码（`HttpServiceProxyConfig`） |
-| 限流 | 网关 `RateLimitGlobalFilter`（Redis 计数，5 次/60s）+ `RiskControlService`（用户级固定窗口） | 两层：网关按 IP 挡一道，服务内按 userId 再挡一道 |
-| 监控 | Spring Boot Actuator + Micrometer（仅 server 引入） | 开 health / info / metrics 三个端点，够 K8s 探针用。没上 Prometheus |
-| 代码质量 | Lombok + commons-io / commons-lang3 + 统一 Result 异常体系 | 业务异常只有 `BusinessException` 一条路，兜底在 `GlobalExceptionHandler` |
-| 部署运维 | Git Tag 语义版本 + Gitea Actions | 打 tag 就出精确版本镜像，回滚到指定 tag。增量编译，部署十几秒 |
-| 敏感词引擎 | houbb/sensitive-word（DFA 自动机，支持多音字、繁简、字符混淆） | 三级定级：直接拒、星号替换、进人工队列。词库热刷新 |
-
-### 前端
-
-| 项目 | 框架栈 | 说明 |
-|------|--------|------|
-| **itxinfei-social-app** | uni-app + Vue 3.5 + Pinia + Sass | 一套代码出 13 端：H5、App、微信 / 支付宝 / 抖音 / QQ / 百度 / 快手 / 飞书 / 小红书 / 京东 小程序、鸿蒙、快应用 |
-| **itxinfei-social-admin** | Vue 3.5 + TS + Element Plus 2.14 + ECharts 6 + Vite 8 + Pinia | 运营后台，热更新实测 50ms。接口字段改错编译期就报 |
-| WuKongIM SDK | 独立 JS SDK，在 uni-app 侧集成 | 前端后端用同一个 SDK，离线消息、历史、漫游不用自己写 |
-
----
-
-## 五、内容安全
-
-内容安全在这里是独立一层，不在各业务里散着写：文本、图片、视频三条链路都过 `ContentReviewService`，结果落 `tb_review`，人工审核在后台工作台上接着处理。
-
-![内容安全](docs/diagrams/content-safety.png)
-
----
-
-## 六、推荐引擎
-
-![推荐引擎 5 层漏斗](docs/diagrams/recommend-funnel.png)
-
-### 双塔训练管线
-
-| 阶段 | 工具 | 产出 |
-|------|------|------|
-| 特征工程 | Python + MongoDB 用户行为日志 | (user, liked_user, score) 三元组 |
-| 模型训练 | PyTorch 权重共享对称双塔 + BPR Loss | 64 维 L2 归一化 User Embedding |
-| 权重导出 | `torch.onnx` + numpy 序列 | float32 向量文件 |
-| 在线落地 | Qdrant `PUT /points` upsert | pointId = userId，免映射检索 |
-| 离线验证 | `--mock` 模式跑管线 | 不依赖外部服务也能验证训练 + 召回 |
-
-训练和权重导出已经能跑通。Qdrant 召回默认是关的（`itxinfei-social.qdrant.enabled=false`），线上候选还是原来的召回链路出。要打开得先把向量灌进去，再灰度一阵子。
-
-![双塔训练管线](docs/diagrams/recommend-twin-tower.png)
-
----
-
-## 七、系统架构
-
-![系统架构](docs/diagrams/architecture.png)
-
-矢量稿在 `docs/diagrams/architecture.svg`，改完导出 2400px 宽的 PNG 覆盖同名文件即可。`architecture.mmd` 只当结构速查用，不出图。
-
----
-
-## 八、安全设计
-
-| 层 | 做法 | 落在哪 |
-|----|------|--------|
-| 网络边界 | TLS 停在 Nginx，对外只有 8090 | compose 里域服务不映射端口 |
-| 域服务鉴权 | `X-Internal-Token`，网关和 server 调用时注入 | `InternalTokenFilter` / `HttpServiceProxyConfig` 注入，6 个域服务用 `XInternalTokenInterceptor` + `@Value` 校验 |
-| API 限流 | IP 维度 + 用户维度 | `RateLimitGlobalFilter`（Redis）+ `RiskControlService`（Redis） |
-| 用户风控 | Redis 固定窗口 60s 计数 | `RiskControlService` |
-| 内容合规 | 文本 DFA + 图视先发后审 | houbb sensitive-word + `tb_review` |
-| 恶意注册 | 设备指纹（Redis Set）+ 计数 | 注册防刷 |
-| 密码存储 | BCrypt，强度 10 | spring-security-crypto |
-| SQL 注入 | MyBatis 参数化 + `@Select` 注解 | MyBatis-Plus |
-| XSS | 全局 Result DTO + Jackson Escape | Spring WebMvc |
-| 审计日志 | 请求链路 + SLF4J | Filter + logback |
-
----
-
-## 九、部署运维
-
-### 服务端口
-
-`deploy/docker-compose.app.yml` 现在是内网开发/测试编排，所有端口都映射到宿主机并放行防火墙。生产要收敛成只有 8090 对外，域服务只走容器网络。
-
-| 服务 | 端口 | 映射 | 职责 |
-|------|------|------|------|
-| itxinfei-social-gateway | 8090 | 对外 | 路由 + 限流 + 跨域 + InternalToken 透传 |
-| itxinfei-social-sso | 18080 | 内网 | Sa-Token 认证 |
-| itxinfei-social-server | 18081 | 内网 | BFF 编排 + 推荐评分 + Qdrant + Neo4j |
-| itxinfei-social-user-service | 18090 | 内网 | 用户关系 CRUD |
-| itxinfei-social-match-service | 18082 | 内网 | 探花匹配评分 |
-| itxinfei-social-circle-service | 18084 | 内网 | 圈子动态发布 → RocketMQ |
-| itxinfei-social-video-service | 18085 | 内网 | 小视频流 → RocketMQ |
-| itxinfei-social-message-service | 18086 | 内网 | WuKongIM Token + LiveKit Token |
-| itxinfei-social-pay-service | 18089 | 内网 | VIP 权益 CRUD |
-| itxinfei-social-recommend | 18087 | 内网，不走网关 | MQ 消费者 + 推荐评分 |
-| itxinfei-social-elasticsearch | 18088 | 内网，不走网关 | ES HTTP 检索接口 |
-
-### CI/CD
-
-Gitea 28.3.0 + Runner 5.2.4，跑在 192.168.20.133 的 docker 里（`deploy/docker-compose.gitea.yml`），Actions 运行记录永久保留（`RUN_RETENTION_DAYS=0`）。
-
-Runner 5.x 有个坑：每个 job 经 docker socket proxy 建容器，job 结束时默认按 label 强删，`sweep` 不配就是 true。我们部署的是常驻微服务，不关掉会在部署收尾把 11 个后端容器一起删掉，2026-11-02 的 run#119 就是这么挂的。`deploy/gitea/config.yaml` 里已经固定 `container.sweep: false`，改完要 `docker compose -f deploy/docker-compose.gitea.yml restart runner` 才生效。
-
-手动运行（Actions → Run workflow）的输入项全是下拉选择：
-
-- 动作（deploy 工作流）：`deploy` / `build` / `start` / `stop` / `restart` / `status` / `logs`
-- 运维（ops 工作流）：`status` / `stop` / `restart` / `logs` / `rollback`
-- 目标：`auto`（按变更推断）/ `all` / `backend`（11 个后端）/ `app`（H5）/ `admin` / 单个微服务
-
-| 动作 | 触发 | 行为 |
-|------|------|------|
-| `deploy` | push master / 手动 | 增量编译 + 构建镜像 + `--build --force-recreate` |
-| `build` | 手动 | 只构建镜像，不重启容器 |
-| `start / stop / restart` | 手动 | 容器生命周期，自动跳过编译 |
-| `status / logs` | 手动 | 运维观测 |
-| `rollback`（ops 工作流） | 手动 | 回滚到上一个成功版本或指定 tag |
-
-### 镜像版本
-
-```bash
-# 推 tag → 精确版本
-git tag v1.2.3 && git push origin --tags
-# → itxinfei-social/itxinfei-social-server:v1.2.3
-
-# 推分支 → commit 标记
-git push origin master
-# → itxinfei-social/itxinfei-social-server:master-a1b2c3d
-
-# 本地部署，自动从 git 取
-./manage.sh deploy
-# → IMAGE_TAG=v1.2.3 或 commit hash
-```
-
-| 输入参数 | 说明 |
-|----------|------|
-| `target` | 部署/操作目标（auto / all / backend / app / admin / 单个微服务） |
-| `skip_ci` | 跳过编译，只用现有产物（start/stop/restart/status/logs 自动跳过） |
-| `full_build` | 强制全量 mvn rebuild，忽略增量判定 |
-
----
-
-## 十、项目结构
-
-```
+```text
 itxinfei-social/
-├── pom.xml                     # 根 pom：SB 4.0.10 parent + 版本集中管理
-│
-├── itxinfei-social-gateway/               # 统一入口（8090）
-│   └── filter/                 #   ├── RateLimitGlobalFilter（IP 限流）
-│                               #   └── InternalTokenFilter（Token 透传）
-│
-├── itxinfei-social-server/                # BFF（18081）
-│   ├── vector/                 #   ├── QdrantClient（upsert + topK）
-│   ├── graph/                  #   └── Neo4jClient（好友度 + 二度推荐）
-│   ├── interceptor/            #   └── AdminTokenInterceptor
-│   ├── config/
-│   │   ├── SaTokenConfigure   #   └── SSO 鉴权过滤链
-│   │   └── HttpServiceProxyConfig # @LoadBalanced 域服务路由
-│   ├── exception/              #   ├── GlobalExceptionHandler
-│   │   └── BusinessException   #   └── 统一业务异常
-│   └── service/
-│       ├── SensitiveWordService    # sensitive-word DFA 引擎
-│       ├── ContentReviewService    # 文本 / 图片 / 视频审核入口
-│       ├── RiskControlService      # Redis 用户级风控
-│       ├── TodayBestService        # 推荐混合评分（5 层漏斗）
-│       └── AdminService            # BCrypt 密码鉴权
-│
-├── itxinfei-social-sso/                   # Sa-Token + Redis 认证（18080）
-├── itxinfei-social-user-service/          # 用户关系（18090）
-├── itxinfei-social-match-service/         # 探花匹配（18082）
-├── itxinfei-social-circle-service/        # 圈子动态 + RocketMQ（18084）
-├── itxinfei-social-video-service/         # 小视频 + RocketMQ（18085）
-├── itxinfei-social-message-service/       # WuKongIM + LiveKit（18086）
-├── itxinfei-social-pay-service/           # VIP 权益（18089）
-├── itxinfei-social-recommend/             # RocketMQ 评分消费者
-├── itxinfei-social-elasticsearch/         # ES Geo 检索 API
-│
-├── itxinfei-social-api/                   # @HttpExchange 契约模块（POJO + 接口）
-│
-├── itxinfei-social-admin/                 # Vue3 + Element Plus + ECharts
-├── itxinfei-social-app/                   # uni-app + Vue 3.5（13 端）
-│
-├── deploy/
-│   ├── docker-compose.app.yml  # 11 个 Java 容器
-│   ├── docker-compose.web.yml  # 前端 2 容器
-│   ├── docker-compose.middleware.yml  # 12 个中间件容器
-│   ├── docker/Dockerfile.java  # 多阶段镜像构建
-│   ├── ci/
-│   │   ├── stage-artifacts.sh     # 增量编译脚本
-│   │   └── settings.xml           # 阿里云 Maven 镜像
-│   ├── manage.sh                  # 本地一键部署
-│   ├── mysql/init/                # MySQL 初始化脚本（容器 initdb 自动跑）
-│   └── .env.example               # 环境变量模板
-│
-├── docs/                       # 需求文档 · 图标规范 · 归档
-│   ├── 需求文档/               # 00 导航 + 01 需求 + 02 约束 + 03 规范 + PRD
-│   ├── archive/                # 已失效文档
-│   ├── icon-icons.md           # 图标规范
-│   └── logo/
-│
-└── scripts/
-    ├── init-kefu.sql           # 客服系统建表
-    ├── init-push.sql           # 推送相关表
-    └── sync-agent-rules.ps1    # 规则文件同步校验
+├── pom.xml                                  Boot 4.0.10 / JDK25 / SC 2025.1.5 / SCA 2025.1.0.0
+├── itxinfei-social-gateway/                API 网关（8090）
+├── itxinfei-social-sso/                     单点登录（18080）
+├── itxinfei-social-user-service/            用户服务（18090）
+├── itxinfei-social-match-service/           匹配服务（18082）
+├── itxinfei-social-circle-service/          圈子服务（18084）
+├── itxinfei-social-video-service/           短视频服务（18085）
+├── itxinfei-social-message-service/         IM 消息服务（18086）
+├── itxinfei-social-recommend/               推荐服务（18087）
+├── itxinfei-social-elasticsearch/           检索 / 内容检索服务（18088）
+├── itxinfei-social-pay-service/             会员 / 支付业务模块（18089，教学实现）
+├── itxinfei-social-server/                  聚合 / 主服务（18081）
+├── itxinfei-social-api/                     API 契约模块（无启动类）
+├── itxinfei-social-admin/                   后台前端（package itxinfei-dating-admin，Vue3 + Element Plus）
+├── itxinfei-social-app/                     用户端 UniApp（package itxinfei-dating-app，多端）
+├── docs/                                    demo(admin/app/censor)、screenshots、paid、brand
+└── .github/workflows/                       deploy-cf-pages.yml
 ```
 
----
+- **请求链路**：客户端经 `gateway`（8090）统一入口，由 `sso`（18080）完成认证，再路由到 user、match、circle、video、message、recommend、es、pay 等服务；Nacos 负责注册与配置。
+- **社交链路**：用户资料与匹配由 user / match 处理，圈子动态与短视频由 circle / video 承载，IM 消息经 message 服务对接独立部署的 WuKongIM，推荐由 recommend 提供，检索与审核检索由 elasticsearch 服务支撑。
+- **会员与支付**：pay-service 承载会员 / 付费业务的教学实现（含无限滑动 VIP 等增量脚本），**不接真实支付渠道与资金**；生产需接入持牌支付通道并完善验签、幂等、对账与退款。
+- **前端形态**：`itxinfei-social-admin` 为 Vite + Vue 3 后台（`npm run dev`），`itxinfei-social-app` 为 UniApp 多端工程（`npm run dev:h5` / `dev:mp-weixin` 等）；`docs/demo/` 为纯静态演示站，由 `deploy-cf-pages.yml` 部署。
 
-## 十一、环境变量
+## 技术栈
 
-### 中间件
+| 类别 | 选型（以根 POM 与各模块 pom.xml、前端 package.json 实际声明为准） |
+| --- | --- |
+| 后端框架 | Spring Boot **4.0.10**、JDK **25**、Spring Cloud **2025.1.5**、Spring Cloud Alibaba **2025.1.0.0** |
+| 注册 / 网关 | Nacos、Spring Cloud Gateway、Spring Cloud 体系（服务调用与配置） |
+| 持久层 / 缓存 / 搜索 | MyBatis-Plus、MySQL、Redis、Elasticsearch |
+| IM / 音视频 | WuKongIM（开源长连接，独立部署）、LiveKit（开源音视频，独立部署）；非 Maven 内置依赖，对接方式以代码与部署文档为准 |
+| 后台前端 | Vue **3.5.46**、Element Plus **2.14.9**、Pinia **4.1.0**、vue-router **5.6.0**、ECharts **6.1.0**、axios **1.20.0**、Vite，Node **24.16.0** |
+| 用户端 | UniApp（Vue **3.5.44**）、Pinia **4.1.0**、vue-i18n **11.4.16**，支持 H5 / App / 微信 / 支付宝 / 抖音等多端，Node **24.16.0** |
+| 演示与部署 | GitHub Pages + Cloudflare Pages、GitHub Actions（deploy-cf-pages.yml） |
 
-| 变量 | 说明 | 组件 |
-|------|------|------|
-| `NACOS_SERVER_ADDR / USERNAME / PASSWORD` | 服务注册 | Nacos 3.x |
-| `MYSQL_*` | 关系库 | MySQL 8.0 |
-| `REDIS_*` | 缓存 + 会话 + 限流 | Redis 7.x |
-| `MONGODB_URI` | 文档库 | MongoDB 7 |
-| `ELASTICSEARCH_URIS` | 地理检索 | Elasticsearch 9.x |
-| `ROCKETMQ_NAME_SERVER` | 消息队列 | RocketMQ 5.x |
-| `MINIO_*` | 对象存储 | MinIO |
-| `QDRANT_HOST / PORT / COLLECTION / ENABLED` | 向量检索 | Qdrant |
-| `NEO4J_BOLT_URI / USERNAME / PASSWORD / ENABLED` | 图数据库 | Neo4j 5.x |
-| `NEO4J_PASSWORD` | 管理端页面密码 | Neo4j |
+## 快速启动
 
-### 业务服务
+### 1. 准备中间件
 
-| 变量 | 说明 |
-|------|------|
-| `WUKONGIM_WS_URL` | WuKongIM WebSocket（`ws://192.168.20.133:5200/ws`） |
-| `LIVEKIT_URL` | LiveKit WebSocket（`ws://192.168.20.133:7880`） |
-| `LIVEKIT_API_KEY / SECRET` | LiveKit Token 签发凭证 |
-| `INTERNAL_AUTH_TOKENS` | 域服务鉴权 Token，逗号分隔多组 |
-| `QDRANT_ENABLED` | P2 向量开关，默认 false，不可用时降级 |
-| `NEO4J_ENABLED` | P2 图推荐开关，默认 false，不可用时降级 |
-| `IMAGE_TAG` | 语义版本标签，CI / Git Tag 解析 |
+按各服务配置准备 MySQL、Redis、Nacos、Elasticsearch；IM 与音视频如需完整联调，另行独立部署 WuKongIM 与 LiveKit（开源组件，许可与安全自行评估）。pay-service 为教学模块，默认不接真实支付渠道。
 
-### 第三方能力
+### 2. 初始化数据库
 
-| 变量 | 说明 | 没配会怎样 |
-|------|------|------------|
-| `SMS_ACCESS_KEY_ID / SECRET` | 阿里云短信 | 注册走模拟验证码 |
-| `BAIDU_FACE_API_KEY / SECRET_KEY` | 百度 AI 人脸实名 | 跳过实名认证 |
+按编号顺序导入 `docs` 外的 SQL（具体目录以仓库实际为准）：`01-init.sql`（库 / 初始化）→ `02-schema.sql`（主结构与种子数据）→ `03-agreement.sql`（协议）→ `04-user-device.sql`（用户设备）→ `05-sys-config.sql`（系统配置）→ `06-user-mobile-unique.sql`（手机号唯一约束）→ `seed_users.sql`（演示用户）；增量脚本 `2026-11-08-unlimited-swipe-vip1.sql` 按版本追加。导入前请备份并核对字符集（建议 utf8mb4）。
 
----
-
-## 十二、快速启动
+### 3. 编译后端（JDK 25、Maven 3.9+）
 
 ```bash
-# 1. 克隆
-git clone https://gitee.com/itxinfei/itxinfei-social.git && cd itxinfei-social
-
-# 2. MySQL 初始化（容器首次启动会自动执行；手动导入按文件名顺序）
-mysql -u root -p --default-character-set=utf8mb4 -e "CREATE DATABASE IF NOT EXISTS itxinfei-social DEFAULT CHARSET utf8mb4;"
-for f in deploy/mysql/init/*.sql; do mysql -u root -p --default-character-set=utf8mb4 itxinfei-social < "$f"; done
-
-# 3. 后端一键部署（自动解析 git tag）
-bash deploy/manage.sh deploy all
-
-# 4. 前端
-cd itxinfei-social-admin && npm run dev    # 管理后台 http://localhost:5174
-cd itxinfei-social-app && npm run dev:h5   # C 端 H5 http://localhost:5173
+mvn -f pom.xml -DskipTests compile
 ```
 
-### 开发工具链
+2026-12-19 本机 JDK 25 环境全量编译 **EXIT=0**。随后按「基础设施 → Nacos → gateway / sso → user / match / circle / video / message / recommend / es / pay / server」的顺序启动各启动类，端口参考「关键数字」实测表。
 
-| 工具 | 用途 |
-|------|------|
-| IntelliJ IDEA 2025 | Java 开发，Lombok 插件必装 |
-| HBuilderX | uni-app 开发 + 多端预览 |
-| VS Code | Vue3 / 管理后台 |
-| DataGrip / DBeaver | 数据库建模 |
-| Postman / Apifox | 接口调试 |
-| Python + PyTorch（`itxinfei-social-recsys/train`） | 双塔模型训练 |
-| Docker Desktop | 中间件编排 |
-
----
-
-## 十三、监控与可观测
-
-| 端点 | 路径 | 说明 |
-|------|------|------|
-| 健康检查 | `GET /actuator/health` | 数据源、Redis 等组件状态（`show-details: when-authorized`） |
-| 应用信息 | `GET /actuator/info` | 构建时间、Git commit、版本 |
-| 运行时指标 | `GET /actuator/metrics` | JVM + HTTP + 连接池 + 自定义业务指标 |
-
-`management.endpoints.web.exposure.include` 目前只有 `health,info,metrics`，没暴露 Prometheus 端点，也没引 `micrometer-registry-prometheus`。
+### 4. 启动前端（Node 24.16.0）
 
 ```bash
-curl http://127.0.0.1:18081/actuator/health
-# {"status":"UP","components":{"db":{"status":"UP"},"redis":{"status":"UP"},...}}
+# 后台管理前端（itxinfei-social-admin，package name: itxinfei-dating-admin）
+cd itxinfei-social-admin
+npm install
+npm run dev        # Vite 开发服务器，具体端口以 vite.config 输出为准
+
+# 用户端 UniApp（itxinfei-social-app，package name: itxinfei-dating-app）
+cd itxinfei-social-app
+npm install
+npm run dev:h5     # H5；小程序 / App 使用 dev:mp-weixin、dev:app 等脚本
 ```
 
----
+两个工程均要求 Node **24.16.0**（见各自 `.nvmrc`）；`build:h5` 会先执行 `check:tabbar` 再构建，后台 `build` 会先 `vue-tsc -b` 类型检查。
 
-## 十四、文档
+### 5. 在线演示
 
-- [需求文档导航](docs/需求文档/00-需求文档导航总纲.md)：索引和冲突解决记录
-- [需求文档](docs/需求文档/01-需求文档.md)：产品功能
-- [技术约束](docs/需求文档/02-技术约束.md)：架构规则和现状违反清单
-- [AGENTS.md](AGENTS.md)：所有 AI 工具的规则真源
-- 数据库脚本在 `deploy/mysql/init/`，全量表结构加初始数据，容器首次启动自动执行
+访问 [GitHub Pages 演示站](https://itxinfei.github.io/itxinfei-social/) 或 [Cloudflare 镜像](https://itxinfei-social.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看后台、用户端与审核台静态演示；在线页面不连接真实后端、IM 或支付。
 
-原 `docs/功能就绪矩阵.md` 已归档到 `docs/archive/23-功能就绪矩阵.md`，`docs/技术栈架构全景.html` 没有替代文件。
+## 文档与资源
 
----
+- [项目官网（GitHub Pages）](https://itxinfei.github.io/itxinfei-social/) · [Cloudflare 镜像](https://itxinfei-social.pages.dev/)
+- [docs/demo/](docs/demo/)：admin / app / censor 静态演示站源码；[docs/screenshots/](docs/screenshots/)：13 张界面截图。
+- [docs/paid/商业交付方案-social.md](docs/paid/商业交付方案-social.md) · [Word 版](docs/paid/商业交付方案-social.docx)。
+- [README.en.md](README.en.md)：English README；[测试账号.md](测试账号.md)：演示账号说明；[_qa-功能测试报告-20261107.md](_qa-功能测试报告-20261107.md)：历史功能测试报告（仅供参考）。
+- 工程规范：[CONTRIBUTING.md](CONTRIBUTING.md)、[AGENTS.md](AGENTS.md)、[CLAUDE.md](CLAUDE.md)、[SECURITY.md](SECURITY.md)、[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)、[CONVENTIONS.md](CONVENTIONS.md)、[CHANGELOG.md](CHANGELOG.md)、[DESIGN.md](DESIGN.md)、[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+- 仓库：[Gitee](https://gitee.com/itxinfei/itxinfei-social) · [GitHub](https://github.com/itxinfei/itxinfei-social) · [Releases](https://gitee.com/itxinfei/itxinfei-social/releases)。
 
-## 十五、贡献指南
+## 边界与限制
 
-1. Fork 后从 `feat/your-feature` 起分支
-2. 提交信息 `type: 简述`，type 用 feat / fix / refactor / docs / test / chore / perf
-3. 密钥不入库，统一 `.env` 外置
-4. 改 `itxinfei-social-api` 要 `mvn -am` 连带构建
-5. 新增域服务接口，同步 `X-Internal-Token` 透传
-6. 数据库表变更走对应域服务，不要跨域写表
-7. Qdrant / Neo4j 的调用必须有 `enabled: false` 降级开关
+- **教学 / 演示定位**：本仓用于学习社交全栈架构与二次开发，**不提供真实社交运营、实名核验、内容审核资质、IM 运营服务或支付通道**；`docs/demo/` 为静态 mock，不连接真实后端。
+- **UGC 与内容安全合规**：陌生人社交包含圈子、短视频、IM 等 UGC 场景，运营方须依法落实用户实名认证、内容审核与违法有害信息处置、举报与封禁机制、未成年人保护、个人信息保护（个人信息保护法、网络安全法、数据安全法等）、隐私政策与用户协议，并完成相应备案 / 资质；仓库内协议 SQL 仅为演示数据，不构成法律文本。
+- **社交安全风险**：陌生人交友存在诈骗、骚扰、色情、诱导消费等风险，生产运营需建设审核团队、风控策略、举报处置与应急机制；本项目不保证业务合规与运营安全。
+- **IM / 音视频为第三方开源组件**：WuKongIM、LiveKit 需自行部署、评估版本许可、安全补丁与容量规划，本仓不内置其服务端，也不承担其运维与安全责任。
+- **会员 / 支付为教学实现**：pay-service 与会员脚本不接真实资金、不提供清算或资金池；生产收费须接入持牌支付通道，完善验签、幂等、对账、退款、风控与加密存储。
+- **配置与凭据**：Nacos、数据库、Redis、Elasticsearch 与第三方服务的示例配置仅用于开发演示，生产必须替换为自有地址、强密码与密钥管理，禁止把真实密钥提交到仓库。
+- **无 SLA 承诺**：项目按 Apache-2.0 协议「原样」提供，不附带可用性、安全性或合规保证；任何商用与运营交付须先完成法律、资质与安全评估。
 
-完整流程见 [CONTRIBUTING.md](CONTRIBUTING.md)，行为准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。安全漏洞按 [SECURITY.md](SECURITY.md) 私下报，别开公开 Issue。
+## 开源版与商业交付
 
----
+- 本仓源码以 **Apache-2.0** 协议开源（见 [LICENSE](LICENSE)），可自由使用、修改与商用，但社交运营相关的内容安全、隐私与支付合规由使用方自行承担。
+- 若需要在开源版基础上提供**社交系统定制开发、IM / 音视频部署、内容审核与风控方案、私有化部署或教学培训**，可参考商业交付方案：
+  - [在线查看方案](docs/paid/商业交付方案-social.md)　·　[下载 Word 版](docs/paid/商业交付方案-social.docx)
+  - 咨询与报价：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)（社交类项目请先说明运营场景与合规要求）
 
-## 十六、路线图
+## 授权与联系
 
-| 阶段 | 状态 | 内容 |
-|------|------|------|
-| P1 核心社交闭环 | 已完成 | 探花匹配 · 圈子动态 · 短视频 · 即时通讯 · VIP 权益 · 内容审核 |
-| P2 推荐增强 | 进行中 | Qdrant 向量召回 + Neo4j 二度好友，开关可控，不可用时自动降级 |
-| P3 实时音视频 | 未开始 | LiveKit SFU 已就位，1v1 通话接口还没接 |
-| P4 运营增长 | 未开始 | 活动中心 · 裂变拉新 · 看板增强 · 小程序上架 |
-
----
-
-## 十七、商业支持
-
-代码是 Apache-2.0，谁都能拿去商用，所以这里不卖授权，卖的是落地。需要什么走 Issue 或邮件。
-
-| 事项 | 大概包括 |
-|------|----------|
-| 部署协助 | 12 个中间件容器和 11 个后端服务起来；短信、人脸实名、WuKongIM、LiveKit 这些第三方能力打通；容器访问宿主 IP 的 hairpin、防火墙问题排掉 |
-| 二次开发 | 匹配评分、召回链路、审核规则和词库、VIP 权益和支付流程，按模块谈 |
-| 私有化交付 | 内网或离线环境部署，中间件国产化替代评估，个人信息保护和内容审核的合规改造建议 |
-
-邮件：itxinfei@gmail.com，Issue 请打 `support` 标签。
-
----
-
-## 十八、License
-
-[Apache-2.0](LICENSE)。归属声明见 [NOTICE](NOTICE)，第三方组件清单见 [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES.md)。
-
----
-
-<div align="center">
-<sub>© 2026 itxinfei · Spring Boot 4.0.10 + JDK 25 + Vue 3.5</sub>
-</div>
-
-## 联系
-
-技术问题、bug 反馈、合作与闭源商用授权，都可以直接找我：
-
+- 开源协议：[Apache-2.0](LICENSE)。
+- 作者：心飞为你飞（itxinfei）。
 - 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
-- QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
-- 微信公众号：心飞为你飞 · 扫码关注
-  <img src="docs/brand/wechat-qr.jpg" alt="心飞为你飞 公众号二维码" width="160">
 - Gitee：[gitee.com/itxinfei](https://gitee.com/itxinfei) · GitHub：[github.com/itxinfei](https://github.com/itxinfei)
+- 微信公众号「心飞为你飞」：
 
-## 商业交付方案
+<p align="center"><img src="docs/brand/wechat-qr.jpg" alt="心飞为你飞公众号" width="180"/></p>
 
-本仓源码以 Apache-2.0 协议开源，可自由修改与商用，不收授权费。若需要在此基础上部署上线、按你的业务改造，或由我方承担交付，请先看方案：
+## 常见问题（FAQ）
 
-- [在线查看方案](docs/paid/商业交付方案-social.md)　|　[下载 Word 版](docs/paid/商业交付方案-social.docx)
-- 咨询与报价：itxinfei@gmail.com
+**1. 前端 package.json 里的名字为什么是 itxinfei-dating-*？**
+前端目录已统一为 `itxinfei-social-admin` / `itxinfei-social-app`，但 `package.json` 的 `name` 仍保留历史命名 `itxinfei-dating-admin` / `itxinfei-dating-app`；本轮 README 仅按现状记录，未改动包名。如需统一包名，可另行评估依赖与锁文件影响后处理。
+
+**2. WuKongIM 和 LiveKit 是内置的吗？**
+不是。二者为独立开源服务，本仓通过对接方式使用（具体集成点以代码与部署文档为准）；完整 IM / 音视频联调需自行部署服务端并评估许可、安全与容量。
+
+**3. 各服务端口是多少？**
+dev 配置实测：gateway 8090、sso 18080、server 18081、match 18082、circle 18084、video 18085、message 18086、recommend 18087、es 18088、pay 18089、user 18090；如端口冲突可在对应 `application.yml` / Nacos 配置中调整。
+
+**4. 数据库脚本按什么顺序导入？**
+按 `01-init → 02-schema → 03-agreement → 04-user-device → 05-sys-config → 06-user-mobile-unique → seed_users` 顺序，增量 VIP 脚本按版本追加；导入前备份并使用 utf8mb4 字符集。
+
+**5. 可以直接拿来运营陌生人社交 App 吗？**
+技术上可作为二次开发骨架，但正式运营前必须自行落实实名、内容审核、未成年人保护、个人信息保护、隐私政策、备案资质与支付合规，并建设风控与客服处置能力；本项目不提供运营资质与合规背书。
+
+**6. pay-service 能直接接微信 / 支付宝收款吗？**
+当前为教学 / 业务模块，未内置真实支付渠道与资金清算；生产收款须接入持牌支付通道并实现验签、幂等、对账、退款、风控与敏感数据加密，且不得从事资金池或二清。
+
+**7. 在线演示怎么进？**
+访问 [GitHub Pages](https://itxinfei.github.io/itxinfei-social/) 或 [Cloudflare 镜像](https://itxinfei-social.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看后台、用户端与审核台静态演示；在线页面不连接真实后端。
+
+**8. 如何编译验证后端？**
+在仓库根目录执行 `mvn -DskipTests compile`，2026-12-19 本机 JDK 25 环境验证 EXIT=0；前端分别在 `itxinfei-social-admin`、`itxinfei-social-app` 下使用 Node 24.16.0 安装依赖后构建。
+
+## 参与贡献
+
+欢迎提交 Issue 与 Pull Request。提交前请阅读：
+
+- [CONTRIBUTING.md](CONTRIBUTING.md)：贡献流程与提交规范；
+- [AGENTS.md](AGENTS.md)：仓库结构与协作约定；
+- [CLAUDE.md](CLAUDE.md)：AI 协作与构建约定；
+- [SECURITY.md](SECURITY.md)：安全问题披露；
+- [README.en.md](README.en.md)：English README。
+
+所有仓库主分支统一为 `master`；提交邮箱使用 `itxinfei@gmail.com`。提交前请确保后端 `mvn -DskipTests compile` 通过、前端类型检查与构建通过，并避免提交 `target/`、`node_modules/` 等构建产物；涉及 UGC、IM、支付与隐私的改动须附带说明与测试，不得提交真实密钥或用户隐私数据。
