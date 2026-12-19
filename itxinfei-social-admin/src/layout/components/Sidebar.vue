@@ -32,7 +32,7 @@
         <template v-for="menuRoute in menuRoutes" :key="menuRoute.path">
           <!-- 可见子项为 0：跳过（防御空菜单） -->
           <template v-if="visibleChildrenOf(menuRoute).length > 0">
-            <!-- 单可见子项：顶级菜单项（若依单路由平铺） -->
+            <!-- 单可见子项：顶级菜单项（单路由平铺） -->
             <el-menu-item
               v-if="visibleChildrenOf(menuRoute).length === 1"
               :index="joinPath(menuRoute.path, visibleChildrenOf(menuRoute)[0].path || '')"
@@ -41,7 +41,7 @@
               <template #title>{{ visibleChildrenOf(menuRoute)[0].meta?.title }}</template>
             </el-menu-item>
 
-            <!-- 多可见子项：el-sub-menu 分组（若依风格，折叠后 hover 弹出 popup） -->
+            <!-- 多可见子项：el-sub-menu 分组（分组折叠后 hover 弹出 popup） -->
             <el-sub-menu v-else :index="menuRoute.path">
               <template #title>
                 <el-icon><component :is="menuRoute.meta?.icon" /></el-icon>
