@@ -47,11 +47,21 @@
         <commons-codec.version>1.18.0</commons-codec.version>
         <springdoc.version>3.2.1</springdoc.version>
         <!-- 以下为 itxinfei-social-server 专用中间件/工具版本，集中管理避免子模块硬编码漂移 -->
-        <minio.version>8.5.17</minio.version>
+        <minio.version>8.6.0</minio.version>
         <commons-collections4.version>4.4</commons-collections4.version>
         <sensitive-word.version>0.29.5</sensitive-word.version>
         <!-- HTML 富文本净化（公告 content 入库前白名单清洗防存储型 XSS） -->
         <jsoup.version>1.24.1</jsoup.version>
+            <rabbit-amqp-client.version>5.39.0</rabbit-amqp-client.version>
+            <httpcore5.version>5.4.3</httpcore5.version>
+            <httpclient5.version>5.6.3</httpclient5.version>
+            <snappy-java.version>1.1.10.9</snappy-java.version>
+            <commons-compress.version>1.28.0</commons-compress.version>
+            <poi.version>6.0.0</poi.version>
+            <guava.version>33.7.2-jre</guava.version>
+            <commons-beanutils.version>1.11.0</commons-beanutils.version>
+            <commons-collections.version>3.2.2</commons-collections.version>
+            <httpclient.version>4.5.14</httpclient.version>
     </properties>
 
     <dependencyManagement>
@@ -158,7 +168,47 @@
                 <artifactId>jsoup</artifactId>
                 <version>${jsoup.version}</version>
             </dependency>
-        </dependencies>
+                    <dependency>
+                <groupId>org.xerial.snappy</groupId>
+                <artifactId>snappy-java</artifactId>
+                <version>${snappy-java.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-compress</artifactId>
+                <version>${commons-compress.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-beanutils</groupId>
+                <artifactId>commons-beanutils</artifactId>
+                <version>${commons-beanutils.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-collections</groupId>
+                <artifactId>commons-collections</artifactId>
+                <version>${commons-collections.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.httpcomponents</groupId>
+                <artifactId>httpclient</artifactId>
+                <version>${httpclient.version}</version>
+            </dependency>
+</dependencies>
     </dependencyManagement>
 
     <build>
