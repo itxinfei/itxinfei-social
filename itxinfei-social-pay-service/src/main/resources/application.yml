@@ -41,7 +41,7 @@ internal:
   auth:
     tokens: itxinfei-social-internal-dev-token-change-in-prod
 
-# 支付中心（xfjz-trade）：itxinfei-social 不直连微信/支付宝，证书、验签、回调统一在支付中心维护
+# 支付中心（itxinfei-housekeeping-trade）：itxinfei-social 不直连微信/支付宝，证书、验签、回调统一在支付中心维护
 itxinfei-social:
   pay:
     trade-center:

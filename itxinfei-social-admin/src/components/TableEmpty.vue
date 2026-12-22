@@ -16,7 +16,7 @@ const props = defineProps<{
 }>()
 
 // 自动继承最近 TableCard 的 emptyText 配置（若存在），实现「一页一处配置」
-const tableCardCtx = inject<{ emptyText: Ref<string | undefined> } | null>('xfjyTableEmpty', null)
+const tableCardCtx = inject<{ emptyText: Ref<string | undefined> } | null>('itxinfeiSocialTableEmpty', null)
 
 const resolvedDescription = computed(
   () => props.description ?? tableCardCtx?.emptyText.value ?? '暂无数据'

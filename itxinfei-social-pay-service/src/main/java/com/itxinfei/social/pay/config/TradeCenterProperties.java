@@ -4,7 +4,7 @@ import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * 支付中心（xfjz-trade）配置。
+ * 支付中心（itxinfei-housekeeping-trade）配置。
  * <p>
  * itxinfei-social 不再直连微信/支付宝，渠道证书、验签、回调统一由支付中心维护。
  */

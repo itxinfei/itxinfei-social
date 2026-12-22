@@ -30,7 +30,7 @@ const props = defineProps<{
   skeleton?: boolean
 }>()
 
-provide('xfjyTableEmpty', {
+provide('itxinfeiSocialTableEmpty', {
   emptyText: toRef(props, 'emptyText') as Ref<string | undefined>,
 })
 </script>
