@@ -20,7 +20,7 @@ const FREEZE_CSS = `
     caret-color: transparent !important;
   }
   html { scroll-behavior: auto !important; }
-  body { font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif !important; }
+  body { font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif !important; }
 `
 
 async function seedAuth(page: Page) {

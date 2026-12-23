@@ -243,7 +243,7 @@ page {
   --skel-radius: 12rpx;
 
   background-color: var(--bg-page);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto
     "Helvetica Neue", Arial, sans-serif;
   color: var(--text-primary);
   font-size: 28rpx;

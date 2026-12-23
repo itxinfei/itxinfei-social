@@ -129,7 +129,7 @@
   --itxinfei-social-radius-3xl: 28px; /* 品牌展示区超大圆角（登录页 logo 容器） */
 
   /* ===== 字体 Token ===== */
-  --itxinfei-social-font-family: 'Helvetica Neue', Helvetica, 'PingFang SC',
+  --itxinfei-social-font-family: 'Noto Sans SC', 'Helvetica Neue', Helvetica, 'PingFang SC'
     'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
   --itxinfei-social-font-size-xs: 12px;
   --itxinfei-social-font-size-sm: 13px;
