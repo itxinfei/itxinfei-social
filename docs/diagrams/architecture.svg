@@ -5,7 +5,7 @@
 </defs>
 <rect x="0" y="0" width="2400" height="1780" fill="#FFFFFF"/>
 <text x="80" y="98" font-family="'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI Emoji', 'Segoe UI', Arial, sans-serif" font-size="46" font-weight="700" fill="#0B1220">心飞交友 · 系统架构</text>
-<text x="80" y="140" font-family="'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI Emoji', 'Segoe UI', Arial, sans-serif" font-size="15.5" fill="#64748B">Spring Boot 4.1.1 · JDK 25 · Spring Cloud Alibaba 2025.1.0.0 · Vue 3.5 · 全栈开源可自托管</text>
+<text x="80" y="140" font-family="'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI Emoji', 'Segoe UI', Arial, sans-serif" font-size="15.5" fill="#64748B">Spring Boot 4.0.10 · JDK 25 · Spring Cloud Alibaba 2025.1.0.0 · Vue 3.5 · 全栈开源可自托管</text>
 <rect x="2100" y="66" width="216" height="36" rx="18" fill="#F1F5F9"/>
 <text x="2208" y="90" font-family="'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI Emoji', 'Segoe UI', Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">itxinfei-social · v1.0 · 2026-11</text>
 <rect x="80" y="180" width="2240" height="230" rx="24" fill="#F4F8FF" stroke="#E4EEFB" stroke-width="1"/>

@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 /**
- * Neo4j 驱动（Boot 4.1.1 BOM 管理的 6.1.0）对 neo4j:5 服务端的连通性验收。
+ * Neo4j 驱动（Boot 4.0.10 BOM 管理的 6.1.0）对 neo4j:5 服务端的连通性验收。
  *
  * <p>不依赖 Spring 上下文：直接用 {@link GraphDatabase#driver} 建连，验证三层能力：
  * <ol>
