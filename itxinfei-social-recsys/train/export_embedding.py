@@ -6,7 +6,7 @@
   vector   = 64 维 L2 归一化浮点数组
 距离度量 Cosine（向量已归一化，cosine = 点积，与 Java 端点积计算一致）。
 
-用法：python -m xfjy-recsys.train.export_embedding
+用法：python -m itxinfei-social-recsys.train.export_embedding
 """
 import json
 import os

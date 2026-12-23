@@ -3,15 +3,15 @@ import os
 
 # ==================== 数据源 ====================
 # MongoDB 连接（行为明细 user_like + 特征宽表 user_feature）
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://127.0.0.1:27017/xfjy")
-MONGO_DB = os.getenv("MONGO_DB", "xfjy")
+MONGO_URI = os.getenv("MONGO_URI", "mongodb://127.0.0.1:27017/itxinfei-social")
+MONGO_DB = os.getenv("MONGO_DB", "itxinfei-social")
 
 # ==================== Qdrant（纯 REST，无 qdrant-client 依赖） ====================
 QDRANT_HOST = os.getenv("QDRANT_HOST", "127.0.0.1")
 QDRANT_PORT = int(os.getenv("QDRANT_PORT", "6333"))
 QDRANT_COLLECTION = os.getenv("QDRANT_COLLECTION", "user_embedding")
 
-# ==================== 模型（与 Java xfjy.qdrant.vector-size 对齐） ====================
+# ==================== 模型（与 Java itxinfei-social 的 qdrant.vector-size 对齐） ====================
 EMBEDDING_DIM = int(os.getenv("EMBEDDING_DIM", "64"))
 
 # ==================== 训练超参 ====================

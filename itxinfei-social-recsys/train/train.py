@@ -1,4 +1,4 @@
-"""训练入口：python -m xfjy-recsys.train.train --mock
+"""训练入口：python -m itxinfei-social-recsys.train.train --mock
 
 产出（OUTPUT_DIR）：
   model.pt        — 模型权重（续训用）
