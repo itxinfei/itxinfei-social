@@ -9,10 +9,10 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-social/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-social/demo/admin/"><b>🖥️ 后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-social/demo/app/"><b>📱 用户端</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-social/demo/censor/"><b>🛡️ 审核台</b></a>
+  <a href="https://itxinfei-social.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-social.pages.dev/demo/admin/"><b>🖥️ 后台演示</b></a> ·
+  <a href="https://itxinfei-social.pages.dev/demo/app/"><b>📱 用户端</b></a> ·
+  <a href="https://itxinfei-social.pages.dev/demo/censor/"><b>🛡️ 审核台</b></a>
 </p>
 
 <p align="center">
@@ -109,9 +109,9 @@
 
 在线静态演示（访问码 `itxinfei`，`admin / 123456`）：
 
-- [后台演示（GitHub Pages）](https://itxinfei.github.io/itxinfei-social/demo/admin/) · [Cloudflare 镜像](https://itxinfei-social.pages.dev/demo/admin/)
-- [用户端（GitHub Pages）](https://itxinfei.github.io/itxinfei-social/demo/app/) · [Cloudflare 镜像](https://itxinfei-social.pages.dev/demo/app/)
-- [审核台（GitHub Pages）](https://itxinfei.github.io/itxinfei-social/demo/censor/) · [Cloudflare 镜像](https://itxinfei-social.pages.dev/demo/censor/)
+- [后台演示（GitHub Pages）](https://itxinfei-social.pages.dev/demo/admin/) · [Cloudflare 镜像](https://itxinfei-social.pages.dev/demo/admin/)
+- [用户端（GitHub Pages）](https://itxinfei-social.pages.dev/demo/app/) · [Cloudflare 镜像](https://itxinfei-social.pages.dev/demo/app/)
+- [审核台（GitHub Pages）](https://itxinfei-social.pages.dev/demo/censor/) · [Cloudflare 镜像](https://itxinfei-social.pages.dev/demo/censor/)
 
 > 在线演示为静态 mock，不连接真实后端、IM 或支付；完整功能以本地启动的微服务与前端工程为准。
 
@@ -193,11 +193,11 @@ npm run dev:h5     # H5；小程序 / App 使用 dev:mp-weixin、dev:app 等脚�
 
 ### 5. 在线演示
 
-访问 [GitHub Pages 演示站](https://itxinfei.github.io/itxinfei-social/) 或 [Cloudflare 镜像](https://itxinfei-social.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看后台、用户端与审核台静态演示；在线页面不连接真实后端、IM 或支付。
+访问 [GitHub Pages 演示站](https://itxinfei-social.pages.dev/) 或 [Cloudflare 镜像](https://itxinfei-social.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看后台、用户端与审核台静态演示；在线页面不连接真实后端、IM 或支付。
 
 ## 文档与资源
 
-- [项目官网（GitHub Pages）](https://itxinfei.github.io/itxinfei-social/) · [Cloudflare 镜像](https://itxinfei-social.pages.dev/)
+- [项目官网（GitHub Pages）](https://itxinfei-social.pages.dev/) · [Cloudflare 镜像](https://itxinfei-social.pages.dev/)
 - [docs/demo/](docs/demo/)：admin / app / censor 静态演示站源码；[docs/screenshots/](docs/screenshots/)：13 张界面截图。
 - [docs/paid/商业交付方案-social.md](docs/paid/商业交付方案-social.md) · [Word 版](docs/paid/商业交付方案-social.docx)。
 - [README.en.md](README.en.md)：English README；[测试账号.md](测试账号.md)：演示账号说明；[_qa-功能测试报告-20261107.md](_qa-功能测试报告-20261107.md)：历史功能测试报告（仅供参考）。
@@ -252,7 +252,7 @@ dev 配置实测：gateway 8090、sso 18080、server 18081、match 18082、circl
 当前为教学 / 业务模块，未内置真实支付渠道与资金清算；生产收款须接入持牌支付通道并实现验签、幂等、对账、退款、风控与敏感数据加密，且不得从事资金池或二清。
 
 **7. 在线演示怎么进？**
-访问 [GitHub Pages](https://itxinfei.github.io/itxinfei-social/) 或 [Cloudflare 镜像](https://itxinfei-social.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看后台、用户端与审核台静态演示；在线页面不连接真实后端。
+访问 [GitHub Pages](https://itxinfei-social.pages.dev/) 或 [Cloudflare 镜像](https://itxinfei-social.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / 123456` 查看后台、用户端与审核台静态演示；在线页面不连接真实后端。
 
 **8. 如何编译验证后端？**
 在仓库根目录执行 `mvn -DskipTests compile`，2026-12-19 本机 JDK 25 环境验证 EXIT=0；前端分别在 `itxinfei-social-admin`、`itxinfei-social-app` 下使用 Node 24.16.0 安装依赖后构建。
