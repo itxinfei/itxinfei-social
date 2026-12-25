@@ -52,6 +52,11 @@ target/
 # 4) CI（只放行 Gitea 自建 CI；GitHub 不做 CI，.github 整体忽略）
 !/.gitea/workflows/**
 
+# 4.1) GitHub 开源协作声明（非 CI）：代码归属与依赖更新配置需入库
+!/.github/
+!/.github/CODEOWNERS
+!/.github/dependabot.yml
+
 # 5) 仓库级脚本（一次性调试脚本仍被 `*` 忽略）
 !/scripts/init-kefu.sql
 !/scripts/init-push.sql
