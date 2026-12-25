@@ -45,7 +45,7 @@
         <rocketmq-spring.version>2.3.6</rocketmq-spring.version>
         <commons-io.version>2.22.0</commons-io.version>
         <commons-codec.version>1.18.0</commons-codec.version>
-        <springdoc.version>3.2.1</springdoc.version>
+        <springdoc.version>3.3.0</springdoc.version>
         <!-- 以下为 itxinfei-social-server 专用中间件/工具版本，集中管理避免子模块硬编码漂移 -->
         <minio.version>8.6.0</minio.version>
         <commons-collections4.version>4.4</commons-collections4.version>
