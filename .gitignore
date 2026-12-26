@@ -105,6 +105,8 @@ target/
 !/itxinfei-social-app/vite.config.ts
 !/itxinfei-social-app/tsconfig.json
 !/itxinfei-social-app/shims-uni.d.ts
+!/itxinfei-social-app/env.d.ts
+!/itxinfei-social-app/.npmrc
 !/itxinfei-social-app/uno.config.ts
 !/itxinfei-social-app/eslint.config.mjs
 !/itxinfei-social-app/stylelint.config.cjs

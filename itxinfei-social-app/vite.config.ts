@@ -3,10 +3,12 @@ import uniPlugin from "@dcloudio/vite-plugin-uni";
 import UnoCSS from "unocss/vite";
 import path from "path";
 import { readFileSync } from "fs";
+import { fileURLToPath, URL } from "url";
 
-// 构建期注入应用版本号（M-A7）：从 package.json 读取，避免页面写死 v1.0.0
+// 构建期注入应用版本号（M-A7）：读与本配置同目录的 package.json，避免页面写死 v1.0.0。
+// 用 import.meta.url 定位而不是 process.cwd()：npm scripts 虽在工程根执行，但 cwd 不保证。
 const appVersion = JSON.parse(
-  readFileSync(path.resolve(process.cwd(), "package.json"), "utf-8"),
+  readFileSync(fileURLToPath(new URL("./package.json", import.meta.url)), "utf-8"),
 ).version as string;
 
 // 文件名须为 vite.config.ts（HBuilderX 云打包只认 vite.config.js/.ts 来判定 Vue3 CLI 工程），
