@@ -21,7 +21,11 @@
 | TypeScript | 类型系统 | Apache-2.0 |
 | Apache ECharts | 后台图表 | Apache-2.0 |
 | uni-app / uni-ui（DCloud） | 多端运行时与组件 | **需核对**：以其官方仓库当前 `LICENSE` 为准 |
-| UnoCSS、Phosphor Icons | 原子样式与图标 | 需核对各自仓库 `LICENSE` |
+| unocss、unocss-applet | 原子样式引擎 | MIT |
+| @iconify-json/ph（Phosphor 图标集） | 图标数据 | MIT |
+| dayjs | 日期工具 | MIT |
+| vue-i18n | 国际化 | MIT |
+| axios（social-admin） | HTTP 客户端 | MIT |
 
 ## 中间件与基础设施（作为独立服务经网络调用）
 
