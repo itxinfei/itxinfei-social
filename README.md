@@ -87,7 +87,7 @@
 - **服务端口（各服务 application.yml 实测）**：gateway **8090**、sso **18080**、server **18081**、match **18082**、circle **18084**、video **18085**、message **18086**、recommend **18087**、es **18088**、pay **18089**、user **18090**（18083 为预留空位，以实际配置为准）。
 - **前端工程**：`itxinfei-social-admin`（package name `itxinfei-dating-admin`，Vue 3.5.46 + Element Plus 2.14.9 + Pinia 4.1.0 + vue-router 5.6.0 + ECharts 6.1.0 + axios 1.20.0，`dev=vite`、`build=vue-tsc -b && vite build`，含 Playwright 视觉测试）；`itxinfei-social-app`（package name `itxinfei-dating-app`，UniApp + Vue 3.5.44 + Pinia 4.1.0 + vue-i18n 11.4.16，支持 H5 / App / 微信 / 支付宝 / 抖音等多端，`dev:h5`、`build:h5`）；两个工程 `.nvmrc` 均为 **24.16.0**。
 - **数据脚本**：`docs` 外的 SQL 共 **11 个**，主结构 `02-schema.sql` 约 **19 张表 / 218 条 INSERT**，另有 `03-agreement.sql`（协议）、`04-user-device.sql`、`05-sys-config.sql`、`seed_users.sql` 与增量脚本 `2026-11-08-unlimited-swipe-vip1.sql` 等；`01-init.sql`、`06-user-mobile-unique.sql` 等以建库 / 约束增量为主。
-- **演示与素材**：`docs/demo/` 含 **admin / app / censor / assets** 四组静态演示；`docs/screenshots/` 共 **13 张**截图；`docs/paid/` 附商业交付方案（md + docx）；`docs/brand/banner.png` 为 Banner，`docs/brand/wechat-qr.jpg` 为公众号二维码，`docs/demo/assets/gate/qrcode.jpg` 为演示门禁二维码。
+- **演示与素材**：`docs/demo/` 含 **admin / app / censor / assets** 四组静态演示；`docs/screenshots/` 共 **13 张**截图；`docs/paid/` 附商业交付方案（md + docx）；`docs/brand/banner.png` 为 Banner，`docs/brand/wechat-qr.jpg` 为主页二维码，`docs/demo/assets/gate/qrcode.jpg` 为演示门禁二维码。
 - **CI / 部署**：`.github/workflows/deploy-cf-pages.yml` 部署演示站到 GitHub Pages / Cloudflare Pages；后端编译验证见下。
 - **编译验证**：2026-12-19 在本机 JDK 25 环境执行 `mvn -DskipTests compile` **EXIT=0**（12 个模块全量编译通过）。
 - **许可**：Apache-2.0（见 [LICENSE](LICENSE)）。
@@ -227,7 +227,7 @@ npm run dev:h5     # H5；小程序 / App 使用 dev:mp-weixin、dev:app 等脚�
 - 作者：心飞为你飞（itxinfei）。
 - 邮箱：[itxinfei@gmail.com](mailto:itxinfei@gmail.com)
 - Gitee：[gitee.com/itxinfei](https://gitee.com/itxinfei) · GitHub：[github.com/itxinfei](https://github.com/itxinfei)
-- 微信公众号「心飞为你飞」：
+- 个人主页：[https://itxinfei.github.io](https://itxinfei.github.io)（扫码访问）
 
 <p align="center"><img src="docs/brand/wechat-qr.jpg" alt="心飞为你飞公众号" width="180"/></p>
 
