@@ -204,14 +204,6 @@ npm run dev:h5     # H5；小程序 / App 使用 dev:mp-weixin、dev:app 等脚�
 - 工程规范：[CONTRIBUTING.md](CONTRIBUTING.md)、[AGENTS.md](AGENTS.md)、[CLAUDE.md](CLAUDE.md)、[SECURITY.md](SECURITY.md)、[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)、[CONVENTIONS.md](CONVENTIONS.md)、[CHANGELOG.md](CHANGELOG.md)、[DESIGN.md](DESIGN.md)、[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 - 仓库：[Gitee](https://gitee.com/itxinfei/itxinfei-social) · [GitHub](https://github.com/itxinfei/itxinfei-social) · [Releases](https://gitee.com/itxinfei/itxinfei-social/releases)。
 
-## 上游来源与归属
-
-本项目并非从零原创，包含源自以下公开项目的代码或设计元素（上游名称依据本地提交记录、包结构与代码特征核对）：
-
-- **探花**：二次开发。该部分原始著作权归原作者所有，许可以其上游发布时附带的许可证为准（原始许可尚待核实，需人工确认后方可再许可）。
-
-本仓 LICENSE 仅覆盖我方改写与新增的部分，不构成对上游代码的再许可。如需将上游部分用于闭源商用，请自行联系原作者取得授权；来源说明另见根目录 NOTICE。
-
 ## 边界与限制
 
 - **教学 / 演示定位**：本仓用于学习社交全栈架构与二次开发，**不提供真实社交运营、实名核验、内容审核资质、IM 运营服务或支付通道**；`docs/demo/` 为静态 mock，不连接真实后端。
