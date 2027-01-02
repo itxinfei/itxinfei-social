@@ -1,7 +1,7 @@
 import { get, post } from "@/utils/request";
 
 /**
- * 今日佳人/探花卡片
+ * 今日佳人/心飞社交卡片
  * 与后端 com.itxinfei-social.server.vo.TodayBest 精确对齐
  */
 export interface TodayBest {
@@ -85,7 +85,7 @@ export interface PageResult<T> {
 }
 
 /**
- * 探花卡片列表
+ * 心飞社交卡片列表
  * 对接后端: GET /itxinfei-social/cards
  * @returns 卡片列表
  */

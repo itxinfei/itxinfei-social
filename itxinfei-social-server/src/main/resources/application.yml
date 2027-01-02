@@ -51,7 +51,7 @@ mybatis-plus:
 itxinfei-social:
   match:
     service:
-      url: http://127.0.0.1:18082  # 探花匹配服务（推荐用户/地理位置/附近的人）
+      url: http://127.0.0.1:18082  # 心飞社交匹配服务（推荐用户/地理位置/附近的人）
   user:
     service:
       url: http://127.0.0.1:18090  # 用户关系服务（好友/喜欢/访客）

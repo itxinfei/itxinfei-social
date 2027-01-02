@@ -7,7 +7,7 @@
 | 域 | 说明 |
 |----|------|
 | 用户资料 | 资料读写、照片墙（photo_album JSON）、头像 OSS 上传（`POST /upload/image`） |
-| 探花匹配 | 今日佳人（TodayBest）、卡片推荐、混合评分编排 |
+| 心飞社交匹配 | 今日佳人（TodayBest）、卡片推荐、混合评分编排 |
 | 推荐引擎 | 冷启动召回 + Qdrant 向量 + Neo4j 二度好友 + 距离衰减 + 画像相似度互惠精排 |
 | 圈子/视频 | 经 `QuanZiApi` / `VideoApi` 聚合动态与视频流 |
 | 消息/IM | WuKongIM 直连凭证签发 + LiveKit 1v1 音视频（`HuanXinController` 已删除，现走 IMProviderDelegate 双通道） |

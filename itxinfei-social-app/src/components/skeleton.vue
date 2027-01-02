@@ -35,7 +35,7 @@
       <view class="skeleton skeleton--dark sk-desc" />
     </template>
 
-    <!-- match：卡片页占位（探花首页，与真实卡片同几何：全屏单卡铺底） -->
+    <!-- match：卡片页占位（心飞社交首页，与真实卡片同几何：全屏单卡铺底） -->
     <template v-else-if="variant === 'match'">
       <view class="skeleton sk-match-card" />
     </template>

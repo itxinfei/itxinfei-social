@@ -58,7 +58,7 @@ on:
           - 'itxinfei-social-user-service · 用户服务（资料/关系 :18090）'
           - 'itxinfei-social-circle-service · 圈子动态（:18084）'
           - 'itxinfei-social-video-service · 小视频（:18085）'
-          - 'itxinfei-social-match-service · 匹配（附近的人/探花 :18082）'
+          - 'itxinfei-social-match-service · 匹配（附近的人/心飞社交 :18082）'
           - 'itxinfei-social-message-service · 消息/IM Token（:18086）'
           - 'itxinfei-social-server · 主业务 BFF（上传/编排 :18081）'
           - 'itxinfei-social-recommend · 推荐消费者（双塔算法，无端口）'

@@ -15,7 +15,7 @@ flowchart TB
     end
     subgraph DG["域服务（X-Internal-Token 鉴权）"]
         E1[user-service · :18090<br/>用户关系 CRUD]
-        E2[match-service · :18082<br/>探花卡片滑动]
+        E2[match-service · :18082<br/>心飞社交卡片滑动]
         E3[circle-service · :18084<br/>动态发布 → RocketMQ]
         E4[video-service · :18085<br/>视频流 → RocketMQ]
         E5[message-service · :18086<br/>WuKongIM Token 签发<br/>LiveKit SFU Token 签发]

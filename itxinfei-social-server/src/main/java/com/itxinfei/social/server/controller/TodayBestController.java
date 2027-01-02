@@ -77,7 +77,7 @@ public class TodayBestController {
 
 
     /**
-     * 探花
+     * 心飞社交
      *
      * @return
      */
@@ -87,7 +87,7 @@ public class TodayBestController {
     }
 
     /**
-     * 喜欢（探花右滑/超级喜欢）
+     * 喜欢（心飞社交右滑/超级喜欢）
      *
      * @param likeUserId 被喜欢的用户ID
      * @param action     动作类型：like|superlike（默认 like）；superlike 会校验并扣减 super_like 权益

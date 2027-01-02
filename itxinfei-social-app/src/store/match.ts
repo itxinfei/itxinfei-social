@@ -51,12 +51,12 @@ function clearDailyCountStorage(): void {
 
 /**
  * 匹配模块状态管理
- * 负责探花卡片加载、滑动上报、今日佳人缓存
+ * 负责心飞社交卡片加载、滑动上报、今日佳人缓存
  * 滑动/撤销次数持久化到 storage 并按日重置
  */
 export const useMatchStore = defineStore("match", () => {
   // ===== state =====
-  /** 探花卡片列表 */
+  /** 心飞社交卡片列表 */
   const cards = ref<TodayBest[]>([]);
   /** 今日佳人 */
   const todayBest = ref<TodayBest | null>(null);
@@ -75,7 +75,7 @@ export const useMatchStore = defineStore("match", () => {
 
   // ===== actions =====
   /**
-   * 加载探花卡片列表（追加模式）
+   * 加载心飞社交卡片列表（追加模式）
    * @returns 新加载的卡片列表
    */
   async function loadCards(): Promise<TodayBest[]> {

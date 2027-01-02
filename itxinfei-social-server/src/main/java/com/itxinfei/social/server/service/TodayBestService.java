@@ -93,7 +93,7 @@ public class TodayBestService {
     /** 每日免费滑动上限（与前端 match.ts 的 MAX_FREE_SWIPE=50 一致；最终应迁 Nacos） */
     private static final int MAX_FREE_SWIPE = 50;
 
-    /** 探花已展示卡片 Redis key 前缀（Set 存已展示 userId，24h TTL） */
+    /** 心飞社交已展示卡片 Redis key 前缀（Set 存已展示 userId，24h TTL） */
     private static final String CARDS_SEEN_KEY_PREFIX = "itxinfei-social:cards:seen:";
     /** 已展示集合 TTL（小时）：跨日自动过期，配合每日推荐重置 */
     private static final long CARDS_SEEN_TTL_HOURS = 24;
@@ -116,7 +116,7 @@ public class TodayBestService {
     @Autowired //Neo4j 二度好友扩散召回（P2：好友关系图 FRIEND 边；不可用降级）
     private Neo4jClient neo4jClient;
 
-    @Autowired //探花已展示卡片缓存（Redis Set，排除已展示避免候选快速枯竭）
+    @Autowired //心飞社交已展示卡片缓存（Redis Set，排除已展示避免候选快速枯竭）
     private StringRedisTemplate stringRedisTemplate;
 
 
@@ -509,7 +509,7 @@ public class TodayBestService {
     }
 
     /**
-     * 读取当前用户已展示过的探花卡片 id 集合（Redis Set）。
+     * 读取当前用户已展示过的心飞社交卡片 id 集合（Redis Set）。
      * 失败降级为空集合，不影响推荐主链路。
      *
      * @param userId 当前用户 ID
@@ -532,7 +532,7 @@ public class TodayBestService {
             }
             return ids;
         } catch (Exception e) {
-            LOGGER.warn("读取探花已展示集合失败，降级为空: userId={}", userId, e);
+            LOGGER.warn("读取心飞社交已展示集合失败，降级为空: userId={}", userId, e);
             return Collections.emptySet();
         }
     }
@@ -556,7 +556,7 @@ public class TodayBestService {
             stringRedisTemplate.opsForSet().add(key, vals);
             stringRedisTemplate.expire(key, Duration.ofHours(CARDS_SEEN_TTL_HOURS));
         } catch (Exception e) {
-            LOGGER.warn("写入探花已展示集合失败（旁路）: userId={}", userId, e);
+            LOGGER.warn("写入心飞社交已展示集合失败（旁路）: userId={}", userId, e);
         }
     }
 
@@ -675,7 +675,7 @@ public class TodayBestService {
     }
 
     /**
-     * 喜欢用户（探花右滑/超级喜欢）
+     * 喜欢用户（心飞社交右滑/超级喜欢）
      * 保存喜欢关系，若互相喜欢则自动注册为 IM 好友
      *
      * @param likeUserId 被喜欢的用户ID

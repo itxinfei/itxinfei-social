@@ -50,7 +50,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * （数十秒），长时间占用 BFF 工作线程。此处为三条解析路径统一挂载
  * {@link DownstreamRequestFactory}（连接 2s / 读取 5s），与 {@code RestTemplateConfig} 同口径。</p>
  *
- * - 探花匹配服务（itxinfei-social-match-service，18082）：推荐用户/地理位置/附近的人
+ * - 心飞社交匹配服务（itxinfei-social-match-service，18082）：推荐用户/地理位置/附近的人
  * - 用户关系服务（itxinfei-social-user-service，18090）：好友/喜欢/访客 + 用户资料
  * - 圈子动态服务（itxinfei-social-circle-service，18084）：动态/评论/时间线
  * - 小视频服务（itxinfei-social-video-service，18085）：视频/关注作者
@@ -283,7 +283,7 @@ public class HttpServiceProxyConfig {
         }
     }
 
-    // ---- 探花匹配服务（18082）----
+    // ---- 心飞社交匹配服务（18082）----
 
     @Bean
     public RecommendUserApi recommendUserApi(@Qualifier("matchServiceProxyFactory") HttpServiceProxyFactory factory) {
