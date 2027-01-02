@@ -28,7 +28,7 @@ set -u
 
 SERVICE="${1:-}"
 JAR_SRC="${2:-}"
-BASE_DIR="${ITXINFEI_SOCIAL_BASE_DIR:-/home/itxinfei/mytanhua}"
+BASE_DIR="${ITXINFEI_SOCIAL_BASE_DIR:-/home/itxinfei/itxinfei-social}"
 LOG_DIR="${ITXINFEI_SOCIAL_LOG_DIR:-/home/itxinfei/logs}"
 JDK_HOME="${ITXINFEI_SOCIAL_JDK_HOME:-/home/itxinfei/tools/jdk25}"
 

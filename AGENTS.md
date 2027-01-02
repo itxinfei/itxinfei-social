@@ -1,4 +1,4 @@
-# AGENTS.md — mytanhua（心飞交友 itxinfei-social）开发约束
+# AGENTS.md — 心飞交友 itxinfei-social 开发约束
 
 > 全局通用规则真源：`~/.aiglobal/.rulesync/rules/`（Claude Code / Codex / 豆包等统一读，含 sql、logging、java、frontend、demo-gate、版本基线等专题）。本文件只写本项目特有约定，没覆盖到的按全局规则办；冲突时安全与数据一致性优先。
 

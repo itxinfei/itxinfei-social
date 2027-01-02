@@ -30,6 +30,6 @@ public class WebConfig implements WebMvcConfigurer {
     }
 
     // 原 /test-media/** 本地文件静态映射已移除（2026-12-18）：
-    // 指向的 d:/MyCode/mytanhua/test-assets/ 随项目改名早已不存在，接口长期 404；
+    // 指向的旧测试素材目录随项目改名早已移除，接口长期 404；
     // 测试素材自 2026-10-30 起统一走 MinIO（minio.urlPrefix=http://192.168.20.133:9000/test-media/）。
 }
