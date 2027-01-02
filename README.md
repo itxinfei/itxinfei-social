@@ -190,7 +190,7 @@ npm run dev:h5     # H5；小程序 / App 使用 dev:mp-weixin、dev:app 等脚�
 - [项目官网（GitHub Pages）](https://itxinfei-social.pages.dev/) · [Cloudflare 镜像](https://itxinfei-social.pages.dev/)
 - [docs/demo/](docs/demo/)：admin / app / censor 静态演示站源码；[docs/screenshots/](docs/screenshots/)：13 张界面截图。
 - [docs/paid/商业交付方案-social.md](docs/paid/商业交付方案-social.md) · [Word 版](docs/paid/商业交付方案-social.docx)。
-- [README.en.md](README.en.md)：English README；[测试账号.md](测试账号.md)：演示账号说明；[_qa-功能测试报告-20261107.md](_qa-功能测试报告-20261107.md)：历史功能测试报告（仅供参考）。
+- [README.en.md](README.en.md)：English README；[测试账号.md](测试账号.md)：演示账号说明；[_qa-功能测试报告-20261107.md](docs/_qa-功能测试报告-20261107.md)：历史功能测试报告（仅供参考）。
 - 工程规范：[CONTRIBUTING.md](CONTRIBUTING.md)、[AGENTS.md](AGENTS.md)、[CLAUDE.md](CLAUDE.md)、[SECURITY.md](SECURITY.md)、[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)、[CONVENTIONS.md](CONVENTIONS.md)、[CHANGELOG.md](CHANGELOG.md)、[DESIGN.md](DESIGN.md)、[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 - 仓库：[Gitee](https://gitee.com/itxinfei/itxinfei-social) · [GitHub](https://github.com/itxinfei/itxinfei-social) · [Releases](https://gitee.com/itxinfei/itxinfei-social/releases)。
 
